@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="رسمة مثال: ميزان حرارة تحت الصفر وخط أعداد">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- cloud + snow -->
+<path d="M262 74h96a22 22 0 0 0 0-44 30 30 0 0 0-56-8 24 24 0 0 0-40 26 13 13 0 0 0 0 26z" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="7"/>
+<g stroke="#25A398" stroke-width="6"><path d="M290 104v22M279 115h22"/><path d="M336 120v18M327 129h18"/><path d="M372 98v14M365 105h14"/></g>
+<!-- thermometer -->
+<rect x="70" y="30" width="44" height="170" rx="22" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="7"/>
+<circle cx="92" cy="208" r="30" fill="#25A398" stroke="#0F3D3A" stroke-width="7"/>
+<path d="M92 196V128" stroke="#25A398" stroke-width="16"/>
+<g stroke="#0F3D3A" stroke-width="5"><path d="M128 60h14M128 90h14M128 120h22M128 150h14"/></g>
+<text x="158" y="128" font-family="Readex Pro, sans-serif" font-size="20" font-weight="700" fill="#0F3D3A" stroke="none">0</text>
+<!-- number line -->
+<path d="M40 268H400" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M392 260l10 8-10 8M48 260l-10 8 10 8" stroke="#0F3D3A" stroke-width="6"/>
+<g stroke="#0F3D3A" stroke-width="5">
+<path d="M80 258v20M120 258v20M160 258v20M200 258v20M280 258v20M320 258v20M360 258v20"/><path d="M240 252v32" stroke-width="7"/></g>
+<circle cx="120" cy="268" r="14" fill="#25A398" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M120 236c0-14 24-14 40-14s28 0 28-14" stroke="#25A398" stroke-width="5" stroke-dasharray="2 10"/>
+</g>
+<g font-family="Readex Pro, sans-serif" font-size="15" fill="#4A6764" text-anchor="middle" direction="ltr">
+<text x="120" y="300">-3</text><text x="240" y="300" font-weight="700" fill="#0F3D3A">0</text><text x="360" y="300">3</text></g>
+</svg>

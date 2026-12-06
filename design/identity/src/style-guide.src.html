@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل هوية احسبها صح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادي وواثق، مثل دفتر رياضيات مرتّب، مع لحظة عنبري واحدة تفرح.
+   IDEA: دليل هوية يتصرّف مثل التطبيق نفسه: تمرين حقيقي من الدرس u1l1 يصير صح قدامك.
+   PICTURE: جوالين (فاتح وداكن) على شاشة التمرين، والإجابة الصحيحة بالعنبري.
+   COLOUR and TYPE: فيروزي #167A71/#25A398 مسيطر، نعناعي داعم، عنبري #FFB020 للإنجاز فقط. Readex Pro.
+   LAYOUT: شريط فيروزي فيه العنوان والجوالين، ثم أقسام: ألوان، حالات، خط، أيقونات، أنماط، حركة، رسوم، Flutter. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6FAF9,#0E1E1D);--sf:light-dark(#FFFFFF,#152B29);--sv:light-dark(#EEF5F3,#1C3936);
+--ink:light-dark(#0F3D3A,#E6F4F1);--ink2:light-dark(#4A6764,#9DBDB8);--ol:light-dark(#CFE1DD,#2C4D4A);
+--pr:light-dark(#167A71,#5FD3C6);--onpr:light-dark(#FFFFFF,#0E1E1D);--prc:light-dark(#E8F6F3,#1C3936);
+--am:light-dark(#FFB020,#FFC24D);--amc:light-dark(#FFF3D9,#3A2A0C);--onamc:light-dark(#6B4500,#FFD27A);
+--wr:light-dark(#C2413B,#FF8F87);--wrc:light-dark(#FDEDEB,#3D1E1C);--onwrc:light-dark(#9E302B,#FFB1AB);
+--teal:#25A398;--band:light-dark(#167A71,#0B1716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+.lead{color:var(--ink2);max-width:62ch;margin-bottom:28px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sf);border-bottom:1px solid var(--ol);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--prc);outline:none}
+section{border-bottom:1px solid var(--ol)}
+.grid{display:grid;gap:16px}
+.card{background:var(--sf);border:1px solid var(--ol);border-radius:24px;padding:20px}
+.rule{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.rule svg{flex:none;width:22px;height:22px;margin-top:2px}
+.ok{color:var(--pr)}.no{color:var(--wr)}
+button{font:inherit;cursor:pointer}
+.btn{min-height:48px;padding:10px 20px;border-radius:16px;border:0;background:var(--pr);color:var(--onpr);font-weight:600;font-size:16px}
+.btn.ghost{background:var(--prc);color:var(--ink)}
+.btn:focus-visible,.ch:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden;border:0}
+.hero::before{content:"";position:absolute;inset:0;background:url({{PAT:symbols:#FFFFFF}}) 0 0/160px;opacity:.09;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.brand svg{width:72px;height:72px;flex:none}
+.brand b{font-size:26px;font-weight:700}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;line-height:1.15;margin-bottom:16px}
+.hero p{font-size:18px;opacity:.92;max-width:44ch}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero .tags span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-size:14px}
+.phones{display:flex;gap:20px;justify-content:center}
+
+/* ---------- phone mockup (theme-fixed) ---------- */
+.ph{--bg:#F6FAF9;--sf:#FFFFFF;--sv:#EEF5F3;--ink:#0F3D3A;--ink2:#4A6764;--ol:#CFE1DD;--pr:#167A71;--onpr:#fff;--prc:#E8F6F3;--am:#FFB020;--amc:#FFF3D9;--onamc:#6B4500;--wr:#C2413B;--wrc:#FDEDEB;--onwrc:#9E302B;--ac:#25A398;
+width:270px;flex:none;border-radius:36px;padding:10px;background:#0b1514;box-shadow:0 24px 50px -20px #000a}
+.ph.d{--bg:#0E1E1D;--sf:#152B29;--sv:#1C3936;--ink:#E6F4F1;--ink2:#9DBDB8;--ol:#2C4D4A;--pr:#5FD3C6;--onpr:#0E1E1D;--prc:#1C3936;--am:#FFC24D;--amc:#3A2A0C;--onamc:#FFD27A;--wr:#FF8F87;--wrc:#3D1E1C;--onwrc:#FFB1AB;--ac:#5FD3C6}
+.scr{background:var(--bg);color:var(--ink);border-radius:28px;overflow:hidden;height:540px;display:flex;flex-direction:column;padding:16px 14px;gap:12px;position:relative;font-size:14px}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:4px;border-radius:4px;background:var(--ol)}.bars i.f{background:var(--pr)}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--ink2);font-size:12px}
+.top svg{width:20px;height:20px}
+.q{font-size:18px;font-weight:600;line-height:1.45}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--ol);background:var(--sf);color:var(--ink);font-size:17px;font-weight:500;width:100%;text-align:start}
+.ch .ltr{font-size:18px}
+.ch svg{width:22px;height:22px;opacity:0}
+.ch.c{border:2.5px solid var(--am);background:var(--amc);color:var(--ink)}.ch.c svg.i-c{opacity:1;color:var(--onamc)}
+.ch.w{border:2.5px solid var(--wr);background:var(--wrc)}.ch.w svg.i-w{opacity:1;color:var(--wr)}
+.ch.r{border:2.5px solid var(--pr)}.ch.r svg.i-c{opacity:1;color:var(--pr)}
+.ch svg.i-w,.ch svg.i-c{display:none}.ch.c svg.i-c,.ch.r svg.i-c,.ch.w svg.i-w{display:block}
+.hintc{display:flex;gap:10px;align-items:flex-start;background:var(--prc);border-radius:16px;padding:12px;font-size:14px;line-height:1.55}
+.hintc .bot{flex:none;width:36px;height:36px;border-radius:12px;background:var(--sf);display:grid;place-items:center;color:var(--pr)}
+.hintc .bot svg{width:24px;height:24px}
+.win{margin-top:auto;border-radius:20px;background:var(--amc);color:var(--onamc);padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:600;position:relative;overflow:hidden}
+.win::after{content:"";position:absolute;inset:0;background:url({{PAT:zero-rings}}) center/180px;opacity:.18}
+.win .zz{width:40px;height:40px;flex:none;border-radius:50%;background:var(--am);display:grid;place-items:center;color:#0E1E1D}
+.win .zz svg{width:24px;height:24px}
+.cta{margin-top:auto;min-height:50px;border-radius:16px;background:var(--pr);color:var(--onpr);display:grid;place-items:center;font-weight:600;font-size:16px;border:0;width:100%}
+
+/* ---------- colours ---------- */
+.pal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pal .card{padding:0;overflow:hidden}
+.pal .ttl{padding:16px 20px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.sw{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 20px;border-top:1px solid var(--ol)}
+.sw .chip{width:56px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px #0002}
+.sw b{display:block;font-weight:600;font-size:15px}.sw small{color:var(--ink2);font-size:13px;display:block;line-height:1.4}
+.sw .hex{font-family:ui-monospace,Menlo,monospace;font-size:13px;direction:ltr;text-align:end}
+.sw .cr{display:block;font:12px/1.4 "Readex Pro",sans-serif;color:var(--ink2);direction:rtl}
+.pal .lt{--ink:#0F3D3A;--ink2:#4A6764;--ol:#CFE1DD;background:#fff;color:#0F3D3A}
+.pal .dk{--ink:#E6F4F1;--ink2:#9DBDB8;--ol:#2C4D4A;background:#152B29;color:#E6F4F1}
+.amrule{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--amc);color:var(--onamc);border-radius:24px;padding:18px 22px}
+.amrule .dot{width:52px;height:52px;border-radius:50%;background:#FFB020}
+.amrule b{font-size:18px;display:block;color:var(--ink)}
+
+/* ---------- states ---------- */
+.states{grid-template-columns:repeat(3,minmax(0,1fr))}
+.states .card{display:flex;flex-direction:column;gap:10px}
+.states .lbl{font-size:13px;font-weight:600;color:var(--ink2)}
+.states .ch{pointer-events:none}
+
+/* ---------- type ---------- */
+.ts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 24px;align-items:baseline;padding:14px 0;border-top:1px solid var(--ol)}
+.ts .meta{color:var(--ink2);font-size:13px;line-height:1.5}
+.ts .meta b{color:var(--ink);font-size:14px;display:block}
+.term{display:inline-flex;flex-direction:column;background:var(--prc);border-radius:16px;padding:12px 18px;margin-inline-end:10px;margin-top:6px}
+.term b{font-size:18px}.term span{font-size:14px;color:var(--ink2);direction:ltr}
+
+/* ---------- icons ---------- */
+.icons{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:20px;background:var(--sf);border:1px solid var(--ol);font-size:13px;text-align:center;color:var(--ink2)}
+.ic svg{width:32px;height:32px;color:var(--ink)}
+.navdemo{display:flex;justify-content:space-around;background:var(--sf);border:1px solid var(--ol);border-radius:24px;padding:10px;margin-top:16px;max-width:520px}
+.navdemo div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--ink2);padding:6px 14px;border-radius:16px}
+.navdemo div.on{background:var(--prc);color:var(--ink);font-weight:600}
+.navdemo div.on svg{stroke-width:2.5}
+.navdemo svg{width:24px;height:24px}
+
+/* ---------- patterns ---------- */
+.pats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.pat .tile{height:150px;border-radius:20px;border:1px solid var(--ol);background-color:var(--sf)}
+.pat h3{margin-bottom:4px}.pat p{font-size:14.5px;color:var(--ink2)}
+.pat .do{margin-top:8px;display:grid;gap:4px;font-size:14px}
+.t-grid{background-image:url({{PAT:grid:#C9DEDA}});background-size:24px}
+.t-dots{background-image:url({{PAT:dots:#0F3D3A}});background-size:20px;opacity:1}
+.t-sym{background-image:url({{PAT:symbols:#25A398}});background-size:160px}
+.t-zero{background-image:url({{PAT:zero-rings}});background-size:200px}
+.t-dots.soft{background-image:url({{PAT:dots:#0F3D3A1F}})}
+.t-sym.soft{background-image:url({{PAT:symbols:#25A39824}})}
+
+/* ---------- motion ---------- */
+.mot{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+.curves{display:grid;gap:12px}
+.cv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.cv small{display:block;color:var(--ink2);font-size:12px;direction:ltr;text-align:right}
+.track{height:36px;border-radius:999px;background:var(--sv);position:relative}
+.track i{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--pr)}
+.track i.am{background:var(--am)}
+.dur{display:grid;gap:6px;margin-top:18px}
+.dur div{display:grid;grid-template-columns:130px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.dur span.b{height:10px;border-radius:10px;background:var(--pr)}
+.dur span.b.am{background:var(--am)}
+.dur em{font-style:normal;color:var(--ink2);font-size:13px;direction:ltr;text-align:left}
+.demo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.demo .ph{width:290px}
+.demo .scr{height:560px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.stage{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stage .rings{position:absolute;inset:0;background:url({{PAT:zero-rings}}) center/200px;opacity:0;transform:scale(.96)}
+.done{position:absolute;inset:auto 14px 16px 14px;border-radius:24px;background:var(--sf);border:1px solid var(--ol);padding:18px;text-align:center;opacity:0;transform:translateY(24px);pointer-events:none}
+.done.on{pointer-events:auto}
+.done big{display:block;font-size:32px;font-weight:700;color:var(--ink)}
+.done .ring{width:72px;height:72px;margin:0 auto 6px}
+.story{display:flex;gap:14px;overflow:hidden;flex:1}
+.slide{flex:none;width:100%;border-radius:20px;background:var(--sf);border:1px solid var(--ol);padding:16px;display:flex;flex-direction:column;gap:10px;line-height:1.7}
+.slide .k{font-size:12px;font-weight:600;color:var(--pr)}
+.slide h4{margin:0;font-size:18px;line-height:1.45}
+.streak{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--ink)}
+.streak svg{width:26px;height:26px;color:var(--am)}
+.mrules{display:grid;gap:10px;margin-top:22px}
+
+/* ---------- illustration ---------- */
+.ill{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.ill .art{background:var(--prc);border-radius:28px;padding:20px;display:grid;place-items:center}
+.ill .art svg{width:100%;max-width:440px;height:auto}
+
+/* ---------- flutter ---------- */
+pre{background:#0B1716;color:#CFF2EC;border-radius:20px;padding:18px 20px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.6;margin:0}
+.copy{display:block;margin:0 0 10px auto}
+footer{padding:28px max(5vw,16px);color:var(--ink2);font-size:14px}
+
+@media(max-width:900px){.hero .wrap,.mot,.ill{grid-template-columns:minmax(0,1fr)}.pats,.pal{grid-template-columns:minmax(0,1fr)}.states{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.phones .ph.d{display:none}.ts{grid-template-columns:minmax(0,1fr)}.pat{grid-template-columns:96px minmax(0,1fr)}.pat .tile{height:96px}.cv,.dur div{grid-template-columns:96px minmax(0,1fr)}.dur em{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="أقسام الدليل">
+<a href="#colours">الألوان</a><a href="#states">صح وخطأ</a><a href="#type">الخط</a><a href="#icons">الأيقونات</a><a href="#patterns">الأنماط</a><a href="#motion">الحركة</a><a href="#illustration">الرسوم</a><a href="#flutter">Flutter</a>
+</nav>
+
+<section class="band hero">
+<div class="wrap">
+<div>
+<div class="brand">{{LOGO}}<b>احسبها صح</b></div>
+<h1>هادي في كل التطبيق، وحيوي لحظة ما تحلّها صح</h1>
+<p>دليل الهوية البصرية: الألوان، الخط، الأيقونات، الأنماط، والحركة. كل قيمة هنا موجودة في <span class="ltr">tokens.json</span> وتنبني منها الثيمات في Flutter.</p>
+<div class="tags"><span>فيروزي صفّور</span><span>عنبري للإنجاز فقط</span><span>Readex Pro</span><span>RTL</span><span>فاتح وداكن</span></div>
+</div>
+<div class="phones" aria-label="شاشة تمرين بالوضعين">
+{{PHONE_L}}{{PHONE_D}}
+</div>
+</div>
+</section>
+
+<section class="band" id="colours"><div class="wrap">
+<h2>الألوان</h2>
+<p class="lead">الفيروزي هو الأساس، والنعناعي للخلفيات الهادية. كل نص مفحوص على تباين WCAG AA (4.5:1 أو أعلى) في الوضعين. فيروزي الشعار <span class="ltr">#25A398</span> للرسوم والزخارف بس، والأزرار والنصوص تاخذ <span class="ltr">#167A71</span> لأنه أوضح.</p>
+<div class="grid pal" id="pal"></div>
+<div class="amrule"><span class="dot" aria-hidden="true"></span><div><b>قاعدة العنبري: يظهر بس لحظة الإنجاز</b>إجابة صحيحة، إكمال درس، نجاح في اختبار، يوم جديد في السلسلة. ما يُستخدم لزر عادي ولا لتحذير ولا لزخرفة.</div></div>
+</div></section>
+
+<section class="band" id="states"><div class="wrap">
+<h2>صح وخطأ في التمارين</h2>
+<p class="lead">الحالة ما تعتمد على اللون بس: دايم معها أيقونة ✓ أو ✗. الخطأ هادي ومشجّع، بدون أحمر صارخ. السؤال من تمارين الدرس الأول (u1l1).</p>
+<div class="grid states">
+<div class="card"><span class="lbl">إجابة صحيحة: لحظة إنجاز</span>
+<div class="ch c"><span class="ltr">-9</span>{{ICON:correct:i-c}}</div>
+<div class="win" style="margin-top:4px"><span class="zz">{{ICON:star}}</span>صح عليك! صفّور فخور فيك</div></div>
+<div class="card"><span class="lbl">خطأ أول: تلميح من معيار</span>
+<div class="ch w"><span class="ltr">-2</span>{{ICON:wrong:i-w}}</div>
+<div class="hintc"><span class="bot">{{ICON:assistant}}</span><span>الأصغر هو الأبعد لليسار على خط الأعداد.</span></div></div>
+<div class="card"><span class="lbl">خطأ ثاني: نوريه الجواب</span>
+<div class="ch w"><span class="ltr">0</span>{{ICON:wrong:i-w}}</div>
+<div class="ch r"><span class="ltr">-9</span>{{ICON:correct:i-c}}</div>
+<p style="font-size:14px;color:var(--ink2)">الجواب الصحيح بحد فيروزي، بدون عنبري لأنه مو إنجاز.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="type"><div class="wrap">
+<h2>الخط: Readex Pro</h2>
+<p class="lead">خط مجاني (OFL) من Google Fonts، واضح بالأحجام الصغيرة ويدعم الحروف اللاتينية للمصطلحات. يُضمَّن داخل التطبيق عشان يشتغل بدون إنترنت. الأرقام غربية مثل ملفات المحتوى، والمعادلات تُعرض من اليسار لليمين.</p>
+<div id="scale"></div>
+<div style="margin-top:18px"><span class="term"><b>عدد صحيح</b><span>Integer</span></span><span class="term"><b>القيمة المطلقة</b><span>Absolute Value</span></span></div>
+</div></section>
+
+<section class="band" id="icons"><div class="wrap">
+<h2>الأيقونات</h2>
+<p class="lead">شبكة 24، خط 2، أطراف وزوايا دائرية مثل حلقة الشعار. Outline للحالة العادية، وخط أثقل مع خلفية نعناعية للتبويب النشط. أي أيقونة مو موجودة هنا ناخذها من Material Symbols Rounded (مجانية) بوزن 500. أسهم الرجوع والتالي تنقلب في RTL، والأرقام والصح والساعة ما تنقلب.</p>
+<div class="grid icons" id="icons-grid"></div>
+<div class="navdemo" aria-label="مثال شريط التنقل"><div class="on">{{ICON:home}}الرئيسية</div><div>{{ICON:map}}الدروس</div><div>{{ICON:stats}}تقدّمي</div><div>{{ICON:settings}}الإعدادات</div></div>
+</div></section>
+
+<section class="band" id="patterns"><div class="wrap">
+<h2>الأنماط (Patterns)</h2>
+<p class="lead">أربعة أنماط، كل واحد له مكان. القاعدة العامة: نمط واحد بس في الشاشة، شفافيته قليلة، وما يكون تحت فقرة شرح أو نص سؤال. الملفات SVG بلون واحد وتتلوّن وقت التشغيل حسب الوضع.</p>
+<div class="grid pats">
+<div class="card pat"><div class="tile t-grid"></div><div><h3>ورقة المربعات (grid)</h3><p>مربعات 24dp مثل دفتر الرياضيات.</p><div class="do"><span class="ok">✓ خلفية الرسوم التفاعلية: خط الأعداد، المستوى الإحداثي، الأشكال</span><span class="no">✗ خارج منطقة الرسم</span></div></div></div>
+<div class="card pat"><div class="tile t-dots soft"></div><div><h3>النقاط (dots)</h3><p>نقاط كل 20dp بشفافية 10٪، إحساس مسودة.</p><div class="do"><span class="ok">✓ بطاقة المثال المحلول، منطقة «جرّب بنفسك»</span><span class="no">✗ تحت فقرات الشرح الطويلة</span></div></div></div>
+<div class="card pat"><div class="tile t-sym soft"></div><div><h3>رموز هادية (symbols)</h3><p>+ − × ÷ = ٪ 0 بلون الفيروزي وشفافية 6٪.</p><div class="do"><span class="ok">✓ رأس الرئيسية، شاشة البداية، الشاشات الإرشادية (مفتاح Gemini)، الحالات الفاضية</span><span class="no">✗ داخل الدرس والتمارين</span></div></div></div>
+<div class="card pat"><div class="tile t-zero"></div><div><h3>حلقات الصفر (zero-rings)</h3><p>حلقة الشعار المفتوحة مع علامات صح، فيروزي وعنبري.</p><div class="do"><span class="ok">✓ محجوز للإنجاز: إكمال درس، نجاح اختبار، رقم سلسلة جديد</span><span class="no">✗ أي شاشة عادية (مثل العنبري تماماً)</span></div></div></div>
+</div>
+</div></section>
+
+<section class="band" id="motion"><div class="wrap">
+<h2>الحركة (Motion)</h2>
+<p class="lead">حركات قصيرة وناعمة طول الوقت، واحتفال واحد واضح لما تنجز. جرّب الأزرار تحت الجوال: اضغط على خيار، أو اضغط «أكمل الدرس» تشوف الاحتفال.</p>
+<div class="grid mot">
+<div>
+<h3 style="margin-bottom:12px">المنحنيات (Easing)</h3>
+<div class="curves" id="curves"></div>
+<button class="btn ghost" id="playCurves" style="margin-top:14px">شغّل المنحنيات</button>
+<h3 style="margin:26px 0 4px">المدد (Durations)</h3>
+<div class="dur" id="durs"></div>
+<div class="mrules" id="mrules"></div>
+</div>
+<div class="demo">
+<div class="ph" id="demoPh"><div class="scr" id="demoScr">
+<div class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+<div class="top"><span>التمرين 1 من 3</span><span class="streak" id="streak">{{ICON:streak}}<span id="sn">4</span></span></div>
+<p class="q">أي عدد أصغر؟</p>
+<div style="display:grid;gap:10px" id="choices"></div>
+<div class="hintc" id="hint" style="opacity:0;transform:translateY(16px)"><span class="bot">{{ICON:assistant}}</span><span>الأصغر هو الأبعد لليسار على خط الأعداد.</span></div>
+<p id="reveal" style="opacity:0;font-size:14px;color:var(--ink2)">الجواب الصحيح: <span class="ltr">-9</span>. الأبعد لليسار هو الأصغر.</p>
+<div class="stage" id="stage"><div class="rings" id="rings"></div></div>
+<div class="done" id="done"><svg class="ring" viewBox="0 0 1024 1024" aria-hidden="true"><path id="dz" d="M714.9 521.2 A215 265 0 1 1 580.5 266.3" fill="none" stroke="var(--ac)" stroke-width="80" stroke-linecap="round"/><path id="dc" d="M405 515 L495 605 L770 285" fill="none" stroke="var(--am)" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/></svg><big><span id="cnt">0</span>%</big><span style="color:var(--ink2)">خلّصت درس «الأعداد الصحيحة وخط الأعداد»</span><button class="cta" style="margin-top:12px" id="cont">كمّل</button></div>
+</div></div>
+<div class="ctrls"><button class="btn" id="bDone">أكمل الدرس</button><button class="btn ghost" id="bStreak">زوّد السلسلة</button><button class="btn ghost" id="bReset">من جديد</button></div>
+<div class="ph" style="width:290px"><div class="scr" style="height:330px">
+<div class="bars" id="sbars"><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="story" id="story"></div>
+<div style="display:flex;gap:8px"><button class="btn ghost" id="sPrev" style="flex:1" aria-label="السابق">السابق</button><button class="btn" id="sNext" style="flex:2">التالي</button></div>
+</div></div>
+<p style="font-size:14px;color:var(--ink2);text-align:center;max-width:290px">شاشة الدرس مثل القصص: التالي يجي من اليسار، والشرائط فوق تمتلئ من اليمين.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="illustration"><div class="wrap">
+<div class="grid ill">
+<div>
+<h2>أسلوب الرسوم</h2>
+<p class="lead" style="margin-bottom:16px">مسطّح وبسيط، أشكال هندسية بأطراف دائرية وخط سميك مثل الشعار. نفس اللوحة بس، والعنبري يظهر في الرسمة لما تكون عن الإنجاز. المواقف من الحياة اليومية: حرارة الشتاء، الريال، التسوّق، المشاوير.</p>
+<div class="grid" style="gap:10px">
+<div class="rule ok">{{ICON:correct}}<span>خط موحّد (4–6٪ من عرض الرسمة)، زوايا دائرية، 3 ألوان بالكثير في الرسمة</span></div>
+<div class="rule ok">{{ICON:correct}}<span>الرسوم التفاعلية: الشكل بتعبئة فيروزي 20٪ وحد فيروزي، المقبض دائرة 28dp مع هالة، والعنبري للحظة الوصول للجواب</span></div>
+<div class="rule ok">{{ICON:correct}}<span>الشخصيات (صفّور ومعيار) بنفس الخط والألوان، وتُرسم في الخطوة الجاية</span></div>
+<div class="rule no">{{ICON:wrong}}<span>لا تدرّجات (إلا أيقونة التطبيق)، لا ظلال ثقيلة، لا صور فوتوغرافية، لا خطوط سوداء</span></div>
+</div>
+</div>
+<div class="art">{{ILLUSTRATION}}</div>
+</div>
+</div></section>
+
+<section class="band" id="flutter"><div class="wrap">
+<h2>التطبيق في Flutter</h2>
+<p class="lead">القيم كلها في <span class="ltr">design/identity/tokens.json</span>. الألوان الأساسية تروح لـ <span class="ltr">ColorScheme</span>، والباقي (الإنجاز، الخطأ، التلميح، الحركة، الأنماط) في <span class="ltr">ThemeExtension</span> خاص فينا. التفاصيل الكاملة في <span class="ltr">README.md</span>.</p>
+<button class="btn ghost copy" id="copy">انسخ الكود</button>
+<pre id="code">{{CODE}}</pre>
+</div></section>
+<footer>احسبها صح · دليل الهوية v1.0 (مسودة للاعتماد) · المرحلة 0، الخطوة 2</footer>
+
+<script>
+{
+const ICON={{ICONS_JSON}};
+const LABEL={{LABELS_JSON}};
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* palette */
+const L=[['primary','الأساسي: أزرار وروابط','#167A71','#FFFFFF','5.2'],['accent','فيروزي صفّور: رسوم وزخارف','#25A398','#0F3D3A','زخرفة'],['primaryContainer','نعناعي: بطاقات وتلميح','#E8F6F3','#0F3D3A','10.8'],['background','الخلفية','#F6FAF9','#0F3D3A','11.4'],['surface','البطاقات','#FFFFFF','#0F3D3A','12.0'],['text','النص','#0F3D3A','#FFFFFF','11.4'],['textSecondary','نص ثانوي','#4A6764','#FFFFFF','5.8'],['achievement','الإنجاز (عنبري)','#FFB020','#0F3D3A','6.6'],['achievementContainer','خلفية الإنجاز','#FFF3D9','#6B4500','7.7'],['wrong','الخطأ','#C2413B','#FFFFFF','5.1'],['wrongContainer','خلفية الخطأ','#FDEDEB','#9E302B','6.4']];
+const D=[['primary','الأساسي: أزرار وروابط','#5FD3C6','#0E1E1D','9.5'],['accent','فيروزي الليل: رسوم','#5FD3C6','#0E1E1D','زخرفة'],['primaryContainer','بطاقات وتلميح','#1C3936','#CFF2EC','10.4'],['background','الخلفية','#0E1E1D','#E6F4F1','15.2'],['surface','البطاقات','#152B29','#E6F4F1','13.2'],['text','النص','#E6F4F1','#0E1E1D','13.2'],['textSecondary','نص ثانوي','#9DBDB8','#0E1E1D','7.4'],['achievement','الإنجاز (عنبري أنعم)','#FFC24D','#0E1E1D','10.7'],['achievementContainer','خلفية الإنجاز','#3A2A0C','#FFD27A','9.7'],['wrong','الخطأ','#FF8F87','#0E1E1D','7.8'],['wrongContainer','خلفية الخطأ','#3D1E1C','#FFB1AB','8.7']];
+const sw=a=>a.map(([k,r,h,on,c])=>`<div class="sw"><span class="chip" style="background:${h};color:${on}">أب</span><span><b>${r}</b><small class="mono">${k}</small></span><span class="hex">${h}<span class="cr">${c==='زخرفة'?'للرسوم فقط':'تباين '+c}</span></span></div>`).join('');
+$('#pal').innerHTML=`<div class="card lt"><div class="ttl">الوضع الفاتح</div>${sw(L)}</div><div class="card dk"><div class="ttl">الوضع الداكن</div>${sw(D)}</div>`;
+
+/* type scale */
+const T=[['display',32,700,1.3,'4 أيام متتالية'],['headline',24,700,1.4,'الأعداد الصحيحة وخط الأعداد'],['title',20,600,1.45,'أيهما أكبر: <span class="ltr">-3</span> أو <span class="ltr">-7</span>؟'],['titleSmall',16,600,1.5,'الوحدة 1 · الأعداد والعمليات'],['lessonBody',18,400,1.75,'درجة الحرارة في الشتاء ممكن تنزل تحت الصفر، ورصيدك في البنك ممكن يصير بالسالب لو صرفت أكثر من اللي عندك.'],['body',16,400,1.65,'القيمة المطلقة هي بُعد العدد عن الصفر بدون إشارة، فـ <span class="ltr">|-5| = 5</span>.'],['button',17,600,1.3,'كمّل درسك'],['label',14,500,1.4,'التمرين 1 من 3'],['caption',12,400,1.5,'المصطلح بالإنجليزي بين قوسين: (Number Line)']];
+$('#scale').innerHTML=T.map(([n,s,w,lh,t])=>`<div class="ts"><span class="meta"><b>${n}</b>${s}sp · ${w} · ${lh}</span><span style="font-size:${s}px;font-weight:${w};line-height:${lh}">${t}</span></div>`).join('');
+
+/* icons */
+$('#icons-grid').innerHTML=Object.keys(ICON).map(k=>`<div class="ic">${ICON[k]}<span>${LABEL[k]}</span></div>`).join('');
+
+/* curves + durations */
+const C=[['standard','Easing.standard','0.2,0,0,1',400],['decelerate','emphasizedDecelerate','0.05,0.7,0.1,1',400],['accelerate','emphasizedAccelerate','0.3,0,0.8,0.15',400],['pop','Curves.easeOutBack','0.175,0.885,0.32,1.275',400]];
+$('#curves').innerHTML=C.map(([n,f,b])=>`<div class="cv"><span>${n}<small>${f}</small></span><div class="track"><i class="${n==='pop'?'am':''}" data-b="${b}"></i></div></div>`).join('');
+$('#playCurves').onclick=()=>document.querySelectorAll('.track i').forEach(i=>{const w=i.parentElement.clientWidth-36;i.animate([{transform:'translateX(0)'},{transform:`translateX(${-w}px)`}],{duration:reduce?1:700,easing:`cubic-bezier(${i.dataset.b})`,fill:'forwards'})});
+const DU=[['instant',90,'ضغطة زر'],['quick',150,'اختيار، حد البطاقة'],['standard',250,'أغلب الحركات'],['page',320,'انتقال شاشة'],['emphasized',400,'تلميح، هزّة، sheet'],['countUp',700,'عدّاد النتيجة'],['celebrate',1200,'احتفال درس'],['celebrateBig',1800,'نجاح اختبار']];
+$('#durs').innerHTML=DU.map(([n,ms,u])=>`<div><span>${n}<small style="display:block;color:var(--ink2);font-size:12px">${u}</small></span><span class="b ${ms>=1200?'am':''}" style="width:${ms/18}%"></span><em>${ms}ms</em></div>`).join('');
+const MR=['احتفال واحد بس في نفس اللحظة، وما يتكرر لنفس الدرس','الاحتفال ما يوقّفك: «كمّل» يشتغل فوراً','لا حركة أطول من 400ms إلا الاحتفال','الخطأ: هزّة خفيفة بس، بدون اهتزاز للجوال ولا صوت مزعج','تقليل الحركة في الجوال: كل شيء يصير ظهور هادي بدون كونفيتي'];
+$('#mrules').innerHTML=MR.map(t=>`<div class="rule ok">${ICON.correct}<span>${t}</span></div>`).join('');
+
+/* exercise demo */
+const CH=['-2','0','-9','4'],ANS=2;let tries=0,locked=false;
+const chs=$('#choices');
+const draw=()=>{chs.innerHTML=CH.map((c,i)=>`<button class="ch" data-i="${i}"><span class="ltr">${c}</span>${ICON.correct.replace('<svg','<svg class="i-c"')}${ICON.wrong.replace('<svg','<svg class="i-w"')}</button>`).join('')};
+draw();
+const E={std:'cubic-bezier(.2,0,0,1)',dec:'cubic-bezier(.05,.7,.1,1)',pop:'cubic-bezier(.175,.885,.32,1.275)'};
+const an=(el,k,o)=>reduce?el.animate([{opacity:.6},{opacity:1}],{duration:150}):el.animate(k,o);
+chs.onclick=e=>{const b=e.target.closest('.ch');if(!b||locked)return;const i=+b.dataset.i;
+ an(b,[{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:150,easing:E.std});
+ if(i===ANS){locked=true;b.classList.add('c');const p=b.querySelector('.i-c path');if(p&&!reduce){const L=p.getTotalLength();p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:250,easing:E.std,delay:100,fill:'both'})}
+  an(b,[{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:250,delay:150,easing:E.pop});
+  burst(b,10);return}
+ tries++;b.classList.add('w');b.disabled=true;
+ an(b,[0,-6,6,-4,4,-2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:400,easing:'ease-out'});
+ if(tries===1){an($('#hint'),[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:400,easing:E.dec,fill:'forwards'})}
+ else{locked=true;chs.children[ANS].classList.add('r');an($('#reveal'),[{opacity:0},{opacity:1}],{duration:250,fill:'forwards'})}
+};
+/* confetti of math symbols */
+const SH=[['+',0],['×',0],['=',0],['÷',0],['✓',1],['○',0]],COL=['#FFB020','#25A398','#8FD9CF','#FFC24D'];
+function burst(origin,n){if(reduce)return;const st=$('#stage'),r=st.getBoundingClientRect(),o=origin?origin.getBoundingClientRect():{left:r.left+r.width/2,top:r.bottom,width:0,height:0};
+ for(let k=0;k<n;k++){const s=document.createElement('span');const [ch]=SH[k%SH.length];s.textContent=ch;
+  s.style.cssText=`position:absolute;left:${o.left-r.left+o.width/2}px;top:${o.top-r.top+o.height/2}px;font:700 ${16+Math.random()*10}px "Readex Pro",sans-serif;color:${COL[k%COL.length]};`;
+  st.appendChild(s);const a=Math.random()*Math.PI-Math.PI,v=origin?90+Math.random()*60:260+Math.random()*180,dx=Math.cos(a)*v*(origin?1:.7),dy=Math.sin(a)*v;
+  s.animate([{transform:'translate(-50%,-50%) scale(.4) rotate(0)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${Math.random()*240-120}deg)`,opacity:1,offset:.55},{transform:`translate(calc(-50% + ${dx*1.15}px),calc(-50% + ${dy+ (origin?60:220)}px)) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:origin?800:1200,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'}).onfinish=()=>s.remove()}}
+$('#bDone').onclick=()=>{const d=$('#done'),rg=$('#rings');d.classList.add('on');
+ an(rg,[{opacity:0,transform:'scale(.96)'},{opacity:.22,transform:'scale(1)'}],{duration:400,easing:E.dec,fill:'forwards'});
+ an(d,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:400,easing:E.dec,fill:'forwards'});
+ ['#dz','#dc'].forEach((id,j)=>{const p=$(id),L=p.getTotalLength();p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:reduce?1:400,delay:reduce?0:200+j*250,easing:E.std,fill:'both'})});
+ burst(null,28);const c=$('#cnt'),t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/(reduce?1:700));c.textContent=Math.round(100*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const reset=()=>{tries=0;locked=false;draw();['#hint','#reveal','#done','#rings'].forEach(s=>$(s).getAnimations().forEach(a=>a.cancel()));$('#done').classList.remove('on')};
+$('#bReset').onclick=reset;$('#cont').onclick=reset;
+$('#bStreak').onclick=()=>{const sn=$('#sn'),ic=$('#streak svg');an(ic,[{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,easing:E.pop});
+ an(sn,[{transform:'translateY(0)',opacity:1},{transform:'translateY(-10px)',opacity:0,offset:.4},{transform:'translateY(10px)',opacity:0,offset:.41},{transform:'none',opacity:1}],{duration:250,easing:E.std});setTimeout(()=>sn.textContent=+sn.textContent+1,100)};
+
+/* story demo */
+const ST=[['مثال من الحياة','درجة الحرارة في الشتاء ممكن تنزل تحت الصفر.'],['الشرح','الأعداد الصحيحة: الموجبة والصفر والسالبة، مرتّبة على خط الأعداد (Number Line).'],['الرسم التفاعلي','حرّك النقطة على خط الأعداد وشوف القيمة.'],['الخطوات','للمقارنة بين عددين: اللي على اليمين هو الأكبر.'],['المثال المحلول','أيهما أكبر: <span class="ltr">-3</span> أو <span class="ltr">-7</span>؟ الجواب: <span class="ltr">-3</span>'],['وين تُستخدم','درجات الحرارة، الأرصدة، الطوابق تحت الأرض.'],['التمارين','3 تمارين، والتلميح بعد أول غلطة.']];
+let si=0;const story=$('#story');story.innerHTML=`<div class="slide"><span class="k"></span><h4></h4></div>`;
+const showS=dir=>{const sl=story.firstChild;sl.querySelector('.k').textContent=`${si+1} / ${ST.length} · ${ST[si][0]}`;sl.querySelector('h4').innerHTML=ST[si][1];
+ document.querySelectorAll('#sbars i').forEach((b,j)=>b.classList.toggle('f',j<=si));
+ if(dir)an(sl,[{transform:`translateX(${dir*-40}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:E.std})};
+showS(0);$('#sNext').onclick=()=>{if(si<ST.length-1){si++;showS(1)}};$('#sPrev').onclick=()=>{if(si>0){si--;showS(-1)}};
+
+/* copy */
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#copy').textContent='تم النسخ'}catch(e){$('#copy').textContent='انسخ يدوياً'}};
+}
+</script>
+</body>
+</html>
