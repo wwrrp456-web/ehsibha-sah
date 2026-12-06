@@ -1,0 +1,56 @@
+name: ehsibha_sah
+description: "احسبها صح — تطبيق لتعلّم الرياضيات من الصفر بشرح عربي بسيط"
+publish_to: 'none'
+
+# المرحلة 1 (الهيكل الأساسي). الرقم بعد + هو versionCode في أندرويد.
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material صار حزمة منفصلة من Flutter 3.47 (بدل package:flutter/material.dart).
+  material_ui: ^1.12.0
+  # إدارة الحالة (بدون توليد كود).
+  flutter_riverpod: ^3.5.0
+  # التخزين المحلي للتقدّم والإعدادات (الدستور IV: بدون سيرفر).
+  shared_preferences: ^2.5.6
+  flutter_svg: ^2.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # المحتوى المعتمد كما هو (الدستور، المبدأ I) — لا تعدّل هذه الملفات.
+  assets:
+    - assets/content/placement_test.json
+    - assets/content/unit1_numbers.json
+    - assets/content/unit2_fractions.json
+    - assets/content/unit3_algebra.json
+    - assets/content/unit4_geometry.json
+    - assets/content/unit5_statistics.json
+    - assets/content/unit6_functions.json
+    - assets/brand/icon-512.png
+    # من design/ المعتمد (المرحلة 0): أيقونات الهوية، الشخصيتان، والأنماط.
+    - assets/icons/
+    - assets/characters/
+    - assets/patterns/
+
+  # Readex Pro (OFL 1.1، الرخصة في assets/fonts/OFL.txt) مضمّن عشان التطبيق
+  # يشتغل بدون إنترنت. نسخ ثابتة مستخرجة من الملف المتغيّر (wght 400–700، HEXP 0).
+  fonts:
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/ReadexPro-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ReadexPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ReadexPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ReadexPro-Bold.ttf
+          weight: 700

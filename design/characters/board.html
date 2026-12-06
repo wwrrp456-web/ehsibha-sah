@@ -1,0 +1,2054 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>احسبها صح — الشخصيتان صفّور ومعيار</title><style>
+@font-face{font-family:"Readex Pro";src:local("Readex Pro")}
+*{box-sizing:border-box}body{margin:0;background:#F6FAF9;color:#0F3D3A;font-family:"Readex Pro",sans-serif;direction:rtl}
+header{background:#167A71;color:#fff;padding:40px 56px 36px;position:relative;overflow:hidden}
+header h1{margin:0;font-size:40px;font-weight:700}header p{margin:8px 0 0;font-size:18px;opacity:.9;max-width:760px;line-height:1.7}
+header .duo{position:absolute;left:48px;top:14px;display:flex;gap:4px}header .duo svg{width:150px;height:150px}
+section{padding:28px 56px}h2{font-size:26px;margin:0 0 18px}h2 small{display:block;font-size:15px;font-weight:400;color:#4A6764;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:24px;box-shadow:0 2px 8px #0F3D3A14;overflow:hidden}
+.stage{background:#E8F6F3;display:flex;justify-content:center;padding:10px;cursor:pointer}.stage svg{width:220px;height:220px;overflow:visible}
+.meta{padding:14px 18px 18px}.st{font-size:20px;font-weight:700}.st span{font-size:13px;color:#4A6764;font-weight:400;direction:ltr;display:inline-block}
+.where{font-size:14px;color:#167A71;margin:6px 0;line-height:1.6}.dur{font-size:12px;color:#4A6764;margin-bottom:6px}
+ul{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.7;color:#4A6764}
+.sizes{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.sz{background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sz span{font-size:12px;color:#4A6764}.sz svg{width:100%;height:100%}
+.dark{background:#0E1E1D;color:#E6F4F1}.dark h2 small{color:#9DBDB8}
+.drow{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dcell{background:#152B29;border-radius:16px;padding:6px}.dcell svg{width:100%;height:auto;display:block}
+.layers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.layers>div{background:#fff;border-radius:24px;padding:18px}
+h3{margin:0 0 8px;font-size:17px}code{direction:ltr;display:block;text-align:left;font-size:13px;line-height:1.9;color:#167A71;font-family:ui-monospace,monospace}
+footer{padding:16px 56px 32px;font-size:13px;color:#4A6764}
+/* ---- معاينة الحركات (تقريبية، المرجع motion.json) ---- */
+.ch g[data-pivot]{transform-box:view-box}
+.play .s-welcome #arm-left{animation:wave 1.6s cubic-bezier(.2,0,0,1) 1}
+.play .s-welcome #fx{animation:fxwave 1.6s 1}
+.play .s-thinking #bubble-1{animation:pop .5s cubic-bezier(.175,.885,.32,1.275) both}
+.play .s-thinking #bubble-2{animation:pop .5s .15s cubic-bezier(.175,.885,.32,1.275) both}
+.play .s-thinking #bubble-3{animation:pop .5s .3s cubic-bezier(.175,.885,.32,1.275) both}
+.play .s-thinking #antenna-light{animation:glow 1.2s ease-in-out 3}
+.play .s-thinking #dot-1{animation:dot .6s 3}.play .s-thinking #dot-2{animation:dot .6s .15s 3}.play .s-thinking #dot-3{animation:dot .6s .3s 3}
+.s-celebrate > g{transform-origin:120px 210px}
+.play .s-celebrate > g{animation:jump 1.2s cubic-bezier(.2,0,0,1) 1}
+.play .s-celebrate #fx-back{animation:burst 1.2s cubic-bezier(.05,.7,.1,1) 1;transform-origin:120px 120px}
+.play .s-celebrate #rays{animation:pop .4s .2s cubic-bezier(.175,.885,.32,1.275) both;transform-origin:120px 28px}
+.play .s-encourage #arm-left{animation:thumb .4s cubic-bezier(.175,.885,.32,1.275) both}
+.play .s-encourage #fx{animation:pop .5s .35s cubic-bezier(.175,.885,.32,1.275) both;transform-origin:210px 90px}
+.blink #eyes{animation:blink 4s infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}15%,55%{transform:rotate(18deg)}35%,75%{transform:rotate(-10deg)}}
+@keyframes fxwave{0%,100%{opacity:0}20%,60%{opacity:1}40%,80%{opacity:.2}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes dot{0%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+@keyframes jump{0%{transform:translateY(0)}12%{transform:translateY(6px) scaleY(.94)}40%{transform:translateY(-22px)}70%{transform:translateY(0)}80%{transform:translateY(2px) scaleY(.97)}100%{transform:translateY(0)}}
+@keyframes burst{0%{transform:scale(.2) rotate(-20deg);opacity:0}30%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes thumb{from{transform:rotate(-40deg)}to{transform:rotate(0)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+</style></head><body>
+<header><h1>صفّور ومعيار</h1><p>شخصيتا «احسبها صح» بالحالات الأربع: ترحيب، تفكير، احتفال، تشجيع. نفس خط الهوية وألوانها، والعنبري بس لحظة الإنجاز. اضغط على أي رسمة تشوف حركتها.</p>
+<div class="duo"><svg class="ch meyar s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+<svg class="ch saffour s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — ترحيب">
+<g id="saffour-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="133" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="134.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M107 121 Q120 141 133 121Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M113 131 Q120 127 127 131 Q120 136 113 131Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 124">
+<path d="M62 124 Q46 138 50 156" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="50" cy="160" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 118">
+<path d="M178 118 Q200 102 198 78" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="198" cy="72" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M214 58 Q222 70 216 84" stroke="#25A398" stroke-width="4.5"/>
+<path d="M224 50 Q236 68 228 90" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div></header>
+<section><h2>صفّور <small>صفر صغير فيروزي، رفيق المتعلّم: يرحّب، يشجّع، يحتفل، ويذكّر بالسلسلة.</small></h2><div class="grid"><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch saffour s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — ترحيب">
+<g id="saffour-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="133" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="134.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M107 121 Q120 141 133 121Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M113 131 Q120 127 127 131 Q120 136 113 131Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 124">
+<path d="M62 124 Q46 138 50 156" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="50" cy="160" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 118">
+<path d="M178 118 Q200 102 198 78" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="198" cy="72" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M214 58 Q222 70 216 84" stroke="#25A398" stroke-width="4.5"/>
+<path d="M224 50 Q236 68 228 90" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">ترحيب <span>welcome</span></div><div class="where">الشاشة الرئيسية (lg 200)، شاشة البداية، أول مرة يفتح التطبيق</div><div class="dur">1600ms · مرة عند الدخول، بعدها رمش بس</div><ul><li>body: نطّة دخول scaleY 0.94 → 1 (pop، 250ms) من pivot القدم</li><li>arm-left: يلوّح rotate 0 → 18° → -10° → 18° → 0 (3 هزّات، 400ms كل وحدة، standard)</li><li>fx: قوسين التلويح يظهرون ويختفون مع كل هزّة (opacity 0 → 1 → 0)</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch saffour s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تفكير">
+<g id="saffour-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="tilt" data-pivot="120 200" transform="rotate(-5 120 200)">
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="110" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="111.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="136" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="137.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="brow" data-pivot="133 86">
+<path d="M126 88 Q133 83 141 87" stroke="#0F3D3A" stroke-width="4.5"/>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M112 129 Q117 125 121 128 T130 127" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 132">
+<path d="M62 132 Q66 176 100 172" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="104" cy="170" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 124">
+<path d="M178 124 Q194 140 190 158" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="190" cy="162" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="fx">
+<circle id="bubble-1" cx="176" cy="66" r="4" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<circle id="bubble-2" cx="188" cy="48" r="6.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<g id="bubble-3" data-pivot="208 24">
+<circle cx="208" cy="24" r="17" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27" stroke="#25A398" stroke-width="4.5"/>
+<circle cx="208" cy="34" r="2.6" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">تفكير <span>thinking</span></div><div class="where">اختبار تحديد المستوى، تحميل، «خلّنا نشوف…»</div><div class="dur">2000ms · يتكرر لين يخلص الانتظار</div><ul><li>tilt: يميل rotate -5° ↔ -2° ببطء (1000ms ذهاب وإياب، standard)</li><li>bubble-1 → bubble-2 → bubble-3: تظهر بالترتيب scale 0 → 1 (pop، 150ms بين كل وحدة)، وتختفي سوا</li><li>eyes: تتحرك فوق يمين 3 وحدات وترجع</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch saffour s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — احتفال">
+<g id="saffour-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 200" transform="translate(0 -12)">
+<g id="feet">
+<g id="foot-right" data-pivot="100 196">
+<ellipse cx="102" cy="196" rx="13" ry="7" transform="rotate(-18 102 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 196">
+<ellipse cx="138" cy="196" rx="13" ry="7" transform="rotate(18 138 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<path d="M100.5 107 Q107 98 113.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M104 119 Q120 148 136 119Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M111 132 Q120 126 129 132 Q120 140 111 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="64 108">
+<path d="M64 108 Q44 90 46 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="46" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="176 108">
+<path d="M176 108 Q196 90 194 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="194" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">احتفال <span>celebrate</span></div><div class="where">إكمال درس، نجاح اختبار، يوم جديد في السلسلة. نسخة صغيرة (sm 64) مع الإجابة الصحيحة</div><div class="dur">1200ms · مرة وحدة (قاعدة: احتفال واحد بس)</div><ul><li>jump: يجلس scaleY 0.9 (150ms) → يقفز translateY -24 بنابض bouncy → ينزل مع squash خفيف 1.06/0.94</li><li>shadow: يصغر scale 0.7 وقت القفزة ويرجع</li><li>arm-right و arm-left: يرتفعون من تحت ويهزّون ±10° مرتين</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch saffour s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تشجيع">
+<g id="saffour-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M106 122 Q120 138 134 122" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M104 120 L108 124M136 120 L132 124" stroke="#0F3D3A" stroke-width="4"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 120">
+<path d="M62 120 Q38 134 62 150" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="64" cy="150" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 130">
+<path d="M178 130 Q202 128 204 108" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M199 98V87Q199 81 204 81Q209 81 209 87V98" fill="#25A398" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="204" cy="104" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z" fill="#25A398" stroke="none"/>
+<path d="M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z" fill="#25A398" stroke="none"/>
+<path d="M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">تشجيع <span>encourage</span></div><div class="where">تذكير السلسلة، الرجوع بعد غياب، بعد اختبار ما نجح فيه («ولا يهمك، نعيدها سوا»)</div><div class="dur">900ms · مرة، بعدها رمش</div><ul><li>arm-left: الإبهام يطلع من تحت rotate -40° → 0 (pop، 400ms)</li><li>eye-left: غمزة scaleY 1 → 0.2 → 1 (250ms) بعد ما يوصل الإبهام</li><li>fx: اللمعات تومض scale 0 → 1 → 0.8 بالتتابع (100ms بين كل وحدة)</li></ul></div></div></div></section><section><h2>معيار <small>روبوت ودود على صدره «=»، يشرح ويلمّح، ووجه المساعد (Gemini). الهوائي يضوي لما يفكّر.</small></h2><div class="grid"><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch meyar s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">ترحيب <span>welcome</span></div><div class="where">شاشة المساعد الفاضية، الشاشة الإرشادية لمفتاح Gemini، زر معيار في زاوية الدرس (sm 64)</div><div class="dur">1600ms · مرة عند الدخول</div><ul><li>arm-left: يلوّح rotate ±18° (3 هزّات، 400ms)</li><li>bulb: يومض مرة وحدة (لون tealNight ثم يرجع)</li><li>head: ميلان خفيف rotate 0 → 3° → 0 مع التلويح</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch meyar s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تفكير">
+<g id="meyar-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-left" data-pivot="156 158">
+<path d="M156 158 Q174 168 172 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="172" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="tilt" data-pivot="120 140" transform="rotate(4 120 140)">
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="glow-outer" cx="120" cy="28" r="24" fill="#5FD3C6" fill-opacity="0.18" stroke="none"/>
+<circle id="glow-inner" cx="120" cy="28" r="16" fill="#5FD3C6" fill-opacity="0.35" stroke="none"/>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#5FD3C6" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="98" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="138" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<circle id="dot-1" cx="110" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-2" cx="120" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-3" cx="130" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="84 162">
+<path d="M84 162 Q58 156 74 142" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="78" cy="140" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">تفكير <span>thinking</span></div><div class="where">المساعد يكتب الرد (بين الإرسال ووصول الجواب)</div><div class="dur">1200ms · يتكرر لين يوصل الرد، بعدها يتحول لـ welcome بـ crossfade</div><ul><li>antenna-light: glow-inner و glow-outer ينبضون opacity 0.2 → 0.6 و scale 0.9 → 1.1 (نبضة 1200ms، standard) — مثل ما هو في الهوية</li><li>mouth: النقاط dot-1/2/3 تنطّ translateY -4 بالتتابع (150ms بين كل وحدة) = «يكتب…»</li><li>eyes: تطالع فوق وتتحرك يمين ويسار 3 وحدات ببطء</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch meyar s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — احتفال">
+<g id="meyar-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 210" transform="translate(0 -10)">
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<g id="rays"><path d="M120 14L120 6" stroke="#FFB020" stroke-width="4.5"/><path d="M129.94 18.060000000000002L135.62 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M110.06 18.060000000000002L104.38 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M134 28L142 28" stroke="#FFB020" stroke-width="4.5"/><path d="M106 28L98 28" stroke="#FFB020" stroke-width="4.5"/></g>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#FFB020" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<path d="M93 97 Q100 86 107 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M105 106 Q120 125 135 106Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="86 152">
+<path d="M86 152 Q50 146 40 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="38" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="154 152">
+<path d="M154 152 Q190 146 200 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="202" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">احتفال <span>celebrate</span></div><div class="where">لما يحل المتعلّم صح بعد تلميح معيار، أو جنب صفّور في نجاح الاختبار</div><div class="dur">1200ms · مرة وحدة</div><ul><li>jump: قفزة translateY -20 بنابض bouncy</li><li>arm-right و arm-left: يرتفعون ويهزّون ±10°</li><li>bulb: يتحول عنبري، و rays تطلع scale 0 → 1 (pop) — العنبري هنا لأنه إنجاز</li></ul></div></div><div class="card"><div class="stage" onclick="replay(this)"><svg class="ch meyar s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تشجيع">
+<g id="meyar-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 162">
+<path d="M156 162 Q184 162 190 140" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M185 130V119Q185 113 190 113Q195 113 195 119V130" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="190" cy="136" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M109 110 Q120 118 131 110" stroke="#5FD3C6" stroke-width="4.5"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M214 104 Q216.24 109.76 222 112 Q216.24 114.24 214 120 Q211.76 114.24 206 112 Q211.76 109.76 214 104Z" fill="#25A398" stroke="none"/>
+<path d="M206 85 Q207.4 88.6 211 90 Q207.4 91.4 206 95 Q204.6 91.4 201 90 Q204.6 88.6 206 85Z" fill="#25A398" stroke="none"/>
+<path d="M222 132 Q223.12 134.88 226 136 Q223.12 137.12 222 140 Q220.88 137.12 218 136 Q220.88 134.88 222 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><div class="meta"><div class="st">تشجيع <span>encourage</span></div><div class="where">بطاقة التلميح بعد أول إجابة خاطئة («قربت! جرّب كذا»)، رسائل المساعد التشجيعية</div><div class="dur">900ms · مرة</div><ul><li>arm-left: الإبهام يطلع rotate -40° → 0 (pop، 400ms)</li><li>eye-left: غمزة على الشاشة scaleY 1 → 0.2 → 1</li><li>fx: لمعات تومض بالتتابع</li></ul></div></div></div></section><section><h2>اختبار الأحجام <small>200 / 120 / 64dp: الحالة لازم تبان حتى في 64</small></h2><div class="sizes"><div class="sz"><div style="width:120px;height:120px"><svg class="ch saffour s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — ترحيب">
+<g id="saffour-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="133" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="134.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M107 121 Q120 141 133 121Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M113 131 Q120 127 127 131 Q120 136 113 131Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 124">
+<path d="M62 124 Q46 138 50 156" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="50" cy="160" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 118">
+<path d="M178 118 Q200 102 198 78" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="198" cy="72" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M214 58 Q222 70 216 84" stroke="#25A398" stroke-width="4.5"/>
+<path d="M224 50 Q236 68 228 90" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch saffour s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — ترحيب">
+<g id="saffour-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="133" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="134.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M107 121 Q120 141 133 121Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M113 131 Q120 127 127 131 Q120 136 113 131Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 124">
+<path d="M62 124 Q46 138 50 156" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="50" cy="160" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 118">
+<path d="M178 118 Q200 102 198 78" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="198" cy="72" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M214 58 Q222 70 216 84" stroke="#25A398" stroke-width="4.5"/>
+<path d="M224 50 Q236 68 228 90" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><span>صفّور · ترحيب</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch saffour s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تفكير">
+<g id="saffour-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="tilt" data-pivot="120 200" transform="rotate(-5 120 200)">
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="110" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="111.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="136" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="137.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="brow" data-pivot="133 86">
+<path d="M126 88 Q133 83 141 87" stroke="#0F3D3A" stroke-width="4.5"/>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M112 129 Q117 125 121 128 T130 127" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 132">
+<path d="M62 132 Q66 176 100 172" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="104" cy="170" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 124">
+<path d="M178 124 Q194 140 190 158" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="190" cy="162" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="fx">
+<circle id="bubble-1" cx="176" cy="66" r="4" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<circle id="bubble-2" cx="188" cy="48" r="6.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<g id="bubble-3" data-pivot="208 24">
+<circle cx="208" cy="24" r="17" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27" stroke="#25A398" stroke-width="4.5"/>
+<circle cx="208" cy="34" r="2.6" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch saffour s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تفكير">
+<g id="saffour-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="tilt" data-pivot="120 200" transform="rotate(-5 120 200)">
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="110" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="111.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="136" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="137.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="brow" data-pivot="133 86">
+<path d="M126 88 Q133 83 141 87" stroke="#0F3D3A" stroke-width="4.5"/>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M112 129 Q117 125 121 128 T130 127" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 132">
+<path d="M62 132 Q66 176 100 172" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="104" cy="170" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 124">
+<path d="M178 124 Q194 140 190 158" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="190" cy="162" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="fx">
+<circle id="bubble-1" cx="176" cy="66" r="4" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<circle id="bubble-2" cx="188" cy="48" r="6.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<g id="bubble-3" data-pivot="208 24">
+<circle cx="208" cy="24" r="17" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27" stroke="#25A398" stroke-width="4.5"/>
+<circle cx="208" cy="34" r="2.6" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>
+</div><span>صفّور · تفكير</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch saffour s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — احتفال">
+<g id="saffour-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 200" transform="translate(0 -12)">
+<g id="feet">
+<g id="foot-right" data-pivot="100 196">
+<ellipse cx="102" cy="196" rx="13" ry="7" transform="rotate(-18 102 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 196">
+<ellipse cx="138" cy="196" rx="13" ry="7" transform="rotate(18 138 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<path d="M100.5 107 Q107 98 113.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M104 119 Q120 148 136 119Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M111 132 Q120 126 129 132 Q120 140 111 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="64 108">
+<path d="M64 108 Q44 90 46 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="46" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="176 108">
+<path d="M176 108 Q196 90 194 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="194" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch saffour s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — احتفال">
+<g id="saffour-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 200" transform="translate(0 -12)">
+<g id="feet">
+<g id="foot-right" data-pivot="100 196">
+<ellipse cx="102" cy="196" rx="13" ry="7" transform="rotate(-18 102 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 196">
+<ellipse cx="138" cy="196" rx="13" ry="7" transform="rotate(18 138 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<path d="M100.5 107 Q107 98 113.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M104 119 Q120 148 136 119Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M111 132 Q120 126 129 132 Q120 140 111 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="64 108">
+<path d="M64 108 Q44 90 46 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="46" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="176 108">
+<path d="M176 108 Q196 90 194 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="194" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><span>صفّور · احتفال</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch saffour s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تشجيع">
+<g id="saffour-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M106 122 Q120 138 134 122" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M104 120 L108 124M136 120 L132 124" stroke="#0F3D3A" stroke-width="4"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 120">
+<path d="M62 120 Q38 134 62 150" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="64" cy="150" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 130">
+<path d="M178 130 Q202 128 204 108" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M199 98V87Q199 81 204 81Q209 81 209 87V98" fill="#25A398" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="204" cy="104" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z" fill="#25A398" stroke="none"/>
+<path d="M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z" fill="#25A398" stroke="none"/>
+<path d="M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch saffour s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تشجيع">
+<g id="saffour-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M106 122 Q120 138 134 122" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M104 120 L108 124M136 120 L132 124" stroke="#0F3D3A" stroke-width="4"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 120">
+<path d="M62 120 Q38 134 62 150" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="64" cy="150" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 130">
+<path d="M178 130 Q202 128 204 108" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M199 98V87Q199 81 204 81Q209 81 209 87V98" fill="#25A398" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="204" cy="104" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z" fill="#25A398" stroke="none"/>
+<path d="M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z" fill="#25A398" stroke="none"/>
+<path d="M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><span>صفّور · تشجيع</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch meyar s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch meyar s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><span>معيار · ترحيب</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch meyar s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تفكير">
+<g id="meyar-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-left" data-pivot="156 158">
+<path d="M156 158 Q174 168 172 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="172" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="tilt" data-pivot="120 140" transform="rotate(4 120 140)">
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="glow-outer" cx="120" cy="28" r="24" fill="#5FD3C6" fill-opacity="0.18" stroke="none"/>
+<circle id="glow-inner" cx="120" cy="28" r="16" fill="#5FD3C6" fill-opacity="0.35" stroke="none"/>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#5FD3C6" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="98" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="138" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<circle id="dot-1" cx="110" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-2" cx="120" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-3" cx="130" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="84 162">
+<path d="M84 162 Q58 156 74 142" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="78" cy="140" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch meyar s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تفكير">
+<g id="meyar-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-left" data-pivot="156 158">
+<path d="M156 158 Q174 168 172 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="172" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="tilt" data-pivot="120 140" transform="rotate(4 120 140)">
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="glow-outer" cx="120" cy="28" r="24" fill="#5FD3C6" fill-opacity="0.18" stroke="none"/>
+<circle id="glow-inner" cx="120" cy="28" r="16" fill="#5FD3C6" fill-opacity="0.35" stroke="none"/>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#5FD3C6" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="98" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="138" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<circle id="dot-1" cx="110" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-2" cx="120" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-3" cx="130" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="84 162">
+<path d="M84 162 Q58 156 74 142" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="78" cy="140" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</svg>
+</div><span>معيار · تفكير</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch meyar s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — احتفال">
+<g id="meyar-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 210" transform="translate(0 -10)">
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<g id="rays"><path d="M120 14L120 6" stroke="#FFB020" stroke-width="4.5"/><path d="M129.94 18.060000000000002L135.62 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M110.06 18.060000000000002L104.38 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M134 28L142 28" stroke="#FFB020" stroke-width="4.5"/><path d="M106 28L98 28" stroke="#FFB020" stroke-width="4.5"/></g>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#FFB020" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<path d="M93 97 Q100 86 107 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M105 106 Q120 125 135 106Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="86 152">
+<path d="M86 152 Q50 146 40 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="38" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="154 152">
+<path d="M154 152 Q190 146 200 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="202" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch meyar s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — احتفال">
+<g id="meyar-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 210" transform="translate(0 -10)">
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<g id="rays"><path d="M120 14L120 6" stroke="#FFB020" stroke-width="4.5"/><path d="M129.94 18.060000000000002L135.62 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M110.06 18.060000000000002L104.38 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M134 28L142 28" stroke="#FFB020" stroke-width="4.5"/><path d="M106 28L98 28" stroke="#FFB020" stroke-width="4.5"/></g>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#FFB020" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<path d="M93 97 Q100 86 107 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M105 106 Q120 125 135 106Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="86 152">
+<path d="M86 152 Q50 146 40 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="38" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="154 152">
+<path d="M154 152 Q190 146 200 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="202" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><span>معيار · احتفال</span></div><div class="sz"><div style="width:120px;height:120px"><svg class="ch meyar s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تشجيع">
+<g id="meyar-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 162">
+<path d="M156 162 Q184 162 190 140" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M185 130V119Q185 113 190 113Q195 113 195 119V130" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="190" cy="136" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M109 110 Q120 118 131 110" stroke="#5FD3C6" stroke-width="4.5"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M214 104 Q216.24 109.76 222 112 Q216.24 114.24 214 120 Q211.76 114.24 206 112 Q211.76 109.76 214 104Z" fill="#25A398" stroke="none"/>
+<path d="M206 85 Q207.4 88.6 211 90 Q207.4 91.4 206 95 Q204.6 91.4 201 90 Q204.6 88.6 206 85Z" fill="#25A398" stroke="none"/>
+<path d="M222 132 Q223.12 134.88 226 136 Q223.12 137.12 222 140 Q220.88 137.12 218 136 Q220.88 134.88 222 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><div style="width:64px;height:64px"><svg class="ch meyar s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تشجيع">
+<g id="meyar-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 162">
+<path d="M156 162 Q184 162 190 140" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M185 130V119Q185 113 190 113Q195 113 195 119V130" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="190" cy="136" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M109 110 Q120 118 131 110" stroke="#5FD3C6" stroke-width="4.5"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M214 104 Q216.24 109.76 222 112 Q216.24 114.24 214 120 Q211.76 114.24 206 112 Q211.76 109.76 214 104Z" fill="#25A398" stroke="none"/>
+<path d="M206 85 Q207.4 88.6 211 90 Q207.4 91.4 206 95 Q204.6 91.4 201 90 Q204.6 88.6 206 85Z" fill="#25A398" stroke="none"/>
+<path d="M222 132 Q223.12 134.88 226 136 Q223.12 137.12 222 140 Q220.88 137.12 218 136 Q220.88 134.88 222 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><span>معيار · تشجيع</span></div></div></section><section class="dark"><h2>الوضع الليلي <small>نفس الرسمة بدون تغيير: الأبيض والفيروزي يرسمون الحدود على الخلفية الداكنة</small></h2><div class="drow"><div class="dcell"><svg class="ch saffour s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — ترحيب">
+<g id="saffour-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="133" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="134.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M107 121 Q120 141 133 121Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M113 131 Q120 127 127 131 Q120 136 113 131Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 124">
+<path d="M62 124 Q46 138 50 156" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="50" cy="160" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 118">
+<path d="M178 118 Q200 102 198 78" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="198" cy="72" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M214 58 Q222 70 216 84" stroke="#25A398" stroke-width="4.5"/>
+<path d="M224 50 Q236 68 228 90" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch saffour s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تفكير">
+<g id="saffour-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="tilt" data-pivot="120 200" transform="rotate(-5 120 200)">
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="110" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="111.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="136" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="137.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="brow" data-pivot="133 86">
+<path d="M126 88 Q133 83 141 87" stroke="#0F3D3A" stroke-width="4.5"/>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M112 129 Q117 125 121 128 T130 127" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 132">
+<path d="M62 132 Q66 176 100 172" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="104" cy="170" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 124">
+<path d="M178 124 Q194 140 190 158" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="190" cy="162" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="fx">
+<circle id="bubble-1" cx="176" cy="66" r="4" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<circle id="bubble-2" cx="188" cy="48" r="6.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<g id="bubble-3" data-pivot="208 24">
+<circle cx="208" cy="24" r="17" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27" stroke="#25A398" stroke-width="4.5"/>
+<circle cx="208" cy="34" r="2.6" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch saffour s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — احتفال">
+<g id="saffour-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 200" transform="translate(0 -12)">
+<g id="feet">
+<g id="foot-right" data-pivot="100 196">
+<ellipse cx="102" cy="196" rx="13" ry="7" transform="rotate(-18 102 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 196">
+<ellipse cx="138" cy="196" rx="13" ry="7" transform="rotate(18 138 196)" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<path d="M100.5 107 Q107 98 113.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M104 119 Q120 148 136 119Z" fill="#0F3D3A" stroke="#0F3D3A" stroke-width="4"/>
+<path d="M111 132 Q120 126 129 132 Q120 140 111 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="64 108">
+<path d="M64 108 Q44 90 46 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="46" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="176 108">
+<path d="M176 108 Q196 90 194 66" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="194" cy="60" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch saffour s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تشجيع">
+<g id="saffour-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M106 122 Q120 138 134 122" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M104 120 L108 124M136 120 L132 124" stroke="#0F3D3A" stroke-width="4"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 120">
+<path d="M62 120 Q38 134 62 150" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="64" cy="150" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 130">
+<path d="M178 130 Q202 128 204 108" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M199 98V87Q199 81 204 81Q209 81 209 87V98" fill="#25A398" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="204" cy="104" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z" fill="#25A398" stroke="none"/>
+<path d="M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z" fill="#25A398" stroke="none"/>
+<path d="M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch meyar s-welcome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch meyar s-thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تفكير">
+<g id="meyar-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-left" data-pivot="156 158">
+<path d="M156 158 Q174 168 172 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="172" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="tilt" data-pivot="120 140" transform="rotate(4 120 140)">
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="glow-outer" cx="120" cy="28" r="24" fill="#5FD3C6" fill-opacity="0.18" stroke="none"/>
+<circle id="glow-inner" cx="120" cy="28" r="16" fill="#5FD3C6" fill-opacity="0.35" stroke="none"/>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#5FD3C6" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="98" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="138" y="82.0" width="12" height="14" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<circle id="dot-1" cx="110" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-2" cx="120" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+<circle id="dot-3" cx="130" cy="113" r="3.2" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="84 162">
+<path d="M84 162 Q58 156 74 142" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="78" cy="140" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch meyar s-celebrate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — احتفال">
+<g id="meyar-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 210" transform="translate(0 -10)">
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<g id="rays"><path d="M120 14L120 6" stroke="#FFB020" stroke-width="4.5"/><path d="M129.94 18.060000000000002L135.62 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M110.06 18.060000000000002L104.38 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M134 28L142 28" stroke="#FFB020" stroke-width="4.5"/><path d="M106 28L98 28" stroke="#FFB020" stroke-width="4.5"/></g>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#FFB020" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<path d="M93 97 Q100 86 107 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M105 106 Q120 125 135 106Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="86 152">
+<path d="M86 152 Q50 146 40 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="38" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="154 152">
+<path d="M154 152 Q190 146 200 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="202" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>
+</div><div class="dcell"><svg class="ch meyar s-encourage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — تشجيع">
+<g id="meyar-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 162">
+<path d="M156 162 Q184 162 190 140" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M185 130V119Q185 113 190 113Q195 113 195 119V130" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="190" cy="136" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M109 110 Q120 118 131 110" stroke="#5FD3C6" stroke-width="4.5"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M214 104 Q216.24 109.76 222 112 Q216.24 114.24 214 120 Q211.76 114.24 206 112 Q211.76 109.76 214 104Z" fill="#25A398" stroke="none"/>
+<path d="M206 85 Q207.4 88.6 211 90 Q207.4 91.4 206 95 Q204.6 91.4 201 90 Q204.6 88.6 206 85Z" fill="#25A398" stroke="none"/>
+<path d="M222 132 Q223.12 134.88 226 136 Q223.12 137.12 222 140 Q220.88 137.12 218 136 Q220.88 134.88 222 132Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
+</div></div></section><section><h2>جاهزة للتحريك (Lottie) <small>كل حالة SVG بإطار 240×240 وطبقات بأسماء ثابتة، ونقطة الارتكاز مكتوبة في data-pivot</small></h2>
+<div class="layers"><div><h3>صفّور</h3><code>shadow · feet › foot-right / foot-left · body › face-plate · face › cheeks / eyes › eye-right, eye-left / brow / mouth · arm-right · arm-left · fx / fx-back · tilt / jump</code></div>
+<div><h3>معيار</h3><code>shadow · feet · torso › chest-equals · head › antenna › antenna-light › bulb / glow-inner / glow-outer / rays · ears · screen · face › eyes / mouth › dot-1..3 · arm-right · arm-left · fx / fx-back · tilt / jump</code></div>
+<div><h3>القواعد</h3><ul><li>رمشة كل 4 ثواني بس وهي ساكنة، وما فيه حركة دائمة غيرها.</li><li>العنبري والكونفيتي في «احتفال» بس (قاعدة الإنجاز).</li><li>احتفال واحد في نفس اللحظة، والضغط يخلّصه.</li><li>تقليل الحركة: SVG ثابت مع fade 150ms.</li></ul></div></div></section>
+<footer>المرحلة 0، الخطوة 3 · معتمدة · المصدر: design/characters/src/gen_characters.py · الحركات: motion.json</footer>
+<script>
+document.querySelectorAll('.ch g[data-pivot]').forEach(g=>{const [x,y]=g.dataset.pivot.split(' ');g.style.transformOrigin=x+'px '+y+'px'});
+function replay(el){el.classList.remove('play');void el.offsetWidth;el.classList.add('play')}
+if(!location.search.includes('static')){document.querySelectorAll('.stage').forEach((s,i)=>setTimeout(()=>replay(s),300+i*150));document.querySelectorAll('.stage').forEach(s=>s.classList.add('blink'))}
+</script></body></html>

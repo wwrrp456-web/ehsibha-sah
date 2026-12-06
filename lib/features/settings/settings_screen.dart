@@ -1,0 +1,106 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/app_tokens.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/common.dart';
+import '../../progress/models/app_settings.dart';
+import '../../progress/progress_controller.dart';
+
+/// الإعدادات: الوضع الليلي، حجم خط الشرح، والأصوات. الباقي في مراحل لاحقة.
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(settingsProvider);
+    final ctrl = ref.read(settingsProvider.notifier);
+    final type = context.type;
+
+    Widget section(String title, List<Widget> children) => Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(title, style: type.titleSmall.copyWith(color: context.colors.textSecondary)),
+            const SizedBox(height: AppSpacing.xs),
+            SurfaceCard(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)),
+          ]),
+        );
+
+    Widget later(AppIcons icon, String title, String when) => ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: AppIcon(icon, color: context.colors.textSecondary),
+          title: Text(title),
+          trailing: Text(when, style: type.caption),
+          onTap: () => showToast(context, '$title: $when'),
+        );
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(AppSpacing.screenPadding),
+        children: [
+          Text('الإعدادات', style: type.headline.copyWith(fontSize: 28)),
+          const SizedBox(height: AppSpacing.md),
+          section('الشكل', [
+            Row(children: [
+              const AppIcon(AppIcons.moon),
+              const SizedBox(width: AppSpacing.sm),
+              Text('الوضع الليلي (Dark Mode)', style: type.body),
+            ]),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedButton<AppThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: AppThemeMode.system, label: Text('مثل الجوال')),
+                ButtonSegment(value: AppThemeMode.light, label: Text('فاتح')),
+                ButtonSegment(value: AppThemeMode.dark, label: Text('داكن')),
+              ],
+              selected: {s.themeMode},
+              onSelectionChanged: (v) => ctrl.update((x) => x.copyWith(themeMode: v.first)),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text('حجم خط الشرح', style: type.body),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedButton<LessonTextScale>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: LessonTextScale.small, label: Text('صغير')),
+                ButtonSegment(value: LessonTextScale.normal, label: Text('عادي')),
+                ButtonSegment(value: LessonTextScale.large, label: Text('كبير')),
+                ButtonSegment(value: LessonTextScale.xlarge, label: Text('أكبر')),
+              ],
+              selected: {s.lessonTextScale},
+              onSelectionChanged: (v) => ctrl.update((x) => x.copyWith(lessonTextScale: v.first)),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                borderRadius: AppRadius.input,
+              ),
+              child: Text('كذا بيطلع نص الشرح في الدرس.', style: context.lessonType(s.lessonTextScale).lessonBody),
+            ),
+          ]),
+          section('الأصوات', [
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              secondary: const AppIcon(AppIcons.sound),
+              title: const Text('مؤثرات صوتية'),
+              subtitle: const Text('صوت خفيف عند الحل الصح وإكمال الدرس'),
+              value: s.soundEnabled,
+              onChanged: (v) => ctrl.update((x) => x.copyWith(soundEnabled: v)),
+            ),
+          ]),
+          section('قريباً', [
+            later(AppIcons.bell, 'التذكير اليومي', 'المرحلة 5'),
+            later(AppIcons.key, 'مفتاح Gemini', 'المرحلة 3'),
+            later(AppIcons.backup, 'النسخة الاحتياطية', 'المرحلة 5'),
+            later(AppIcons.report, 'البلاغات', 'المرحلة 5'),
+          ]),
+          Center(child: Text('احسبها صح · نسخة تجريبية 0.1', style: type.caption)),
+        ],
+      ),
+    );
+  }
+}

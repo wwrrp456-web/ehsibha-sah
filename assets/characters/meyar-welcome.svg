@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — ترحيب">
+<title>معيار — ترحيب</title>
+<g id="meyar-welcome" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="arm-right" data-pivot="84 158">
+<path d="M84 158 Q66 168 68 186" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="68" cy="190" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="156 154">
+<path d="M156 154 Q188 148 198 120" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="200" cy="114" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<circle id="bulb" cx="120" cy="28" r="9" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<rect x="94" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<rect x="134" y="84.0" width="12" height="18" rx="6" fill="#5FD3C6" stroke="none"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M108 108 Q120 122 132 108Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="fx">
+<path d="M216 100 Q226 112 220 128" stroke="#25A398" stroke-width="4.5"/>
+<path d="M226 92 Q238 112 230 136" stroke="#25A398" stroke-width="4" stroke-opacity="0.6"/>
+</g>
+</g>
+</svg>

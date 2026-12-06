@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تفكير">
+<title>صفّور — تفكير</title>
+<g id="saffour-thinking" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="tilt" data-pivot="120 200" transform="rotate(-5 120 200)">
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="110" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="111.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<ellipse cx="136" cy="100" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="137.9" cy="97.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="brow" data-pivot="133 86">
+<path d="M126 88 Q133 83 141 87" stroke="#0F3D3A" stroke-width="4.5"/>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M112 129 Q117 125 121 128 T130 127" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 132">
+<path d="M62 132 Q66 176 100 172" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="104" cy="170" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 124">
+<path d="M178 124 Q194 140 190 158" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="190" cy="162" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="fx">
+<circle id="bubble-1" cx="176" cy="66" r="4" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<circle id="bubble-2" cx="188" cy="48" r="6.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="4"/>
+<g id="bubble-3" data-pivot="208 24">
+<circle cx="208" cy="24" r="17" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27" stroke="#25A398" stroke-width="4.5"/>
+<circle cx="208" cy="34" r="2.6" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</g>
+</svg>
