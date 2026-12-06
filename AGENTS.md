@@ -17,7 +17,11 @@
 assets/content/        المحتوى الجاهز (README.md + 7 ملفات JSON) — لا تعيد كتابته
 docs/                  وثيقة الفكرة (docx + md) وملف الحالة STATUS.md
 specs/                 مواصفات Spec Kit لكل مرحلة + ROADMAP.md
-design/                (يُنشأ في المرحلة 0) الشعار، الهوية، الشخصيات، الشاشات
+design/                الشعار، الهوية (tokens.json)، الشخصيات، الشاشات — معتمدة
+lib/                   كود تطبيق Flutter (المرحلة 1+)
+test/                  اختبارات Flutter
+android/               إعداد أندرويد
+assets/fonts, brand    خط Readex Pro والأيقونة
 .specify/              إعدادات GitHub Spec Kit (الدستور، القوالب، السكربتات)
 .claude/skills/        أوامر Spec Kit لـ Claude Code (/speckit-*)
 ```
