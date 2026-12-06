@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احسبها صح — تصاميم الشاشات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* احسبها صح — تصاميم الشاشات. القيم كلها من design/identity/tokens.json */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#EEF3F2;color:#0F3D3A;font:16px/1.65 "Readex Pro","Noto Sans Arabic",system-ui,sans-serif;direction:rtl}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+
+/* ===== الصفحة (خارج الجوال) ===== */
+.page-hero{background:#167A71;color:#fff;padding:40px max(4vw,20px) 44px;position:relative;overflow:hidden}
+.page-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;max-width:1400px;margin:0 auto;position:relative}
+.page-hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.25}
+.page-hero p.lead{font-size:18px;opacity:.92;margin-top:12px;max-width:60ch;line-height:1.8}
+.page-hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.page-hero .chips a{color:#fff;text-decoration:none;border:1.5px solid #ffffff66;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.page-hero .chips a:hover{background:#ffffff22}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.ctrl .seg{display:inline-flex;background:#0F3D3A55;border-radius:999px;padding:4px}
+.ctrl .seg button{color:#fff;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.ctrl .seg button[aria-pressed=true]{background:#fff;color:#0F3D3A}
+.ctrl .note{font-size:13px;opacity:.85}
+.page-hero .bgpat{position:absolute;inset:0;opacity:.09;background-size:160px}
+.proto-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.proto-wrap .cap{font-size:13px;opacity:.85}
+
+.sec{max-width:1400px;margin:0 auto;padding:48px max(4vw,20px) 8px}
+.sec>h2{font-size:30px;line-height:1.3;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec>h2 .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#167A71;color:#fff;font-size:20px}
+.sec>h2 small{font-size:15px;font-weight:400;color:#4A6764}
+.sec .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px;margin:14px 0 22px;color:#24504c;font-size:15px;line-height:1.75;padding:0;list-style:none}
+.sec .about li{position:relative;padding-inline-start:18px}
+.sec .about li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:#25A398}
+.row{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-start}
+.fig{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fig figcaption{font-size:14px;font-weight:500;color:#24504c;text-align:center;max-width:360px}
+.fig figcaption b{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:1px}
+.fig figcaption b.l{background:#fff;border:1px solid #CFE1DD;color:#0F3D3A}
+.fig figcaption b.d{background:#0E1E1D;color:#E6F4F1}
+figure{margin:0}
+.foot{max-width:1400px;margin:40px auto 0;padding:24px max(4vw,20px) 48px;color:#4A6764;font-size:14px;border-top:1px solid #CFE1DD}
+
+/* لوحة الملخّص */
+#overview{background:#fff}
+#overview .ov{display:grid;grid-template-columns:repeat(8,1fr);gap:18px;max-width:1700px;margin:0 auto;padding:36px 32px}
+#overview .ov .cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+#overview .ov .cell>span{font-size:15px;font-weight:600}
+#overview .ov .ovmini{width:194px;height:421px;overflow:hidden;border-radius:26px;box-shadow:0 8px 24px -8px #0F3D3A44}
+#overview .ov .ovmini .ph{transform:scale(.5389);transform-origin:top right}
+#overview .ovh{display:flex;align-items:center;justify-content:space-between;padding:32px 32px 0;max-width:1700px;margin:0 auto;gap:24px}
+#overview .ovh h2{font-size:34px}
+#overview .ovh p{color:#4A6764}
+
+/* ===== إطار الجوال ===== */
+.device{padding:10px;border-radius:46px;background:#0B1716;box-shadow:0 24px 48px -20px #0F3D3A66, inset 0 0 0 2px #2C4D4A;flex:none}
+.ph{width:360px;height:780px;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);isolation:isolate}
+.ph.full{height:auto;overflow:visible}
+.ph.full .scr{overflow:visible;flex:none}
+
+/* ===== ألوان الوضعين (tokens.json > color.light / color.dark) ===== */
+.t-light{--bg:#F6FAF9;--sf:#FFFFFF;--sv:#EEF5F3;--ol:#CFE1DD;--ol2:#9DBDB8;--tx:#0F3D3A;--tx2:#4A6764;--txd:#8AA5A1;
+ --pr:#167A71;--onpr:#FFFFFF;--prc:#E8F6F3;--onprc:#0F3D3A;--ac:#25A398;
+ --am:#FFB020;--onam:#0F3D3A;--amc:#FFF3D9;--onamc:#6B4500;
+ --wr:#C2413B;--wrc:#FDEDEB;--onwrc:#9E302B;--hc:#E8F6F3;--onhc:#0F3D3A;--lk:#B7CBC7;
+ --sh:0 2px 8px #0F3D3A14;--shr:0 6px 20px -4px #0F3D3A24;--scrim:#0F3D3A66;
+ --cv:#FFFFFF;--grid:#E2EEEB;--axis:#0F3D3A;--sfill:#25A39833;--sstroke:#167A71;--sec:#4A676422;--secs:#4A6764;--hl:#FFB020;
+ --symop:.06;--zrop:.14;--dotop:.10;--mint:#E8F6F3}
+.t-dark{--bg:#0E1E1D;--sf:#152B29;--sv:#1C3936;--ol:#2C4D4A;--ol2:#4C726E;--tx:#E6F4F1;--tx2:#9DBDB8;--txd:#5E7F7A;
+ --pr:#5FD3C6;--onpr:#0E1E1D;--prc:#1C3936;--onprc:#CFF2EC;--ac:#5FD3C6;
+ --am:#FFC24D;--onam:#0E1E1D;--amc:#3A2A0C;--onamc:#FFD27A;
+ --wr:#FF8F87;--wrc:#3D1E1C;--onwrc:#FFB1AB;--hc:#1C3936;--onhc:#CFF2EC;--lk:#3A5753;
+ --sh:none;--shr:none;--scrim:#00000099;
+ --cv:#152B29;--grid:#22403D;--axis:#E6F4F1;--sfill:#5FD3C633;--sstroke:#5FD3C6;--sec:#9DBDB822;--secs:#9DBDB8;--hl:#FFC24D;
+ --symop:.07;--zrop:.16;--dotop:.12;--mint:#1C3936}
+
+/* ===== الخط (tokens.json > typography) ===== */
+.ph{--ls:1;font-size:16px;line-height:1.65}
+.display{font-size:32px;line-height:1.3;font-weight:700}
+.headline{font-size:24px;line-height:1.4;font-weight:700}
+.title{font-size:20px;line-height:1.45;font-weight:600}
+.title.ls{font-size:calc(20px*var(--ls))}
+.tsm{font-size:16px;line-height:1.5;font-weight:600}
+.lb{font-size:calc(18px*var(--ls));line-height:1.75}
+.body{font-size:16px;line-height:1.65}
+.label{font-size:14px;line-height:1.4;font-weight:500}
+.cap{font-size:12px;line-height:1.5}
+.en{direction:ltr;unicode-bidi:isolate;font-size:.82em;color:var(--tx2);font-weight:400}
+.en-b{direction:ltr;unicode-bidi:isolate;font-size:14px;color:var(--tx2);display:block;text-align:right}
+.mut{color:var(--tx2)}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-feature-settings:"tnum"}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;font-size:.86em;margin:0 .08em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .18em .04em}
+.fr>span:last-child{padding-top:.04em}
+
+/* ===== شريط الحالة والتنقل ===== */
+.sbar{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600;direction:rtl;position:relative;z-index:3}
+.sbar .si{display:flex;gap:5px;align-items:center;direction:ltr}
+.sbar .si i{display:block;background:currentColor;border-radius:2px}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.bnav{flex:none;height:72px;display:flex;background:var(--sf);border-top:1px solid var(--ol);padding:6px 6px 0;position:relative;z-index:3}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--tx2);font-size:12px;font-weight:500}
+.bnav .pill{width:56px;height:32px;border-radius:999px;display:grid;place-items:center}
+.bnav .pill svg{width:24px;height:24px}
+.bnav button.on{color:var(--pr);font-weight:600}
+.bnav button.on .pill{background:var(--prc)}
+.bnav button.on svg{stroke-width:2.5}
+.gest{flex:none;height:18px;display:grid;place-items:center;background:var(--sf)}
+.gest i{width:108px;height:4px;border-radius:4px;background:var(--tx);opacity:.35}
+.gest.bare{background:transparent}
+
+/* ===== عناصر عامة ===== */
+.pad{padding:0 20px}
+.card{background:var(--sf);border-radius:24px;padding:16px;box-shadow:var(--sh);border:1px solid var(--ol)}
+.t-light .card{border-color:transparent}
+.i{width:24px;height:24px;flex:none}
+.i.sm{width:20px;height:20px}.i.lg{width:32px;height:32px}
+.b{height:56px;border-radius:16px;font-size:17px;font-weight:600;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;transition:transform 90ms}
+.b:active{transform:scale(.98)}
+.b-pr{background:var(--pr);color:var(--onpr)}
+.b-am{background:var(--am);color:var(--onam)}
+.b-out{border:1.5px solid var(--ol2);color:var(--pr)}
+.b-ton{background:var(--prc);color:var(--onprc)}
+.b-sm{height:44px;font-size:15px;width:auto;padding:0 16px;border-radius:14px}
+.b-xs{height:36px;font-size:14px;width:auto;padding:0 14px;border-radius:999px}
+.b[disabled]{opacity:.45}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--prc);color:var(--onprc);font-size:13px;font-weight:500;white-space:nowrap}
+.chip .i{width:16px;height:16px}
+.chip.out{background:transparent;border:1.5px solid var(--ol)}
+.ibtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--tx)}
+.ibtn:hover{background:var(--sv)}
+.bar8{height:8px;border-radius:8px;background:var(--sv);overflow:hidden}
+.bar8>i{display:block;height:100%;background:var(--pr);border-radius:8px;margin-inline-start:0}
+.chr{display:block;flex:none}
+.chr svg{width:100%;height:100%;display:block}
+.sp{flex:1}
+.flx{display:flex;align-items:center;gap:10px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hr{height:1px;background:var(--ol);margin:0 16px}
+
+/* الأنماط (pattern) */
+.pat-sym,.pat-zr,.pat-dots,.pat-grid{position:relative;isolation:isolate}
+.pat-sym::before,.pat-zr::before,.pat-dots::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pat-sym::before{background:var(--sym) 0 0/160px 160px repeat;opacity:var(--symop)}
+.pat-zr::before{background:var(--zr) center/240px 240px repeat;opacity:var(--zrop)}
+.pat-dots::before{background:radial-gradient(circle,var(--tx) 1.3px,transparent 1.6px) 0 0/20px 20px;opacity:var(--dotop);border-radius:inherit}
+.pat-grid{background-color:var(--cv);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+
+/* ===== الرئيسية ===== */
+.home-hero{padding:4px 20px 22px;background:var(--prc);border-radius:0 0 32px 32px}
+.t-dark .home-hero{background:var(--sf)}
+.home-top{display:flex;align-items:center;gap:10px;height:52px}
+.home-top .logo{width:30px;height:30px;border-radius:8px;overflow:hidden}
+.home-top .logo svg{width:100%;height:100%}
+.home-top .nm{font-weight:700;font-size:17px}
+.streak-pill{display:flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:999px;background:var(--sf);font-weight:700;font-size:15px;color:var(--tx)}
+.t-dark .streak-pill{background:var(--sv)}
+.streak-pill .i{color:var(--am);fill:var(--amc)}
+.greet{display:flex;align-items:flex-end;gap:4px;margin-top:6px}
+.greet .txt{flex:1;padding-bottom:18px}
+.bubble{position:relative;background:var(--sf);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.55;box-shadow:var(--sh);margin-top:12px;display:inline-block}
+.t-dark .bubble{background:var(--sv)}
+.bubble::after{content:"";position:absolute;inset-inline-end:-6px;bottom:14px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.bubble.tail-s{margin-inline-start:10px}
+.bubble.tail-s::after{inset-inline-end:auto;inset-inline-start:-6px}
+.week{display:flex;justify-content:space-between;margin-top:14px}
+.week .d{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--tx2);font-weight:500}
+.week .d i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ol);font-style:normal}
+.week .d.ok i{background:var(--pr);border-color:var(--pr);color:var(--onpr)}
+.week .d.ok i svg{width:18px;height:18px;stroke-width:3}
+.week .d.miss i{background:var(--sv);border-color:var(--sv)}
+.week .d.today{color:var(--tx);font-weight:700}
+.week .d.today i{border:2px dashed var(--am)}
+.continue{margin:-2px 20px 0;padding:18px}
+.continue .kick{display:flex;align-items:center;gap:8px;color:var(--tx2);font-size:13px;font-weight:500}
+.go{height:64px;font-size:19px;border-radius:18px;margin-top:16px;box-shadow:var(--shr)}
+.go .arr{width:32px;height:32px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+.t-dark .go .arr{background:#0E1E1D22}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px 20px}
+.tile{background:var(--sf);border-radius:20px;padding:14px;box-shadow:var(--sh);border:1px solid transparent;display:flex;flex-direction:column;gap:6px;text-align:start}
+.t-dark .tile{border-color:var(--ol)}
+.tile .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--prc);color:var(--pr)}
+.sect-h{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 10px}
+.sect-h a{color:var(--pr);font-size:14px;font-weight:600;text-decoration:none}
+
+/* ===== الخريطة ===== */
+.appbar{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 20px;min-height:56px}
+.appbar .headline{flex:1}
+.units{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 12px;scrollbar-width:none}
+.units::-webkit-scrollbar{display:none}
+.unit-chip{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ol);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--tx)}
+.unit-chip .n{width:22px;height:22px;border-radius:50%;background:var(--sv);display:grid;place-items:center;font-size:12px;font-weight:700}
+.unit-chip.on{background:var(--pr);border-color:var(--pr);color:var(--onpr)}
+.unit-chip.on .n{background:#ffffff33}
+.t-dark .unit-chip.on .n{background:#0E1E1D33}
+.unit-chip.done .n{background:var(--pr);color:var(--onpr)}
+.unit-chip.lock{color:var(--txd)}
+.unit-card{margin:0 20px;display:flex;align-items:center;gap:14px}
+.ring{width:56px;height:56px;flex:none;position:relative;display:grid;place-items:center;font-weight:700;font-size:14px}
+.ring svg{position:absolute;inset:0;transform:scaleX(-1)}
+.path-wrap{position:relative;margin:8px 20px 0}
+.path-wrap svg.road{position:absolute;inset:0;overflow:visible}
+.st{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center}
+.st .i{width:28px;height:28px}
+.st.done{background:var(--pr);color:var(--onpr);box-shadow:0 4px 0 color-mix(in srgb,var(--pr) 60%,#000)}
+.st.done .i{stroke-width:3}
+.st.cur{background:var(--sf);color:var(--pr);border:4px solid var(--pr);box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 22%,transparent)}
+.st.lock{background:var(--sv);color:var(--txd);border:2px solid var(--ol)}
+.st.test{width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:24px}
+.st.test.done{background:var(--amc);color:var(--onamc);border:2.5px solid var(--am);box-shadow:none}
+.st-lbl{position:absolute;width:150px;margin-left:-75px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1.45;font-weight:500;color:var(--tx)}
+.st-lbl.side{width:124px;margin:0;transform:translateY(-50%);font-size:14px}
+.st-lbl.side.l{align-items:flex-start;text-align:right}
+.st-lbl.side.r{align-items:flex-end;text-align:left}
+.st-lbl.lock{color:var(--tx2);font-weight:400}
+.st-lbl .cap{display:block;color:var(--tx2)}
+.st-lbl.curl{font-weight:700;color:var(--pr)}
+.st-flag{position:absolute;transform:translate(-50%,-100%);background:var(--pr);color:var(--onpr);font-size:13px;font-weight:600;padding:5px 12px;border-radius:12px;white-space:nowrap}
+.st-flag::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--ac) 8%,transparent)}}
+.next-unit{margin:8px 20px 24px;display:flex;gap:12px;align-items:center;background:var(--sv);border-radius:20px;padding:14px;color:var(--tx2)}
+
+/* ===== الدرس (قصص) ===== */
+.lesson-top{padding:4px 12px 0 12px;flex:none}
+.segs{display:flex;gap:4px;padding:6px 8px 4px}
+.segs i{flex:1;height:4px;border-radius:4px;background:var(--ol);overflow:hidden;position:relative}
+.segs i.on::after{content:"";position:absolute;inset:0;background:var(--pr)}
+.segs i.cur::after{content:"";position:absolute;inset:0;inset-inline-end:40%;background:var(--pr)}
+.ltitle{display:flex;align-items:center;gap:4px;height:48px}
+.ltitle .t{flex:1;text-align:center;font-size:14px;font-weight:600;line-height:1.3}
+.ltitle .t small{display:block;font-weight:400;color:var(--tx2);font-size:12px}
+.story{flex:1;position:relative;padding:4px 16px 0;overflow:hidden}
+.scard{height:100%;background:var(--sf);border-radius:28px;padding:20px 20px 24px;box-shadow:var(--shr);border:1px solid transparent;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:14px;transition:transform 280ms cubic-bezier(.2,0,0,1),opacity 280ms}
+.t-dark .scard{border-color:var(--ol)}
+.scard::-webkit-scrollbar{display:none}
+.scard .kind{display:flex;align-items:center;gap:8px}
+.scard .kind .n{color:var(--tx2);font-size:12px;margin-inline-start:auto}
+.illu{border-radius:20px;background:var(--prc);display:grid;place-items:center;padding:8px 0;flex:none}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.term{background:var(--prc);color:var(--onprc);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.term b{font-weight:600;font-size:16px;line-height:1.4}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--prc);color:var(--pr);font-weight:700;font-size:15px;display:grid;place-items:center;margin-top:2px}
+.we{border-radius:20px;border:1.5px solid var(--ol);padding:16px}
+.we .prob{font-size:28px;font-weight:700;text-align:center;padding:6px 0 12px}
+.we .ws{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--ol)}
+.we .ws .k{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pr);color:var(--onpr);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.we .ws.hide{opacity:.0;height:0;padding:0;overflow:hidden;border:0}
+.ans{background:var(--prc);color:var(--onprc);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:600}
+.lnav{flex:none;display:flex;gap:10px;padding:14px 16px 6px;align-items:center}
+.lnav .b-out{flex:0 0 112px}
+.meyar-fab{position:absolute;inset-inline-start:auto;left:18px;bottom:96px;z-index:4;display:flex;align-items:flex-end;gap:0}
+.meyar-fab .chr{width:64px;height:64px;filter:drop-shadow(0 4px 10px #0F3D3A33)}
+.meyar-fab .tip{background:var(--tx);color:var(--bg);font-size:12px;font-weight:500;padding:6px 10px;border-radius:12px 12px 12px 4px;margin-bottom:46px;margin-left:-6px;white-space:nowrap}
+.swipe-hint{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--tx2);font-size:12px}
+
+/* شريط الكسور */
+.fb{border-radius:20px;padding:16px 14px;border:1.5px solid var(--ol)}
+.fb-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.fb-row .lab{width:64px;text-align:center;font-weight:700;font-size:17px;flex:none}
+.fbar{flex:1;height:40px;border-radius:10px;border:2px solid var(--axis);display:flex;position:relative;overflow:hidden;background:var(--cv)}
+.fbar .cell{flex:1;border-inline-start:1.5px solid var(--ol2);position:relative;z-index:1}
+.fbar .cell:first-child{border:0}
+.fbar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--sfill);border-inline-end:2.5px solid var(--sstroke);transition:width 250ms}
+.fbar .fill.hl{background:color-mix(in srgb,var(--hl) 40%,transparent);border-color:var(--hl)}
+.fbar .fill.b2{background:var(--sec);border-color:var(--secs)}
+.fb-ctl{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--sv);border-radius:999px;padding:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;background:var(--sf);display:grid;place-items:center;color:var(--pr);font-size:22px;font-weight:600;box-shadow:var(--sh)}
+.stepper b{min-width:36px;text-align:center;font-size:20px}
+.fb-msg{margin-top:12px;border-radius:14px;padding:10px 12px;font-size:15px;font-weight:500;background:var(--sv);display:flex;gap:8px;align-items:center}
+.fb-msg.hl{background:var(--amc);color:var(--onamc)}
+
+/* ===== التمارين ===== */
+.ex-top{display:flex;align-items:center;gap:8px;padding:2px 12px;height:56px;flex:none}
+.ex-top .prog{flex:1;display:flex;gap:6px}
+.ex-top .prog i{flex:1;height:8px;border-radius:8px;background:var(--sv)}
+.ex-top .prog i.ok{background:var(--pr)}
+.ex-top .prog i.cur{background:color-mix(in srgb,var(--pr) 35%,var(--sv))}
+.ex-body{padding:4px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.qcard{padding:20px;text-align:center}
+.qcard .q{font-size:calc(30px*var(--ls));font-weight:700;line-height:1.5;margin-top:10px}
+.qcard .q.txt{font-size:calc(20px*var(--ls));line-height:1.6}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{min-height:72px;border-radius:16px;background:var(--sf);border:1.5px solid var(--ol);display:flex;align-items:center;justify-content:center;font-size:calc(22px*var(--ls));font-weight:600;position:relative;padding:8px;box-shadow:var(--sh);transition:transform 150ms,border-color 150ms,background 150ms}
+.choice:active{transform:scale(.97)}
+.choice .mk{position:absolute;top:8px;inset-inline-start:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.choice .mk svg{width:16px;height:16px;stroke-width:3}
+.choice.ok{border:2.5px solid var(--am);background:var(--amc);color:var(--onamc)}
+.choice.ok .mk{background:var(--am);color:var(--onam)}
+.choice.bad{border:1.5px solid var(--wr);background:var(--wrc);color:var(--onwrc)}
+.choice.bad .mk{background:var(--wr);color:var(--sf)}
+.choice.reveal{border:2.5px solid var(--pr);color:var(--tx)}
+.choice.reveal .mk{background:var(--pr);color:var(--onpr)}
+.choice.off{opacity:.55}
+.choice.sel{border:2.5px solid var(--pr);background:var(--prc)}
+.choices.list{grid-template-columns:1fr}
+.choices.list .choice{min-height:60px;justify-content:flex-start;padding:0 18px;font-size:calc(19px*var(--ls))}
+.choices.list .choice .mk{position:static;margin-inline-start:auto}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--hc);color:var(--onhc);border-radius:20px;padding:12px 14px 14px 12px;animation:up 400ms cubic-bezier(.05,.7,.1,1)}
+.hint .chr{width:64px;height:64px;margin-top:-4px}
+.hint b{display:block;font-size:14px;color:var(--pr);margin-bottom:2px}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.reveal-line{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--tx)}
+.shake{animation:shake 400ms}
+@keyframes shake{20%{transform:translateX(6px)}40%{transform:translateX(-5px)}60%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+.win{position:absolute;inset-inline:0;bottom:0;z-index:5;background:var(--amc);color:var(--onamc);border-radius:32px 32px 0 0;padding:16px 20px 22px;animation:up 400ms cubic-bezier(.05,.7,.1,1);overflow:hidden}
+.win .flx{gap:12px}
+.win .chr{width:84px;height:84px;margin:-8px 0 -6px}
+.win h3{font-size:24px;line-height:1.3;color:var(--onamc)}
+.t-light .win h3{color:#0F3D3A}
+.win p{font-size:15px}
+.ask-link{display:inline-flex;align-items:center;gap:6px;color:var(--pr);font-weight:600;font-size:15px}
+
+/* لحظة الإنجاز (إكمال درس / نجاح اختبار) */
+.done-scr{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 24px 18px;overflow:hidden}
+.done-scr .chr{width:200px;height:200px}
+.done-scr .big{font-size:40px;font-weight:700;line-height:1.2;color:var(--tx)}
+.score{font-size:56px;font-weight:700;line-height:1.1;background:var(--am);color:var(--onam);direction:ltr;margin:8px 0 10px;padding:6px 26px;border-radius:24px}
+.score.no{background:var(--sv);color:var(--tx)}
+.statrow{display:flex;gap:10px;width:100%;margin-top:18px}
+.statrow>div{flex:1;background:var(--sf);border-radius:18px;padding:12px 6px;box-shadow:var(--sh);border:1px solid transparent}
+.t-dark .statrow>div{border-color:var(--ol)}
+.statrow b{display:block;font-size:20px;font-weight:700}
+.statrow b.am{color:var(--onamc)}
+.statrow>div>span{font-size:12px;color:var(--tx2)}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.confetti span{position:absolute;font-weight:700;line-height:1}
+.confetti.live span{animation:fall var(--d,1.4s) cubic-bezier(.3,.1,.6,1) var(--w,0s) both}
+@keyframes fall{from{transform:translateY(var(--y0,420px)) rotate(0)}55%{transform:translateY(-10px) rotate(160deg)}to{transform:translateY(0) rotate(300deg);opacity:1}}
+
+/* ===== الاختبار ===== */
+.qdots{display:flex;gap:6px;justify-content:center;flex:1}
+.qdots i{width:24px;height:8px;border-radius:8px;background:var(--sv)}
+.qdots i.a{background:var(--pr)}
+.qdots i.c{background:var(--pr);opacity:.4;width:32px}
+.weak{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--sf);border-radius:18px;box-shadow:var(--sh);border:1px solid transparent;text-align:start}
+.t-dark .weak{border-color:var(--ol)}
+.weak .ico{width:40px;height:40px;border-radius:12px;background:var(--wrc);color:var(--wr);display:grid;place-items:center;flex:none}
+.weak .ico.h{background:var(--prc);color:var(--pr)}
+.weak .tx{flex:1;line-height:1.4}
+.weak .tx b{display:block;font-weight:600;font-size:15px}
+.unlock{display:flex;gap:12px;align-items:center;background:var(--sf);border-radius:20px;padding:14px;width:100%;text-align:start;box-shadow:var(--sh);border:1px solid transparent}
+.t-dark .unlock{border-color:var(--ol)}
+
+/* ===== الإحصائيات ===== */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}
+.kpi{background:var(--sf);border-radius:20px;padding:14px 8px 12px;text-align:center;box-shadow:var(--sh);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px}
+.t-dark .kpi{border-color:var(--ol)}
+.kpi b{font-size:24px;line-height:1.2;font-weight:700}
+.kpi b small{font-size:14px;color:var(--tx2);font-weight:500}
+.kpi span{font-size:12px;color:var(--tx2);line-height:1.35}
+.kpi .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--prc);color:var(--pr)}
+.kpi .ico.fl{background:var(--amc);color:var(--am)}
+.urow{display:flex;align-items:center;gap:12px;padding:10px 0}
+.urow .n{width:32px;height:32px;border-radius:10px;background:var(--prc);color:var(--pr);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.urow.lock .n{background:var(--sv);color:var(--txd)}
+.urow .m{flex:1}
+.urow .m .flx{justify-content:space-between;font-size:14px;gap:6px}
+.urow .m .bar8{margin-top:6px}
+.urow.lock{color:var(--txd)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:120px;padding:8px 4px 0;border-bottom:1.5px solid var(--ol)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart i{width:100%;max-width:26px;border-radius:8px 8px 3px 3px;background:var(--ac);opacity:.85}
+.chart i.z{background:var(--sv);height:4px!important;opacity:1}
+.chart i.td{background:var(--pr);opacity:1}
+.chart small{font-size:11px;color:var(--tx2);font-weight:600}
+.cdays{display:flex;gap:10px;padding:6px 4px 0}
+.cdays span{flex:1;text-align:center;font-size:12px;color:var(--tx2)}
+.cdays span.td{color:var(--tx);font-weight:700}
+.att{display:flex;align-items:center;gap:12px;padding:10px 0}
+.att .badge{min-width:58px;height:34px;border-radius:999px;display:grid;place-items:center;font-weight:700;direction:ltr;font-size:15px}
+.att .badge.pass{background:var(--amc);color:var(--onamc)}
+.att .badge.fail{background:var(--sv);color:var(--tx2)}
+
+/* ===== المساعد ===== */
+.as-head{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;border-bottom:1px solid var(--ol);flex:none}
+.as-head .av{width:48px;height:48px;border-radius:16px;background:var(--prc);display:grid;place-items:center;overflow:hidden}
+.as-head .av .chr{width:52px;height:52px;margin-top:6px}
+.as-head .nm{font-weight:700;font-size:17px;line-height:1.3}
+.as-head .st{font-size:12px;color:var(--tx2);display:flex;align-items:center;gap:6px;position:static;width:auto;height:auto;margin:0;border-radius:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac);display:inline-block}
+.dot.off{background:var(--txd)}
+.ctx{margin:10px 16px 0;display:flex;align-items:center;gap:8px;background:var(--sv);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--tx2)}
+.ctx b{color:var(--tx);font-weight:600}
+.msgs{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:84%;padding:10px 14px;border-radius:20px;font-size:15.5px;line-height:1.7}
+.msg.me{align-self:flex-end;background:var(--pr);color:var(--onpr);border-start-end-radius:6px}
+.msg.bot{background:var(--sf);border:1px solid var(--ol);border-start-start-radius:6px}
+.t-light .msg.bot{border-color:transparent;box-shadow:var(--sh)}
+.msg.me .en{color:inherit;opacity:.85}
+.botrow{display:flex;align-items:flex-start;gap:8px;align-self:flex-start;max-width:92%}
+.botrow .msg{max-width:none}
+.botrow .mini{width:32px;height:32px;flex:none;border-radius:10px;background:var(--prc);overflow:hidden;display:grid;place-items:center}
+.botrow .mini .chr{width:36px;height:36px;margin-top:5px}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--tx2);animation:tp 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;flex:none}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ol);font-size:14px;font-weight:500;color:var(--pr);background:var(--sf)}
+.composer{flex:none;display:flex;gap:8px;align-items:center;padding:8px 12px 10px;border-top:1px solid var(--ol);background:var(--sf)}
+.composer .in{flex:1;height:48px;border-radius:24px;background:var(--sv);display:flex;align-items:center;padding:0 16px;color:var(--tx2);font-size:15px;border:0;outline:0;font:inherit}
+.composer .send{width:48px;height:48px;border-radius:50%;background:var(--pr);color:var(--onpr);display:grid;place-items:center}
+.composer .send svg{transform:scaleX(-1)}
+.notice{margin:0 12px 10px;background:var(--sv);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.notice .flx{align-items:flex-start;gap:12px}
+.notice .ico{width:40px;height:40px;border-radius:12px;background:var(--sf);display:grid;place-items:center;color:var(--tx2);flex:none}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;gap:10px}
+.sysline{align-self:center;font-size:12px;color:var(--tx2);background:var(--sv);padding:4px 12px;border-radius:999px}
+
+/* ===== الإعدادات ===== */
+.sgroup{margin:0 20px 16px}
+.sgroup>h3{font-size:14px;font-weight:600;color:var(--tx2);margin:0 4px 8px}
+.sgroup .card{padding:4px 0}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:60px}
+.srow .ico{width:40px;height:40px;border-radius:12px;background:var(--prc);color:var(--pr);display:grid;place-items:center;flex:none}
+.srow .tx{flex:1;line-height:1.4}
+.srow .tx b{display:block;font-weight:500;font-size:16px}
+.srow .tx span{font-size:13px;color:var(--tx2)}
+.sw{width:52px;height:32px;border-radius:999px;background:var(--sv);border:2px solid var(--ol2);position:relative;flex:none;transition:background 150ms}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;background:var(--ol2);transition:all 150ms}
+.sw.on{background:var(--pr);border-color:var(--pr)}
+.sw.on::after{inset-inline-start:22px;width:24px;height:24px;top:2px;background:var(--onpr)}
+.segc{display:flex;background:var(--sv);border-radius:14px;padding:4px;margin:0 16px 12px}
+.segc button{flex:1;height:40px;border-radius:10px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--tx2)}
+.segc button.on{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:var(--sh)}
+.t-dark .segc button.on{background:var(--prc);color:var(--onprc)}
+.slider{margin:4px 16px 4px;display:flex;align-items:center;gap:12px}
+.slider .trk{flex:1;height:8px;border-radius:8px;background:var(--sv);position:relative}
+.slider .trk i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--pr);border-radius:8px}
+.slider .trk b{position:absolute;top:50%;width:28px;height:28px;margin:-14px -14px 0 0;border-radius:50%;background:var(--sf);border:3px solid var(--pr);box-shadow:var(--sh)}
+.slider .stops{position:absolute;inset:0;display:flex;justify-content:space-between}
+.slider .stops button{width:44px;height:44px;margin:-18px -18px 0}
+.preview{margin:8px 16px 14px;padding:12px 14px;border-radius:16px;background:var(--sv)}
+.keybox{margin:0 16px 14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--sv);direction:ltr}
+.keybox code{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--tx2);letter-spacing:1px}
+.okpill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--pr);background:var(--prc);padding:3px 10px;border-radius:999px;direction:rtl}
+.btnrow{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+.btnrow .b{flex:1}
+.kstep{display:flex;gap:12px;align-items:flex-start}
+.kstep .k{width:32px;height:32px;border-radius:50%;background:var(--pr);color:var(--onpr);display:grid;place-items:center;font-weight:700;flex:none}
+.kinput{display:flex;align-items:center;gap:8px;height:52px;border-radius:12px;border:2px solid var(--pr);padding:0 8px 0 12px;background:var(--sf);direction:ltr;margin-top:8px}
+.kinput span{flex:1;color:var(--txd);font-size:14px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:9;background:var(--tx);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;animation:up 250ms}
+
+@media (max-width:900px){.page-hero .wrap{grid-template-columns:1fr}#overview .ov{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="page-hero"><div class="bgpat"></div><div class="wrap">
+ <div>
+  <div style="font-size:14px;font-weight:600;opacity:.85">المرحلة 0 · الخطوة 4 · مسودة للاعتماد</div>
+  <h1>الشاشات الثمان<br>بالهوية المعتمدة</h1>
+  <p class="lead">جرّب الجوال اللي جنبك: كل الأزرار تشتغل. كمّل الدرس واسحب البطاقات، حل التمارين وشوف التلميح والاحتفال، ادخل اختبار الوحدة 1 من الخريطة، وكلّم معيار. المحتوى كله من ملفات الدروس كما هو (الدرس u2l3 واختبار الوحدة 1).</p>
+  <div class="ctrl"><span class="seg"><button data-ctl-theme="light">فاتح</button><button data-ctl-theme="dark">داكن</button></span>
+   <span class="seg"><button data-ctl-ls="0.9">خط صغير</button><button data-ctl-ls="1">عادي</button><button data-ctl-ls="1.15">كبير</button><button data-ctl-ls="1.3">كبير جداً</button></span></div>
+  <div class="chips"><a href="#" data-ctl-go="home">الرئيسية</a><a href="#" data-ctl-go="map">الخريطة</a><a href="#" data-ctl-go="lesson">درس</a><a href="#" data-ctl-go="exercise">تمرين</a><a href="#" data-ctl-go="quiz">اختبار الوحدة 1</a><a href="#" data-ctl-go="stats">إحصائيات</a><a href="#" data-ctl-go="assistant">معيار</a><a href="#" data-ctl-go="assistant:nokey">معيار بدون مفتاح</a><a href="#" data-ctl-go="settings">الإعدادات</a></div>
+  <div class="chips" style="margin-top:10px"><a href="#home">1. الرئيسية</a><a href="#map">2. خريطة الدروس</a><a href="#lesson">3. الدرس</a><a href="#exercise">4. التمارين</a><a href="#quiz">5. الاختبار</a><a href="#stats">6. الإحصائيات ونقاط الضعف</a><a href="#assistant">7. المساعد (معيار)</a><a href="#settings">8. الإعدادات</a></div>
+ </div>
+ <div class="proto-wrap"><div class="device"><div class="ph" id="proto"></div></div><span class="cap">نموذج تفاعلي · 360×780dp</span></div>
+</div></header>
+
+<section id="overview"><div class="ovh"><div><h2>اللوحة: 8 شاشات × وضعين</h2><p>فوق الفاتح وتحت الداكن. التفاصيل والحالات تحت كل شاشة.</p></div></div>
+<div class="ov"><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "home", "theme": "light"}'></div></div><span>1. الرئيسية</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "map", "theme": "light"}'></div></div><span>2. خريطة الدروس</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 2, "fb": 6}'></div></div><span>3. الدرس</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "exercise", "theme": "light", "state": "wrong1"}'></div></div><span>4. التمارين</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "quiz", "theme": "light", "state": "pass"}'></div></div><span>5. الاختبار</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "stats", "theme": "light"}'></div></div><span>6. الإحصائيات ونقاط الضعف</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "assistant", "theme": "light"}'></div></div><span>7. المساعد</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "settings", "theme": "light"}'></div></div><span>8. الإعدادات</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "home", "theme": "dark"}'></div></div><span>1. الرئيسية</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "map", "theme": "dark"}'></div></div><span>2. خريطة الدروس</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "lesson", "theme": "dark", "card": 2, "fb": 6}'></div></div><span>3. الدرس</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "exercise", "theme": "dark", "state": "wrong1"}'></div></div><span>4. التمارين</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "quiz", "theme": "dark", "state": "pass"}'></div></div><span>5. الاختبار</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "stats", "theme": "dark"}'></div></div><span>6. الإحصائيات ونقاط الضعف</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "assistant", "theme": "dark"}'></div></div><span>7. المساعد</span></div><div class="cell"><div class="ovmini"><div class="ph" data-spec='{"screen": "settings", "theme": "dark"}'></div></div><span>8. الإعدادات</span></div></div></section>
+
+<section class="sec" id="home"><h2><span class="n">1</span>الرئيسية<small>صفّور يرحّب + السلسلة + «كمّل درسك»</small></h2><ul class="about"><li>صفّور بحالة الترحيب (120dp+) وفقاعة كلام تذكّر بالسلسلة.</li><li>السلسلة اليومية: آخر 7 أيام، واليوم بإطار عنبري منقّط لين يحل درس (العنبري للشعلة والإنجاز بس).</li><li>بطاقة الدرس الحالي بزر كبير 64dp «كمّل درسك» يفتح الدرس مباشرة.</li><li>اقتراحات: نقطة ضعف للمراجعة، واختصار لمعيار. نمط «رموز هادية» في الرأس فقط.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "home", "theme": "light"}' data-key="01-home-light" data-long="1"></div></div><figcaption>الرئيسية<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "home", "theme": "dark"}' data-key="01-home-dark" data-long="1"></div></div><figcaption>الرئيسية<b class="d">داكن</b></figcaption></figure></div></section><section class="sec" id="map"><h2><span class="n">2</span>خريطة الدروس<small>طريق متعرّج، كل محطة درس</small></h2><ul class="about"><li>محطات 64dp: المكتمل فيروزي بعلامة ✓، الحالي بحلقة تنبض وصفّور جنبه و«ابدأ من هنا»، والمقفل رمادي بقفل.</li><li>الطريق مكتمل لين الدرس الحالي، وبعده منقّط. آخره «اختبار الوحدة» (ينفتح بعد كل الدروس).</li><li>شرائح الوحدات الست فوق، وحلقة تقدّم الوحدة. الوحدة 1 مكتملة واختبارها بنجمة عنبرية (إنجاز).</li><li>عناوين الدروس من ملفات المحتوى كما هي.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "map", "theme": "light"}' data-key="02-map-light" data-long="1"></div></div><figcaption>الوحدة 2 (الحالية)<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "map", "theme": "dark"}' data-key="02-map-dark" data-long="1"></div></div><figcaption>الوحدة 2 (الحالية)<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "map", "theme": "light", "unit": 1}' data-key="02-map-unit1-light" data-long="1"></div></div><figcaption>الوحدة 1 مكتملة<b class="l">فاتح</b></figcaption></figure></div></section><section class="sec" id="lesson"><h2><span class="n">3</span>الدرس<small>بطاقات قصيرة تُسحب مثل القصص، بترتيب دليل المحتوى</small></h2><ul class="about"><li>7 بطاقات بالترتيب: من الحياة ← الشرح والمصطلحات ← جرّب بنفسك (رسم تفاعلي) ← الخطوات ← مثال محلول خطوة خطوة ← وين تستخدمها ← التمارين.</li><li>شرائط تقدّم فوق تمتلئ من اليمين، والسحب يمين = التالي، مع زرّي «السابق/التالي» لمن ما يحب السحب.</li><li>معيار في الزاوية (64dp) يفتح المساعد بسياق الدرس. وزر «بلّغ عن خطأ» فوق.</li><li>الرسم التفاعلي «شريط الكسور (fraction_bar)»: غيّر عدد القطع لين يتوحّد المقام، والعنبري يظهر بس لما توصل.</li><li>المعادلات والكسور LTR داخل النص العربي، والكسر يُكتب فوق بعض. حجم خط الشرح يتغيّر من الإعدادات.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 2, "fb": 6}' data-key="03-lesson-light" data-long="0"></div></div><figcaption>3: جرّب بنفسك<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "dark", "card": 2, "fb": 6}' data-key="03-lesson-dark" data-long="0"></div></div><figcaption>3: جرّب بنفسك<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 0}' data-key="03-lesson-1-real-light" data-long="0"></div></div><figcaption>1: من الحياة<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 1}' data-key="03-lesson-2-explain-light" data-long="0"></div></div><figcaption>2: الشرح والمصطلحات<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 3}' data-key="03-lesson-4-steps-light" data-long="0"></div></div><figcaption>4: الخطوات<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "dark", "card": 4, "ws": 2}' data-key="03-lesson-5-worked-dark" data-long="0"></div></div><figcaption>5: مثال محلول خطوة خطوة<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 5}' data-key="03-lesson-6-where-light" data-long="0"></div></div><figcaption>6: وين تستخدمها<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 6}' data-key="03-lesson-7-go-light" data-long="0"></div></div><figcaption>7: التمارين<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "lesson", "theme": "light", "card": 0, "ls": 1.3}' data-key="03-lesson-1-xlarge-light" data-long="0"></div></div><figcaption>خط الشرح «كبير جداً» (1.3×)<b class="l">فاتح</b></figcaption></figure></div></section><section class="sec" id="exercise"><h2><span class="n">4</span>التمارين<small>تلميح بعد أول خطأ، والجواب بعد الثاني</small></h2><ul class="about"><li>الضغط على خيار يتحقق فوراً. الخيارات 72dp بزوايا 16.</li><li>خطأ أول: الخيار أحمر هادي بعلامة ✗ وهزّة خفيفة، وبطاقة تلميح من معيار فيها نص hint من الملف. بدون صوت خطأ.</li><li>خطأ ثاني: الجواب الصحيح يتحدد بالفيروزي (مو عنبري، لأنه مو إنجاز) مع «ليش؟ اسأل معيار».</li><li>صح: الخيار عنبري، وورقة «صح عليك!» بنمط حلقات الصفر وصفّور يحتفل. بعد الثالث: شاشة «خلّصت الدرس!».</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "light", "state": "wrong1"}' data-key="04-exercise-light" data-long="0"></div></div><figcaption>خطأ أول ← تلميح<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "dark", "state": "wrong1"}' data-key="04-exercise-dark" data-long="0"></div></div><figcaption>خطأ أول ← تلميح<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "light", "state": "wrong2"}' data-key="04-exercise-wrong2-light" data-long="0"></div></div><figcaption>خطأ ثاني ← الجواب الصحيح<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "light", "state": "correct"}' data-key="04-exercise-correct-light" data-long="0"></div></div><figcaption>إجابة صحيحة<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "dark", "state": "correct"}' data-key="04-exercise-correct-dark" data-long="0"></div></div><figcaption>إجابة صحيحة<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "light", "state": "done"}' data-key="04-exercise-done-light" data-long="0"></div></div><figcaption>إكمال الدرس<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "exercise", "theme": "dark", "state": "done"}' data-key="04-exercise-done-dark" data-long="0"></div></div><figcaption>إكمال الدرس<b class="d">داكن</b></figcaption></figure></div></section><section class="sec" id="quiz"><h2><span class="n">5</span>الاختبار<small>اختبار الوحدة: النجاح من 6/8</small></h2><ul class="about"><li>أسئلة unit_test كما هي، بدون تلميحات وبدون تصحيح أثناء الاختبار. نقاط التقدّم فوق.</li><li>نجاح: الدرجة بالعنبري، حلقات الصفر وكونفيتي 40 قطعة، وبطاقة «انفتحت الوحدة 2».</li><li>رسوب: بدون أحمر ولا عنبري. صفّور يشجّع، والدروس المرتبطة بالأسئلة الخاطئة (lesson_id) تطلع كنقاط ضعف بزر «راجع».</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "quiz", "theme": "light", "state": "pass"}' data-key="05-quiz-light" data-long="0"></div></div><figcaption>نتيجة النجاح<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "quiz", "theme": "dark", "state": "pass"}' data-key="05-quiz-dark" data-long="0"></div></div><figcaption>نتيجة النجاح<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "quiz", "theme": "light", "state": "q", "qi": 2, "sel": 1}' data-key="05-quiz-question-light" data-long="0"></div></div><figcaption>سؤال أثناء الاختبار<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "quiz", "theme": "light", "state": "fail"}' data-key="05-quiz-fail-light" data-long="1"></div></div><figcaption>رسوب + الدروس المقترحة<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "quiz", "theme": "dark", "state": "fail"}' data-key="05-quiz-fail-dark" data-long="1"></div></div><figcaption>رسوب + الدروس المقترحة<b class="d">داكن</b></figcaption></figure></div></section><section class="sec" id="stats"><h2><span class="n">6</span>الإحصائيات ونقاط الضعف<small>تقدّمك كله في شاشة وحدة</small></h2><ul class="about"><li>ثلاث أرقام: الدروس المكتملة، السلسلة (والأطول)، ودقّة التمارين.</li><li>نقاط الضعف أول شيء: من أسئلة الاختبار الخاطئة (lesson_id) وتكرار الأخطاء في التمارين، وكل وحدة بزر «راجع».</li><li>نشاط الأسبوع، وتقدّم الوحدات الست، ودرجات الاختبارات بكل محاولة.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "stats", "theme": "light"}' data-key="06-stats-light" data-long="1"></div></div><figcaption>الإحصائيات<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "stats", "theme": "dark"}' data-key="06-stats-dark" data-long="1"></div></div><figcaption>الإحصائيات<b class="d">داكن</b></figcaption></figure></div></section><section class="sec" id="assistant"><h2><span class="n">7</span>المساعد (معيار)<small>معيار وجه المحادثة</small></h2><ul class="about"><li>يفتح بسياق الدرس الحالي (شريط «أسأل عن») ويرسل لـ Gemini هذا السياق بس.</li><li>ردود قصيرة بتلميح واحد وسؤال عن الخطوة الجاية، واقتراحات جاهزة تحت.</li><li>الحالات: يفكّر (الهوائي ينبض ونقاط تنطّ)، بدون مفتاح (دعوة للشاشة الإرشادية)، بدون إنترنت، وانتهاء الحد المجاني بنص دليل المحتوى.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "light"}' data-key="07-assistant-light" data-long="0"></div></div><figcaption>محادثة<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "dark"}' data-key="07-assistant-dark" data-long="0"></div></div><figcaption>محادثة<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "light", "state": "thinking"}' data-key="07-assistant-thinking-light" data-long="0"></div></div><figcaption>يفكّر…<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "light", "state": "nokey"}' data-key="07-assistant-nokey-light" data-long="0"></div></div><figcaption>بدون مفتاح<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "dark", "state": "nokey"}' data-key="07-assistant-nokey-dark" data-long="0"></div></div><figcaption>بدون مفتاح<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "light", "state": "offline"}' data-key="07-assistant-offline-light" data-long="0"></div></div><figcaption>بدون إنترنت<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "assistant", "theme": "dark", "state": "limit"}' data-key="07-assistant-limit-dark" data-long="0"></div></div><figcaption>خلص الحد المجاني<b class="d">داكن</b></figcaption></figure></div></section><section class="sec" id="settings"><h2><span class="n">8</span>الإعدادات<small>كل شيء في مكان واحد</small></h2><ul class="about"><li>الوضع الليلي (حسب الجوال / فاتح / داكن)، وحجم خط الشرح بأربع درجات مع معاينة حيّة.</li><li>التذكير اليومي بوقت يختاره المتعلّم، والأصوات.</li><li>مفتاح Gemini: حالته مخفي، مع «غيّر» و«اختبر»، وشاشة إرشادية من 3 خطوات.</li><li>النسخة الاحتياطية (تصدير / استيراد / Google Drive) وتصدير بلاغات الأخطاء.</li></ul><div class="row"><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "settings", "theme": "light"}' data-key="08-settings-light" data-long="1"></div></div><figcaption>الإعدادات<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "settings", "theme": "dark"}' data-key="08-settings-dark" data-long="1"></div></div><figcaption>الإعدادات<b class="d">داكن</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "keyguide", "theme": "light"}' data-key="08-settings-keyguide-light" data-long="1"></div></div><figcaption>شاشة مفتاح Gemini الإرشادية<b class="l">فاتح</b></figcaption></figure><figure class="fig"><div class="device"><div class="ph" data-spec='{"screen": "keyguide", "theme": "dark"}' data-key="08-settings-keyguide-dark" data-long="1"></div></div><figcaption>شاشة مفتاح Gemini الإرشادية<b class="d">داكن</b></figcaption></figure></div></section>
+
+<div class="foot">المصدر: <code>design/screens/src/</code> · الألوان والخط والمسافات من <code>design/identity/tokens.json</code> · الشخصيات من <code>design/characters/svg</code> · المحتوى من <code>assets/content/</code> بدون تعديل. الشاشات تصميم فقط، ما فيها كود Flutter.</div>
+<script>window.__ASSETS__={"u1":{"unit_id":1,"title_ar":"الأعداد والعمليات","title_en":"Numbers & Operations","description":"الأساس اللي تُبنى عليه كل الرياضيات: الأعداد الموجبة والسالبة، العمليات الأربع، القوى والجذور، والعوامل.","lessons":[{"id":"u1l1","title_ar":"الأعداد الصحيحة وخط الأعداد","title_en":"Integers & the Number Line","real_life":"درجة الحرارة في الشتاء ممكن تنزل تحت الصفر، ورصيدك في البنك ممكن يصير بالسالب لو صرفت أكثر من اللي عندك.","explanation":"الأعداد الصحيحة هي الأعداد بدون كسور: الموجبة (1، 2، 3...) والصفر والسالبة (-1، -2، -3...). نرتّبها على خط مستقيم اسمه خط الأعداد: الصفر في المنتصف، الموجب يمين، والسالب يسار. كل ما رحت يمين كبر العدد، وكل ما رحت يسار صغر.","terms":[{"ar":"عدد صحيح","en":"Integer"},{"ar":"خط الأعداد","en":"Number Line"},{"ar":"عدد سالب","en":"Negative Number"},{"ar":"القيمة المطلقة","en":"Absolute Value"}],"steps":["ارسم خطاً وضع الصفر في منتصفه.","ضع الأعداد الموجبة على اليمين بمسافات متساوية.","ضع الأعداد السالبة على اليسار بنفس المسافات.","للمقارنة بين عددين: اللي على اليمين هو الأكبر.","القيمة المطلقة هي بُعد العدد عن الصفر بدون إشارة، فـ |-5| = 5."],"worked_example":{"problem":"أيهما أكبر: -3 أو -7؟","solution_steps":["نحدد مكان العددين على خط الأعداد.","-3 أقرب للصفر، يعني أكثر يميناً من -7."],"answer":"-3 أكبر من -7"},"where_used":"درجات الحرارة، الأرصدة البنكية، الطوابق تحت الأرض، وفي البرمجة: الفهارس السالبة والإحداثيات.","interactive":"number_line","exercises":[{"q":"أي عدد أصغر؟","choices":["-2","0","-9","4"],"answer_index":2,"hint":"الأصغر هو الأبعد لليسار على خط الأعداد."},{"q":"كم قيمة |-12|؟","choices":["-12","12","0","1"],"answer_index":1,"hint":"القيمة المطلقة = البعد عن الصفر، والبعد ما يكون سالب."},{"q":"رتّب تصاعدياً: 3، -1، -5، 0","choices":["-1، -5، 0، 3","-5، -1، 0، 3","0، -1، 3، -5","3، 0، -1، -5"],"answer_index":1,"hint":"ابدأ من أقصى اليسار على خط الأعداد."}]},{"id":"u1l2","title_ar":"الجمع والطرح مع الأعداد السالبة","title_en":"Adding & Subtracting Integers","real_life":"عندك في حسابك 50 ريال، ودفعت 80 ريال. كم صار رصيدك؟","explanation":"الجمع يعني تتحرك يمين على خط الأعداد، والطرح يعني تتحرك يسار. وطرح عدد سالب يساوي جمع موجب، لأن (-) و(-) تصير (+). مثلاً 5 - (-3) = 5 + 3 = 8.","terms":[{"ar":"جمع","en":"Addition"},{"ar":"طرح","en":"Subtraction"},{"ar":"النظير الجمعي","en":"Additive Inverse"}],"steps":["إذا العددين نفس الإشارة: اجمع القيم وخذ نفس الإشارة.","إذا مختلفين في الإشارة: اطرح الأصغر من الأكبر (بدون إشارات) وخذ إشارة الأكبر قيمة.","الطرح حوّله لجمع النظير: a - b = a + (-b)."],"worked_example":{"problem":"50 - 80 = ؟","solution_steps":["نحولها: 50 + (-80).","الإشارات مختلفة، فنطرح: 80 - 50 = 30.","الأكبر قيمة هو 80 وإشارته سالبة."],"answer":"-30، يعني رصيدك صار بالسالب 30 ريال"},"where_used":"حساب الأرباح والخسائر، فرق درجات الحرارة، وتحديث القيم في البرمجة مثل score = score - 10.","interactive":"number_line","exercises":[{"q":"-7 + 4 = ؟","choices":["-11","3","-3","11"],"answer_index":2,"hint":"إشارات مختلفة: اطرح وخذ إشارة الأكبر قيمة."},{"q":"6 - (-2) = ؟","choices":["4","8","-8","-4"],"answer_index":1,"hint":"ناقص سالب = زائد."},{"q":"-5 - 3 = ؟","choices":["-2","2","-8","8"],"answer_index":2,"hint":"تبدأ من -5 وتتحرك 3 خطوات لليسار."}]},{"id":"u1l3","title_ar":"الضرب والقسمة مع الأعداد السالبة","title_en":"Multiplying & Dividing Integers","real_life":"لو كل يوم تخسر 3 كيلو من وزنك (تغيّر = -3) لمدة 4 أيام، كم التغيّر الكلي؟","explanation":"في الضرب والقسمة نحسب الأرقام عادي، ثم نحدد الإشارة: نفس الإشارتين تعطي موجب، وإشارتين مختلفتين تعطي سالب.","terms":[{"ar":"ضرب","en":"Multiplication"},{"ar":"قسمة","en":"Division"},{"ar":"ناتج الضرب","en":"Product"},{"ar":"ناتج القسمة","en":"Quotient"}],"steps":["اضرب أو اقسم الأرقام بدون إشارات.","(+)(+) = (+) و (-)(-) = (+).","(+)(-) = (-) و (-)(+) = (-)."],"worked_example":{"problem":"4 × (-3) = ؟","solution_steps":["4 × 3 = 12.","الإشارتين مختلفتين، فالناتج سالب."],"answer":"-12، يعني خسرت 12 كيلو"},"where_used":"حساب التغيّر المتكرر، تقسيم الديون، وعكس الاتجاه في الألعاب والرسوم (الضرب في -1).","interactive":null,"exercises":[{"q":"(-6) × (-5) = ؟","choices":["-30","30","-11","11"],"answer_index":1,"hint":"إشارتين متشابهتين تعطي موجب."},{"q":"(-24) ÷ 6 = ؟","choices":["4","-4","-18","18"],"answer_index":1,"hint":"إشارتين مختلفتين تعطي سالب."},{"q":"(-2) × 3 × (-1) = ؟","choices":["-6","6","0","-5"],"answer_index":1,"hint":"احسب خطوة خطوة: (-2)×3 أولاً."}]},{"id":"u1l4","title_ar":"ترتيب العمليات","title_en":"Order of Operations","real_life":"اشتريت 3 قهوات بـ 15 ريال للوحدة، وكيكة بـ 20. المجموع 3 × 15 + 20، فلو جمعت أول بتطلع النتيجة غلط.","explanation":"لما تجتمع عمليات كثيرة في مسألة وحدة، فيه ترتيب ثابت يتفق عليه الكل: الأقواس أولاً، ثم القوى، ثم الضرب والقسمة من اليسار لليمين، ثم الجمع والطرح من اليسار لليمين.","terms":[{"ar":"ترتيب العمليات","en":"Order of Operations"},{"ar":"أقواس","en":"Parentheses"},{"ar":"تعبير عددي","en":"Numerical Expression"}],"steps":["1) الأقواس ( ).","2) القوى مثل 2³.","3) الضرب والقسمة، من اليسار لليمين.","4) الجمع والطرح، من اليسار لليمين."],"worked_example":{"problem":"3 × 15 + 20 = ؟","solution_steps":["الضرب أولاً: 3 × 15 = 45.","ثم الجمع: 45 + 20 = 65."],"answer":"65 ريال"},"where_used":"كل حاسبة وكل لغة برمجة تطبّق هذا الترتيب، فلو كتبت معادلة في الكود بدون أقواس صحيحة يطلع لك ناتج غلط.","interactive":null,"exercises":[{"q":"8 + 2 × 5 = ؟","choices":["50","18","20","15"],"answer_index":1,"hint":"الضرب قبل الجمع."},{"q":"(8 + 2) × 5 = ؟","choices":["50","18","20","15"],"answer_index":0,"hint":"الأقواس أولاً."},{"q":"20 ÷ 4 × 2 = ؟","choices":["2.5","10","40","5"],"answer_index":1,"hint":"الضرب والقسمة من اليسار لليمين: ابدأ بـ 20 ÷ 4."}]},{"id":"u1l5","title_ar":"القوى (الأسس)","title_en":"Exponents","real_life":"رسالة واتساب أرسلتها لشخصين، وكل واحد أرسلها لشخصين، وهكذا. بعد 5 مرات توصل لـ 2⁵ = 32 شخص.","explanation":"القوة اختصار للضرب المتكرر. 2⁵ يعني اضرب 2 في نفسه 5 مرات. العدد الكبير اسمه الأساس، والعدد الصغير فوق اسمه الأس. أي عدد أسه صفر يساوي 1، وأي عدد أسه 1 يساوي نفسه.","terms":[{"ar":"قوة","en":"Power"},{"ar":"أساس","en":"Base"},{"ar":"أس","en":"Exponent"},{"ar":"مربع","en":"Square"},{"ar":"مكعب","en":"Cube"}],"steps":["اقرأ الأساس والأس.","اكتب الأساس مضروباً في نفسه بعدد الأس.","احسب الناتج.","انتبه: (-3)² = 9 لكن -3² = -9، لأن القوة تُحسب قبل الإشارة إذا ما فيه أقواس."],"worked_example":{"problem":"احسب 3⁴","solution_steps":["3 × 3 × 3 × 3.","9 × 9 = 81."],"answer":"81"},"where_used":"سعة التخزين (1 كيلوبايت = 2¹⁰ بايت)، الانتشار والنمو، وفي البرمجة: الخوارزميات وعدد الاحتمالات (2ⁿ).","interactive":null,"exercises":[{"q":"كم 2⁶؟","choices":["12","32","64","36"],"answer_index":2,"hint":"2×2×2×2×2×2."},{"q":"كم 7⁰؟","choices":["0","7","1","70"],"answer_index":2,"hint":"أي عدد (غير الصفر) أسه صفر يساوي 1."},{"q":"كم (-2)³؟","choices":["-8","8","-6","6"],"answer_index":0,"hint":"ثلاث إشارات سالبة مضروبة: الناتج سالب."}]},{"id":"u1l6","title_ar":"الجذور التربيعية","title_en":"Square Roots","real_life":"غرفة مربعة مساحتها 16 متر مربع. كم طول الجدار؟ تحتاج عدد إذا ضربته في نفسه يعطيك 16.","explanation":"الجذر التربيعي عكس التربيع. √16 = 4 لأن 4 × 4 = 16. الأعداد اللي جذرها عدد صحيح اسمها مربعات كاملة: 1، 4، 9، 16، 25، 36، 49، 64، 81، 100.","terms":[{"ar":"جذر تربيعي","en":"Square Root"},{"ar":"مربع كامل","en":"Perfect Square"},{"ar":"علامة الجذر","en":"Radical Sign"}],"steps":["اسأل نفسك: أي عدد في نفسه يعطيني الرقم تحت الجذر؟","لو الرقم مربع كامل، الجواب عدد صحيح.","لو مو مربع كامل، قدّره بين مربعين كاملين: √20 بين √16=4 و√25=5."],"worked_example":{"problem":"طول جدار غرفة مربعة مساحتها 16 م²","solution_steps":["نبحث عن √16.","4 × 4 = 16."],"answer":"4 متر"},"where_used":"حساب المسافات (نظرية فيثاغورس)، أطوال الأشكال المربعة، وفي البرمجة: حساب المسافة بين نقطتين في الألعاب.","interactive":"shape_area","exercises":[{"q":"كم √81؟","choices":["8","9","40.5","18"],"answer_index":1,"hint":"أي عدد في نفسه = 81؟"},{"q":"√50 تقع بين:","choices":["5 و 6","6 و 7","7 و 8","8 و 9"],"answer_index":2,"hint":"49 = 7² و 64 = 8²."},{"q":"أي واحد مربع كامل؟","choices":["20","45","121","50"],"answer_index":2,"hint":"جرّب 11 × 11."}]},{"id":"u1l7","title_ar":"العوامل والمضاعفات","title_en":"Factors & Multiples","real_life":"عندك 12 قطعة حلا وتبغى توزعها بالتساوي على أصحابك. تقدر توزعها على 1 أو 2 أو 3 أو 4 أو 6 أو 12 شخص بدون ما يبقى شي.","explanation":"العامل هو عدد يقسم عدداً ثانياً بدون باقي. عوامل 12 هي 1، 2، 3، 4، 6، 12. المضاعف هو ناتج ضرب العدد في 1، 2، 3... فمضاعفات 4 هي 4، 8، 12، 16... القاسم المشترك الأكبر لعددين هو أكبر عامل يشتركان فيه، والمضاعف المشترك الأصغر هو أصغر مضاعف يشتركان فيه.","terms":[{"ar":"عامل","en":"Factor"},{"ar":"مضاعف","en":"Multiple"},{"ar":"القاسم المشترك الأكبر","en":"Greatest Common Divisor (GCD)"},{"ar":"المضاعف المشترك الأصغر","en":"Least Common Multiple (LCM)"}],"steps":["لإيجاد العوامل: جرّب القسمة على 1، 2، 3... واكتب الأزواج.","لإيجاد القاسم المشترك الأكبر: اكتب عوامل العددين واختر أكبر عامل مشترك.","لإيجاد المضاعف المشترك الأصغر: اكتب مضاعفات العددين واختر أول مضاعف مشترك."],"worked_example":{"problem":"باص يمر كل 6 دقائق وباص ثاني كل 8 دقائق، ومروا مع بعض الآن. متى يمرون مع بعض مرة ثانية؟","solution_steps":["مضاعفات 6: 6، 12، 18، 24، 30...","مضاعفات 8: 8، 16، 24، 32...","أول مضاعف مشترك هو 24."],"answer":"بعد 24 دقيقة"},"where_used":"التوزيع بالتساوي، الجداول المتكررة، تبسيط الكسور، وفي البرمجة: عامل الباقي % لمعرفة هل العدد يقبل القسمة.","interactive":null,"exercises":[{"q":"أي واحد من عوامل 18؟","choices":["4","5","6","8"],"answer_index":2,"hint":"أي عدد يقسم 18 بدون باقي؟"},{"q":"القاسم المشترك الأكبر لـ 12 و 18 هو:","choices":["3","6","2","36"],"answer_index":1,"hint":"عوامل 12: 1،2،3،4،6،12. عوامل 18: 1،2،3،6،9،18."},{"q":"المضاعف المشترك الأصغر لـ 4 و 6 هو:","choices":["24","2","12","10"],"answer_index":2,"hint":"مضاعفات 4: 4،8،12... ومضاعفات 6: 6،12..."}]},{"id":"u1l8","title_ar":"الأعداد الأولية والتحليل","title_en":"Prime Numbers & Prime Factorization","real_life":"تشفير الرسائل في واتساب والبنوك يعتمد على الأعداد الأولية، لأن ضربها سهل لكن تحليل الناتج الكبير صعب جداً.","explanation":"العدد الأولي هو عدد أكبر من 1 وما له عوامل غير 1 ونفسه، مثل 2، 3، 5، 7، 11، 13. العدد اللي له عوامل أكثر اسمه عدد مركّب. وكل عدد مركّب يمكن كتابته كحاصل ضرب أعداد أولية، وهذا اسمه التحليل إلى العوامل الأولية.","terms":[{"ar":"عدد أولي","en":"Prime Number"},{"ar":"عدد مركّب","en":"Composite Number"},{"ar":"التحليل إلى العوامل الأولية","en":"Prime Factorization"},{"ar":"شجرة العوامل","en":"Factor Tree"}],"steps":["ابدأ بأصغر عدد أولي يقسم العدد (غالباً 2).","اقسم واكتب الناتج.","كرر على الناتج حتى توصل لعدد أولي.","اكتب العدد كحاصل ضرب كل الأعداد الأولية اللي قسمت عليها."],"worked_example":{"problem":"حلّل 60 إلى عوامله الأولية","solution_steps":["60 ÷ 2 = 30.","30 ÷ 2 = 15.","15 ÷ 3 = 5، و5 عدد أولي."],"answer":"60 = 2 × 2 × 3 × 5 = 2² × 3 × 5"},"where_used":"التشفير وأمن المعلومات، إيجاد القاسم المشترك الأكبر بسرعة، والخوارزميات.","interactive":null,"exercises":[{"q":"أي عدد أولي؟","choices":["9","15","17","21"],"answer_index":2,"hint":"جرّب تقسم كل عدد على 3."},{"q":"هل 1 عدد أولي؟","choices":["نعم","لا"],"answer_index":1,"hint":"العدد الأولي لازم يكون أكبر من 1."},{"q":"التحليل الأولي لـ 36 هو:","choices":["4 × 9","2² × 3²","6 × 6","2 × 18"],"answer_index":1,"hint":"التحليل الأولي يحتوي أعداد أولية فقط."}]}],"unit_test":[{"q":"-8 + 13 = ؟","choices":["-21","5","-5","21"],"answer_index":1,"lesson_id":"u1l2"},{"q":"(-4) × (-7) = ؟","choices":["-28","28","-11","11"],"answer_index":1,"lesson_id":"u1l3"},{"q":"10 - 2 × 3 + 1 = ؟","choices":["25","5","3","15"],"answer_index":1,"lesson_id":"u1l4"},{"q":"كم 5³؟","choices":["15","125","25","53"],"answer_index":1,"lesson_id":"u1l5"},{"q":"كم √144؟","choices":["12","14","72","11"],"answer_index":0,"lesson_id":"u1l6"},{"q":"القاسم المشترك الأكبر لـ 20 و 30:","choices":["5","10","60","2"],"answer_index":1,"lesson_id":"u1l7"},{"q":"أي عدد ليس أولياً؟","choices":["2","13","27","29"],"answer_index":2,"lesson_id":"u1l8"},{"q":"أي عدد أكبر؟","choices":["-1","-10","-100","-5"],"answer_index":0,"lesson_id":"u1l1"}]},"u2":{"unit_id":2,"title_ar":"الكسور والنسب","title_en":"Fractions & Ratios","description":"كيف نتعامل مع الأجزاء: الكسور، الأعداد العشرية، النسبة المئوية، والتناسب. أكثر وحدة تستخدمها في حياتك اليومية.","lessons":[{"id":"u2l1","title_ar":"مفهوم الكسر","title_en":"What is a Fraction?","real_life":"طلبت بيتزا مقسومة 8 قطع وأكلت 3. أكلت 3/8 من البيتزا.","explanation":"الكسر يمثل جزءاً من كل. الرقم اللي تحت (المقام) يقول كم قطعة متساوية قسمنا الكل، والرقم اللي فوق (البسط) يقول كم قطعة أخذنا. إذا البسط أكبر من المقام فالكسر أكبر من واحد صحيح، ويمكن كتابته كعدد كسري مثل 7/4 = 1¾.","terms":[{"ar":"كسر","en":"Fraction"},{"ar":"بسط","en":"Numerator"},{"ar":"مقام","en":"Denominator"},{"ar":"عدد كسري","en":"Mixed Number"},{"ar":"كسر غير فعلي","en":"Improper Fraction"}],"steps":["حدد كم قطعة متساوية في الكل: هذا المقام.","حدد كم قطعة أخذت: هذا البسط.","لتحويل كسر غير فعلي لعدد كسري: اقسم البسط على المقام، الناتج عدد صحيح والباقي بسط جديد."],"worked_example":{"problem":"حوّل 11/4 إلى عدد كسري","solution_steps":["11 ÷ 4 = 2 والباقي 3.","العدد الصحيح 2، والكسر 3/4."],"answer":"2¾"},"where_used":"الوصفات (نص كوب)، الوقت (ربع ساعة)، والتقسيم بين الأشخاص.","interactive":"fraction_bar","exercises":[{"q":"قسّمت كيكة 6 قطع وأكلت 2. أي كسر يمثل اللي أكلته؟","choices":["6/2","2/6","4/6","2/4"],"answer_index":1,"hint":"البسط = اللي أكلته، والمقام = عدد القطع الكلي."},{"q":"حوّل 9/2 لعدد كسري:","choices":["4½","2¼","9½","3½"],"answer_index":0,"hint":"9 ÷ 2 = 4 والباقي 1."},{"q":"أي كسر أكبر من 1؟","choices":["3/5","5/5","7/5","1/5"],"answer_index":2,"hint":"البسط أكبر من المقام."}]},{"id":"u2l2","title_ar":"الكسور المتكافئة والتبسيط","title_en":"Equivalent Fractions & Simplifying","real_life":"نص البيتزا = 4 قطع من 8. الكمية نفسها لكن مكتوبة بطريقتين: 1/2 = 4/8.","explanation":"الكسور المتكافئة تمثل نفس الكمية. نحصل عليها بضرب أو قسمة البسط والمقام على نفس العدد. التبسيط يعني نقسم البسط والمقام على القاسم المشترك الأكبر حتى نوصل لأبسط صورة.","terms":[{"ar":"كسور متكافئة","en":"Equivalent Fractions"},{"ar":"تبسيط","en":"Simplify"},{"ar":"أبسط صورة","en":"Simplest Form"}],"steps":["أوجد القاسم المشترك الأكبر للبسط والمقام.","اقسم الاثنين عليه.","تأكد إنه ما بقى عدد مشترك يقسمهم غير 1."],"worked_example":{"problem":"بسّط 18/24","solution_steps":["القاسم المشترك الأكبر لـ 18 و 24 هو 6.","18 ÷ 6 = 3 و 24 ÷ 6 = 4."],"answer":"3/4"},"where_used":"مقارنة العروض والأسعار، تبسيط النتائج، والتحويل بين الوحدات.","interactive":"fraction_bar","exercises":[{"q":"بسّط 10/15:","choices":["1/3","2/3","5/3","2/5"],"answer_index":1,"hint":"اقسم على 5."},{"q":"أي كسر يكافئ 3/4؟","choices":["6/8","4/3","3/8","6/12"],"answer_index":0,"hint":"اضرب البسط والمقام في 2."},{"q":"أبسط صورة لـ 12/36:","choices":["2/6","4/12","1/3","6/18"],"answer_index":2,"hint":"القاسم المشترك الأكبر هو 12."}]},{"id":"u2l3","title_ar":"جمع وطرح الكسور","title_en":"Adding & Subtracting Fractions","real_life":"في الوصفة تحتاج 1/2 كوب حليب و 1/3 كوب ماء. كم السائل كله؟","explanation":"ما نقدر نجمع كسور إلا إذا كان لها نفس المقام، لأننا لازم نجمع قطع بنفس الحجم. فنوحّد المقامات أولاً (باستخدام المضاعف المشترك الأصغر)، ثم نجمع أو نطرح البسوط ونترك المقام كما هو.","terms":[{"ar":"مقام مشترك","en":"Common Denominator"},{"ar":"توحيد المقامات","en":"Finding a Common Denominator"}],"steps":["إذا المقامات متساوية: اجمع البسوط مباشرة.","إذا مختلفة: أوجد المضاعف المشترك الأصغر للمقامات.","حوّل كل كسر لكسر مكافئ بهذا المقام.","اجمع أو اطرح البسوط، ثم بسّط."],"worked_example":{"problem":"1/2 + 1/3 = ؟","solution_steps":["المضاعف المشترك الأصغر لـ 2 و 3 هو 6.","1/2 = 3/6 و 1/3 = 2/6.","3/6 + 2/6 = 5/6."],"answer":"5/6 كوب"},"where_used":"الطبخ، القياسات في النجارة والخياطة، وحساب الوقت (ربع ساعة + ثلث ساعة).","interactive":"fraction_bar","exercises":[{"q":"2/7 + 3/7 = ؟","choices":["5/14","5/7","6/7","1/7"],"answer_index":1,"hint":"نفس المقام: اجمع البسوط فقط."},{"q":"3/4 - 1/2 = ؟","choices":["2/2","1/4","2/4","1/2"],"answer_index":1,"hint":"1/2 = 2/4."},{"q":"1/4 + 1/6 = ؟","choices":["2/10","5/12","1/5","2/12"],"answer_index":1,"hint":"المقام المشترك 12: 3/12 + 2/12."}]},{"id":"u2l4","title_ar":"ضرب وقسمة الكسور","title_en":"Multiplying & Dividing Fractions","real_life":"عندك نص كيكة وأكلت نصها. كم أكلت من الكيكة كاملة؟ 1/2 × 1/2 = 1/4.","explanation":"ضرب الكسور أسهل من جمعها: اضرب البسط في البسط والمقام في المقام. أما القسمة فنقلب الكسر الثاني ونضرب. السبب: القسمة على 1/2 تعني كم نص في العدد، وهذا يساوي الضرب في 2.","terms":[{"ar":"مقلوب العدد","en":"Reciprocal"},{"ar":"ضرب الكسور","en":"Multiplying Fractions"},{"ar":"قسمة الكسور","en":"Dividing Fractions"}],"steps":["الضرب: (a/b) × (c/d) = (a×c)/(b×d).","القسمة: اقلب الكسر الثاني، ثم اضرب.","بسّط الناتج."],"worked_example":{"problem":"عندك 3 أكواب رز، وكل وجبة تحتاج 3/4 كوب. كم وجبة تطلع؟","solution_steps":["3 ÷ 3/4.","نقلب: 3 × 4/3.","12/3 = 4."],"answer":"4 وجبات"},"where_used":"تقسيم الكميات، حساب جزء من جزء (خصم على خصم)، وتكبير وتصغير الوصفات.","interactive":"fraction_bar","exercises":[{"q":"2/3 × 3/5 = ؟","choices":["6/15 = 2/5","5/8","6/8","5/15"],"answer_index":0,"hint":"بسط × بسط، ومقام × مقام."},{"q":"1/2 ÷ 1/4 = ؟","choices":["1/8","2","1/2","4"],"answer_index":1,"hint":"كم ربع في النص؟"},{"q":"مقلوب 5/7 هو:","choices":["-5/7","7/5","5/7","1/7"],"answer_index":1,"hint":"بدّل البسط والمقام."}]},{"id":"u2l5","title_ar":"الأعداد العشرية","title_en":"Decimals","real_life":"سعر القهوة 12.75 ريال: 12 ريال و 75 هللة. الأعداد العشرية في كل فاتورة.","explanation":"العدد العشري طريقة ثانية لكتابة الكسور اللي مقاماتها 10، 100، 1000. أول خانة بعد الفاصلة أجزاء من عشرة، والثانية أجزاء من مئة، والثالثة أجزاء من ألف. فـ 0.75 = 75/100.","terms":[{"ar":"عدد عشري","en":"Decimal"},{"ar":"الفاصلة العشرية","en":"Decimal Point"},{"ar":"خانة الأجزاء من عشرة","en":"Tenths"},{"ar":"خانة الأجزاء من مئة","en":"Hundredths"}],"steps":["عند الجمع والطرح: رتّب الأعداد بحيث تكون الفواصل فوق بعض.","عند الضرب: اضرب بدون فواصل، ثم عدّ الخانات العشرية في العددين وضعها في الناتج.","للمقارنة: قارن خانة بخانة من اليسار."],"worked_example":{"problem":"اشتريت 3 علب بسعر 2.50 ريال للعلبة. كم المجموع؟","solution_steps":["250 × 3 = 750.","عدد الخانات العشرية في 2.50 هو خانتين.","750 ← 7.50."],"answer":"7.50 ريال"},"where_used":"الأسعار والفواتير، القياسات الدقيقة، وفي البرمجة: نوع البيانات float و double.","interactive":"number_line","exercises":[{"q":"3.4 + 1.25 = ؟","choices":["4.29","4.65","1.59","4.5"],"answer_index":1,"hint":"اكتب 3.40 ثم اجمع."},{"q":"أيهما أكبر؟","choices":["0.5","0.45","0.405","0.054"],"answer_index":0,"hint":"قارن أول خانة بعد الفاصلة."},{"q":"0.3 × 0.2 = ؟","choices":["0.6","0.06","6","0.5"],"answer_index":1,"hint":"3 × 2 = 6، وعندك خانتين عشريتين."}]},{"id":"u2l6","title_ar":"التحويل بين الكسور والعشري والنسبة المئوية","title_en":"Converting Fractions, Decimals & Percents","real_life":"3/4 الطلاب نجحوا = 0.75 = 75%. نفس المعلومة بثلاث صيغ.","explanation":"النسبة المئوية تعني من مئة. فـ 75% = 75/100 = 0.75. التحويل بينها سهل: من كسر إلى عشري نقسم البسط على المقام، ومن عشري إلى نسبة مئوية نضرب في 100، والعكس بالعكس.","terms":[{"ar":"نسبة مئوية","en":"Percent"},{"ar":"تحويل","en":"Conversion"}],"steps":["كسر ← عشري: اقسم البسط على المقام.","عشري ← نسبة مئوية: اضرب في 100 وأضف %.","نسبة مئوية ← عشري: اقسم على 100.","نسبة مئوية ← كسر: اكتبها على 100 وبسّط."],"worked_example":{"problem":"حوّل 2/5 إلى عشري ونسبة مئوية","solution_steps":["2 ÷ 5 = 0.4.","0.4 × 100 = 40%."],"answer":"0.4 = 40%"},"where_used":"نسب النجاح والإحصائيات، شحن البطارية، ونسب التقدم في التطبيقات (progress bar).","interactive":"fraction_bar","exercises":[{"q":"1/4 كنسبة مئوية:","choices":["14%","25%","40%","4%"],"answer_index":1,"hint":"1 ÷ 4 = 0.25."},{"q":"0.08 كنسبة مئوية:","choices":["80%","0.8%","8%","800%"],"answer_index":2,"hint":"اضرب في 100."},{"q":"60% ككسر مبسّط:","choices":["6/10","3/5","60/10","2/3"],"answer_index":1,"hint":"60/100 ثم اقسم على 20."}]},{"id":"u2l7","title_ar":"النسبة المئوية في الحياة","title_en":"Percent Applications","real_life":"جوال سعره 2000 ريال وعليه خصم 15%. كم بتدفع؟","explanation":"لحساب نسبة من عدد نحوّل النسبة لعشري ونضرب. الخصم ننقصه من السعر، والضريبة نضيفها. ولحساب نسبة التغيّر: (الفرق ÷ القيمة الأصلية) × 100.","terms":[{"ar":"خصم","en":"Discount"},{"ar":"ضريبة","en":"Tax"},{"ar":"نسبة التغيّر","en":"Percent Change"},{"ar":"زيادة","en":"Increase"}],"steps":["قيمة النسبة = العدد × (النسبة ÷ 100).","السعر بعد الخصم = السعر - قيمة الخصم.","طريقة أسرع: السعر × (1 - نسبة الخصم)، فخصم 15% يعني × 0.85.","نسبة التغيّر = (الجديد - القديم) ÷ القديم × 100."],"worked_example":{"problem":"جوال بـ 2000 ريال وعليه خصم 15%","solution_steps":["قيمة الخصم = 2000 × 0.15 = 300.","2000 - 300 = 1700."],"answer":"1700 ريال"},"where_used":"التسوّق والعروض، ضريبة القيمة المضافة 15%، الرواتب والزيادات، والاستثمار.","interactive":null,"exercises":[{"q":"كم 20% من 150؟","choices":["20","30","15","75"],"answer_index":1,"hint":"150 × 0.2."},{"q":"قميص بـ 80 ريال وعليه خصم 25%. السعر النهائي:","choices":["55","60","20","75"],"answer_index":1,"hint":"الخصم = 80 × 0.25 = 20."},{"q":"سعر ارتفع من 50 إلى 60. نسبة الزيادة:","choices":["10%","20%","16%","60%"],"answer_index":1,"hint":"الفرق 10 ÷ 50."}]},{"id":"u2l8","title_ar":"النسبة والمعدّل","title_en":"Ratios & Rates","real_life":"سيارة قطعت 300 كم في 3 ساعات، يعني سرعتها 100 كم في الساعة. هذا معدّل.","explanation":"النسبة مقارنة بين كميتين من نفس النوع، مثل 2 أولاد : 3 بنات. المعدّل مقارنة بين كميتين من نوعين مختلفين مثل كم ريال لكل كيلو. ومعدّل الوحدة هو كم لكل واحد، وهو أفضل طريقة لمقارنة العروض.","terms":[{"ar":"نسبة","en":"Ratio"},{"ar":"معدّل","en":"Rate"},{"ar":"معدّل الوحدة","en":"Unit Rate"},{"ar":"سرعة","en":"Speed"}],"steps":["اكتب النسبة بالترتيب المطلوب: a : b أو a/b.","بسّطها مثل الكسور.","لمعدّل الوحدة: اقسم الكمية الأولى على الثانية."],"worked_example":{"problem":"عرض: 6 علب بـ 18 ريال، وعرض: 4 علب بـ 14 ريال. أيهما أوفر؟","solution_steps":["العرض الأول: 18 ÷ 6 = 3 ريال للعلبة.","العرض الثاني: 14 ÷ 4 = 3.5 ريال للعلبة."],"answer":"العرض الأول أوفر"},"where_used":"مقارنة الأسعار، السرعة واستهلاك البنزين، ونسبة أبعاد الشاشات 16:9.","interactive":null,"exercises":[{"q":"بسّط النسبة 12 : 8","choices":["6 : 4","3 : 2","2 : 3","4 : 3"],"answer_index":1,"hint":"اقسم على 4."},{"q":"قطعت 240 كم في 4 ساعات. السرعة:","choices":["60 كم/س","40 كم/س","960 كم/س","80 كم/س"],"answer_index":0,"hint":"240 ÷ 4."},{"q":"5 كيلو بـ 35 ريال. سعر الكيلو:","choices":["5","7","30","175"],"answer_index":1,"hint":"35 ÷ 5."}]},{"id":"u2l9","title_ar":"التناسب","title_en":"Proportions","real_life":"وصفة تكفي 4 أشخاص تحتاج 2 كوب رز. كم تحتاج لـ 10 أشخاص؟","explanation":"التناسب معناه نسبتين متساويتين: a/b = c/d. لو عرفت ثلاث قيم تقدر تحسب الرابعة بالضرب التبادلي: a × d = b × c.","terms":[{"ar":"تناسب","en":"Proportion"},{"ar":"الضرب التبادلي","en":"Cross Multiplication"},{"ar":"مقياس الرسم","en":"Scale"}],"steps":["اكتب النسبة المعروفة ككسر.","اكتب النسبة المجهولة بنفس الترتيب واستخدم x للمجهول.","اضرب ضرباً تبادلياً.","اقسم لإيجاد x."],"worked_example":{"problem":"2 كوب رز لـ 4 أشخاص. كم كوب لـ 10 أشخاص؟","solution_steps":["2/4 = x/10.","4 × x = 2 × 10 = 20.","x = 20 ÷ 4 = 5."],"answer":"5 أكواب"},"where_used":"تكبير الوصفات، مقياس الخرائط، تحويل العملات، وتغيير حجم الصور مع الحفاظ على الأبعاد.","interactive":null,"exercises":[{"q":"3/5 = x/20. كم x؟","choices":["12","15","4","60"],"answer_index":0,"hint":"5 × x = 3 × 20."},{"q":"1 دولار = 3.75 ريال. كم ريال في 8 دولار؟","choices":["30","28","32","11.75"],"answer_index":0,"hint":"8 × 3.75."},{"q":"في خريطة 1 سم = 5 كم. مسافة 7 سم على الخريطة تساوي:","choices":["12 كم","35 كم","1.4 كم","75 كم"],"answer_index":1,"hint":"7 × 5."}]}],"unit_test":[{"q":"بسّط 16/20:","choices":["8/10","4/5","2/5","3/4"],"answer_index":1,"lesson_id":"u2l2"},{"q":"2/3 + 1/6 = ؟","choices":["3/9","5/6","3/6","1/2"],"answer_index":1,"lesson_id":"u2l3"},{"q":"3/4 ÷ 3 = ؟","choices":["9/4","1/4","1","4"],"answer_index":1,"lesson_id":"u2l4"},{"q":"5.6 - 2.85 = ؟","choices":["3.21","2.75","3.85","2.85"],"answer_index":1,"lesson_id":"u2l5"},{"q":"3/8 كعدد عشري:","choices":["0.38","0.375","3.8","0.83"],"answer_index":1,"lesson_id":"u2l6"},{"q":"منتج بـ 200 ريال + ضريبة 15%. السعر مع الضريبة:","choices":["215","230","170","300"],"answer_index":1,"lesson_id":"u2l7"},{"q":"في فصل 10 أولاد و 15 بنت. نسبة الأولاد للبنات:","choices":["2 : 3","3 : 2","10 : 25","1 : 5"],"answer_index":0,"lesson_id":"u2l8"},{"q":"4 عمال يخلصون 12 قطعة. بنفس المعدّل، 6 عمال يخلصون:","choices":["14","18","16","24"],"answer_index":1,"lesson_id":"u2l9"}]},"units":[{"id":1,"title_ar":"الأعداد والعمليات","title_en":"Numbers & Operations","count":8},{"id":2,"title_ar":"الكسور والنسب","title_en":"Fractions & Ratios","count":9},{"id":3,"title_ar":"الجبر والمعادلات","title_en":"Algebra & Equations","count":10},{"id":4,"title_ar":"الهندسة","title_en":"Geometry","count":8},{"id":5,"title_ar":"الإحصاء والاحتمالات","title_en":"Statistics & Probability","count":8},{"id":6,"title_ar":"الدوال","title_en":"Functions","count":7}],"chars":{"meyar-celebrate":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"معيار — احتفال\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"34\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<path d=\"M27 52H45M36 43V61\" stroke=\"#FFB020\" stroke-width=\"5\"/>\n<path d=\"M190 34 l8 8 l16 -18\" stroke=\"#FFB020\" stroke-width=\"5.5\"/>\n<circle cx=\"208\" cy=\"96\" r=\"7\" stroke=\"#25A398\" stroke-width=\"5\"/>\n<circle cx=\"28\" cy=\"118\" r=\"5\" stroke=\"#FFB020\" stroke-width=\"4.5\"/>\n<path d=\"M196 150H212M196 160H212\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M52 22H64M58 16V28\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z\" fill=\"#FFB020\" stroke=\"none\"/>\n<path d=\"M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"120 210\" transform=\"translate(0 -10)\">\n<g>\n<g data-pivot=\"103 204\">\n<rect x=\"92\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"137 204\">\n<rect x=\"126\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 202\">\n<rect x=\"110\" y=\"132\" width=\"20\" height=\"14\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"84\" y=\"142\" width=\"72\" height=\"60\" rx=\"20\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M108 165H132M108 178H132\" stroke=\"#FFFFFF\" stroke-width=\"6\"/>\n</g>\n<g data-pivot=\"120 140\">\n<g data-pivot=\"120 58\">\n<path d=\"M120 58V36\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<g data-pivot=\"120 28\">\n<g><path d=\"M120 14L120 6\" stroke=\"#FFB020\" stroke-width=\"4.5\"/><path d=\"M129.94 18.060000000000002L135.62 12.38\" stroke=\"#FFB020\" stroke-width=\"4.5\"/><path d=\"M110.06 18.060000000000002L104.38 12.38\" stroke=\"#FFB020\" stroke-width=\"4.5\"/><path d=\"M134 28L142 28\" stroke=\"#FFB020\" stroke-width=\"4.5\"/><path d=\"M106 28L98 28\" stroke=\"#FFB020\" stroke-width=\"4.5\"/></g>\n<circle cx=\"120\" cy=\"28\" r=\"9\" fill=\"#FFB020\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<circle cx=\"117\" cy=\"25\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g>\n<rect x=\"49\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"176\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<rect x=\"62\" y=\"56\" width=\"116\" height=\"84\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<rect x=\"76\" y=\"70\" width=\"88\" height=\"56\" rx=\"18\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<g>\n<g data-pivot=\"120 93\">\n<g data-pivot=\"100 93\">\n<path d=\"M93 97 Q100 86 107 97\" stroke=\"#5FD3C6\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"140 93\">\n<path d=\"M133 97 Q140 86 147 97\" stroke=\"#5FD3C6\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 112\">\n<path d=\"M105 106 Q120 125 135 106Z\" fill=\"#5FD3C6\" stroke=\"#5FD3C6\" stroke-width=\"3\"/>\n</g>\n</g>\n</g>\n<g data-pivot=\"86 152\">\n<path d=\"M86 152 Q50 146 40 108\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"38\" cy=\"102\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"154 152\">\n<path d=\"M154 152 Q190 146 200 108\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"202\" cy=\"102\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n</g>\n</svg>","meyar-encourage":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"معيار — تشجيع\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"103 204\">\n<rect x=\"92\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"137 204\">\n<rect x=\"126\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 202\">\n<rect x=\"110\" y=\"132\" width=\"20\" height=\"14\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"84\" y=\"142\" width=\"72\" height=\"60\" rx=\"20\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M108 165H132M108 178H132\" stroke=\"#FFFFFF\" stroke-width=\"6\"/>\n</g>\n<g data-pivot=\"84 158\">\n<path d=\"M84 158 Q66 168 68 186\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"68\" cy=\"190\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"156 162\">\n<path d=\"M156 162 Q184 162 190 140\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M185 130V119Q185 113 190 113Q195 113 195 119V130\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"4.5\"/><circle cx=\"190\" cy=\"136\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"120 140\">\n<g data-pivot=\"120 58\">\n<path d=\"M120 58V36\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<g data-pivot=\"120 28\">\n<circle cx=\"120\" cy=\"28\" r=\"9\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<circle cx=\"117\" cy=\"25\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g>\n<rect x=\"49\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"176\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<rect x=\"62\" y=\"56\" width=\"116\" height=\"84\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<rect x=\"76\" y=\"70\" width=\"88\" height=\"56\" rx=\"18\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<g>\n<g data-pivot=\"120 93\">\n<g data-pivot=\"100 93\">\n<rect x=\"94\" y=\"84.0\" width=\"12\" height=\"18\" rx=\"6\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"140 93\">\n<path d=\"M133 97 Q140 86 147 97\" stroke=\"#5FD3C6\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 112\">\n<path d=\"M109 110 Q120 118 131 110\" stroke=\"#5FD3C6\" stroke-width=\"4.5\"/>\n</g>\n</g>\n</g>\n<g>\n<path d=\"M214 104 Q216.24 109.76 222 112 Q216.24 114.24 214 120 Q211.76 114.24 206 112 Q211.76 109.76 214 104Z\" fill=\"#25A398\" stroke=\"none\"/>\n<path d=\"M206 85 Q207.4 88.6 211 90 Q207.4 91.4 206 95 Q204.6 91.4 201 90 Q204.6 88.6 206 85Z\" fill=\"#25A398\" stroke=\"none\"/>\n<path d=\"M222 132 Q223.12 134.88 226 136 Q223.12 137.12 222 140 Q220.88 137.12 218 136 Q220.88 134.88 222 132Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n</g>\n</svg>","meyar-thinking":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"معيار — تفكير\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"103 204\">\n<rect x=\"92\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"137 204\">\n<rect x=\"126\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 202\">\n<rect x=\"110\" y=\"132\" width=\"20\" height=\"14\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"84\" y=\"142\" width=\"72\" height=\"60\" rx=\"20\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M108 165H132M108 178H132\" stroke=\"#FFFFFF\" stroke-width=\"6\"/>\n</g>\n<g data-pivot=\"156 158\">\n<path d=\"M156 158 Q174 168 172 186\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"172\" cy=\"190\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"120 140\" transform=\"rotate(4 120 140)\">\n<g data-pivot=\"120 140\">\n<g data-pivot=\"120 58\">\n<path d=\"M120 58V36\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<g data-pivot=\"120 28\">\n<circle cx=\"120\" cy=\"28\" r=\"24\" fill=\"#5FD3C6\" fill-opacity=\"0.18\" stroke=\"none\"/>\n<circle cx=\"120\" cy=\"28\" r=\"16\" fill=\"#5FD3C6\" fill-opacity=\"0.35\" stroke=\"none\"/>\n<circle cx=\"120\" cy=\"28\" r=\"9\" fill=\"#5FD3C6\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<circle cx=\"117\" cy=\"25\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g>\n<rect x=\"49\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"176\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<rect x=\"62\" y=\"56\" width=\"116\" height=\"84\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<rect x=\"76\" y=\"70\" width=\"88\" height=\"56\" rx=\"18\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<g>\n<g data-pivot=\"120 93\">\n<g data-pivot=\"100 93\">\n<rect x=\"98\" y=\"82.0\" width=\"12\" height=\"14\" rx=\"6\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"140 93\">\n<rect x=\"138\" y=\"82.0\" width=\"12\" height=\"14\" rx=\"6\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"120 112\">\n<circle cx=\"110\" cy=\"113\" r=\"3.2\" fill=\"#5FD3C6\" stroke=\"none\"/>\n<circle cx=\"120\" cy=\"113\" r=\"3.2\" fill=\"#5FD3C6\" stroke=\"none\"/>\n<circle cx=\"130\" cy=\"113\" r=\"3.2\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n</g>\n</g>\n</g>\n<g data-pivot=\"84 162\">\n<path d=\"M84 162 Q58 156 74 142\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"78\" cy=\"140\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n</svg>","meyar-welcome":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"معيار — ترحيب\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"103 204\">\n<rect x=\"92\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"137 204\">\n<rect x=\"126\" y=\"198\" width=\"22\" height=\"13\" rx=\"6.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 202\">\n<rect x=\"110\" y=\"132\" width=\"20\" height=\"14\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"84\" y=\"142\" width=\"72\" height=\"60\" rx=\"20\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M108 165H132M108 178H132\" stroke=\"#FFFFFF\" stroke-width=\"6\"/>\n</g>\n<g data-pivot=\"84 158\">\n<path d=\"M84 158 Q66 168 68 186\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"68\" cy=\"190\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"156 154\">\n<path d=\"M156 154 Q188 148 198 120\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"200\" cy=\"114\" r=\"8.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"120 140\">\n<g data-pivot=\"120 58\">\n<path d=\"M120 58V36\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<g data-pivot=\"120 28\">\n<circle cx=\"120\" cy=\"28\" r=\"9\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<circle cx=\"117\" cy=\"25\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g>\n<rect x=\"49\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<rect x=\"176\" y=\"84\" width=\"15\" height=\"30\" rx=\"7.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<rect x=\"62\" y=\"56\" width=\"116\" height=\"84\" rx=\"28\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<rect x=\"76\" y=\"70\" width=\"88\" height=\"56\" rx=\"18\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<g>\n<g data-pivot=\"120 93\">\n<g data-pivot=\"100 93\">\n<rect x=\"94\" y=\"84.0\" width=\"12\" height=\"18\" rx=\"6\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"140 93\">\n<rect x=\"134\" y=\"84.0\" width=\"12\" height=\"18\" rx=\"6\" fill=\"#5FD3C6\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"120 112\">\n<path d=\"M108 108 Q120 122 132 108Z\" fill=\"#5FD3C6\" stroke=\"#5FD3C6\" stroke-width=\"3\"/>\n</g>\n</g>\n</g>\n<g>\n<path d=\"M216 100 Q226 112 220 128\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M226 92 Q238 112 230 136\" stroke=\"#25A398\" stroke-width=\"4\" stroke-opacity=\"0.6\"/>\n</g>\n</g>\n</svg>","saffour-celebrate":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"صفّور — احتفال\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"34\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<path d=\"M27 52H45M36 43V61\" stroke=\"#FFB020\" stroke-width=\"5\"/>\n<path d=\"M190 34 l8 8 l16 -18\" stroke=\"#FFB020\" stroke-width=\"5.5\"/>\n<circle cx=\"208\" cy=\"96\" r=\"7\" stroke=\"#25A398\" stroke-width=\"5\"/>\n<circle cx=\"28\" cy=\"118\" r=\"5\" stroke=\"#FFB020\" stroke-width=\"4.5\"/>\n<path d=\"M196 150H212M196 160H212\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M52 22H64M58 16V28\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z\" fill=\"#FFB020\" stroke=\"none\"/>\n<path d=\"M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"120 200\" transform=\"translate(0 -12)\">\n<g>\n<g data-pivot=\"100 196\">\n<ellipse cx=\"102\" cy=\"196\" rx=\"13\" ry=\"7\" transform=\"rotate(-18 102 196)\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"140 196\">\n<ellipse cx=\"138\" cy=\"196\" rx=\"13\" ry=\"7\" transform=\"rotate(18 138 196)\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 190\">\n<ellipse cx=\"120\" cy=\"112\" rx=\"60\" ry=\"78\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M76 84 Q82 58 102 44\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"5\"/>\n<ellipse cx=\"120\" cy=\"114\" rx=\"33\" ry=\"47\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n</g>\n<g>\n<g>\n<ellipse cx=\"99\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n<ellipse cx=\"141\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"120 104\">\n<g data-pivot=\"107 104\">\n<path d=\"M100.5 107 Q107 98 113.5 107\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"133 104\">\n<path d=\"M126.5 107 Q133 98 139.5 107\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 126\">\n<path d=\"M104 119 Q120 148 136 119Z\" fill=\"#0F3D3A\" stroke=\"#0F3D3A\" stroke-width=\"4\"/>\n<path d=\"M111 132 Q120 126 129 132 Q120 140 111 132Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"64 108\">\n<path d=\"M64 108 Q44 90 46 66\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"46\" cy=\"60\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"176 108\">\n<path d=\"M176 108 Q196 90 194 66\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"194\" cy=\"60\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n</g>\n</svg>","saffour-encourage":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"صفّور — تشجيع\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"100 198\">\n<ellipse cx=\"100\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"140 198\">\n<ellipse cx=\"140\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 190\">\n<ellipse cx=\"120\" cy=\"112\" rx=\"60\" ry=\"78\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M76 84 Q82 58 102 44\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"5\"/>\n<ellipse cx=\"120\" cy=\"114\" rx=\"33\" ry=\"47\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n</g>\n<g>\n<g>\n<ellipse cx=\"99\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n<ellipse cx=\"141\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"120 104\">\n<g data-pivot=\"107 104\">\n<ellipse cx=\"107\" cy=\"104\" rx=\"5.8\" ry=\"7.8\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<circle cx=\"108.9\" cy=\"101.4\" r=\"2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"133 104\">\n<path d=\"M126.5 107 Q133 98 139.5 107\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 126\">\n<path d=\"M106 122 Q120 138 134 122\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<path d=\"M104 120 L108 124M136 120 L132 124\" stroke=\"#0F3D3A\" stroke-width=\"4\"/>\n</g>\n</g>\n<g data-pivot=\"62 120\">\n<path d=\"M62 120 Q38 134 62 150\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"64\" cy=\"150\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"178 130\">\n<path d=\"M178 130 Q202 128 204 108\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M199 98V87Q199 81 204 81Q209 81 209 87V98\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"4.5\"/><circle cx=\"204\" cy=\"104\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g>\n<path d=\"M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z\" fill=\"#25A398\" stroke=\"none\"/>\n<path d=\"M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z\" fill=\"#25A398\" stroke=\"none\"/>\n<path d=\"M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n</g>\n</svg>","saffour-thinking":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"صفّور — تفكير\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"100 198\">\n<ellipse cx=\"100\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"140 198\">\n<ellipse cx=\"140\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 200\" transform=\"rotate(-5 120 200)\">\n<g data-pivot=\"120 190\">\n<ellipse cx=\"120\" cy=\"112\" rx=\"60\" ry=\"78\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M76 84 Q82 58 102 44\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"5\"/>\n<ellipse cx=\"120\" cy=\"114\" rx=\"33\" ry=\"47\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n</g>\n<g>\n<g data-pivot=\"120 104\">\n<g data-pivot=\"107 104\">\n<ellipse cx=\"110\" cy=\"100\" rx=\"5.8\" ry=\"7.8\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<circle cx=\"111.9\" cy=\"97.4\" r=\"2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"133 104\">\n<ellipse cx=\"136\" cy=\"100\" rx=\"5.8\" ry=\"7.8\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<circle cx=\"137.9\" cy=\"97.4\" r=\"2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"133 86\">\n<path d=\"M126 88 Q133 83 141 87\" stroke=\"#0F3D3A\" stroke-width=\"4.5\"/>\n</g>\n<g data-pivot=\"120 126\">\n<path d=\"M112 129 Q117 125 121 128 T130 127\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"62 132\">\n<path d=\"M62 132 Q66 176 100 172\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"104\" cy=\"170\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"178 124\">\n<path d=\"M178 124 Q194 140 190 158\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"190\" cy=\"162\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g>\n<circle cx=\"176\" cy=\"66\" r=\"4\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"4\"/>\n<circle cx=\"188\" cy=\"48\" r=\"6.5\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"4\"/>\n<g data-pivot=\"208 24\">\n<circle cx=\"208\" cy=\"24\" r=\"17\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n<path d=\"M202 18 Q202 11 208 11 Q214 11 214 17 Q214 21 208 24 V27\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<circle cx=\"208\" cy=\"34\" r=\"2.6\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n</g>\n</g>\n</svg>","saffour-welcome":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" role=\"img\" aria-label=\"صفّور — ترحيب\">\n<g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<g data-pivot=\"120 214\">\n<ellipse cx=\"120\" cy=\"214\" rx=\"46\" ry=\"6\" fill=\"#0F3D3A\" fill-opacity=\"0.12\" stroke=\"none\"/>\n</g>\n<g>\n<g data-pivot=\"100 198\">\n<ellipse cx=\"100\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"140 198\">\n<ellipse cx=\"140\" cy=\"198\" rx=\"15\" ry=\"7.5\" fill=\"#1B8178\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n</g>\n<g data-pivot=\"120 190\">\n<ellipse cx=\"120\" cy=\"112\" rx=\"60\" ry=\"78\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<path d=\"M76 84 Q82 58 102 44\" stroke=\"#FFFFFF\" stroke-opacity=\"0.55\" stroke-width=\"5\"/>\n<ellipse cx=\"120\" cy=\"114\" rx=\"33\" ry=\"47\" fill=\"#FFFFFF\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n</g>\n<g>\n<g>\n<ellipse cx=\"99\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n<ellipse cx=\"141\" cy=\"126\" rx=\"6\" ry=\"3.6\" fill=\"#25A398\" fill-opacity=\"0.28\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"120 104\">\n<g data-pivot=\"107 104\">\n<ellipse cx=\"107\" cy=\"104\" rx=\"5.8\" ry=\"7.8\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<circle cx=\"108.9\" cy=\"101.4\" r=\"2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n<g data-pivot=\"133 104\">\n<ellipse cx=\"133\" cy=\"104\" rx=\"5.8\" ry=\"7.8\" fill=\"#0F3D3A\" stroke=\"none\"/>\n<circle cx=\"134.9\" cy=\"101.4\" r=\"2\" fill=\"#FFFFFF\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"120 126\">\n<path d=\"M107 121 Q120 141 133 121Z\" fill=\"#0F3D3A\" stroke=\"#0F3D3A\" stroke-width=\"4\"/>\n<path d=\"M113 131 Q120 127 127 131 Q120 136 113 131Z\" fill=\"#25A398\" stroke=\"none\"/>\n</g>\n</g>\n<g data-pivot=\"62 124\">\n<path d=\"M62 124 Q46 138 50 156\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"50\" cy=\"160\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g data-pivot=\"178 118\">\n<path d=\"M178 118 Q200 102 198 78\" stroke=\"#0F3D3A\" stroke-width=\"6\"/>\n<circle cx=\"198\" cy=\"72\" r=\"8.5\" fill=\"#25A398\" stroke=\"#0F3D3A\" stroke-width=\"5\"/>\n</g>\n<g>\n<path d=\"M214 58 Q222 70 216 84\" stroke=\"#25A398\" stroke-width=\"4.5\"/>\n<path d=\"M224 50 Q236 68 228 90\" stroke=\"#25A398\" stroke-width=\"4\" stroke-opacity=\"0.6\"/>\n</g>\n</g>\n</svg>"},"icons":{"assistant":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4.5\" y=\"8\" width=\"15\" height=\"11\" rx=\"3.5\"/><path d=\"M12 8V5.5\"/><circle cx=\"12\" cy=\"4.2\" r=\"1.3\"/><circle cx=\"9.5\" cy=\"13.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.5\" cy=\"13.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M2.5 12.5V15M21.5 12.5V15\"/></svg>","back":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>","backup":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18\"/><path d=\"M12 19v-7M9.5 14.5 12 12l2.5 2.5\"/></svg>","bell":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z\"/><path d=\"M10 21h4\"/></svg>","correct":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.3l2.7 2.7L16 9.5\"/></svg>","hint":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.5 18h5M10.5 21h3\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z\"/></svg>","home":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10.5 12 4l8 6.5V18.5a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 18.5Z\"/></svg>","key":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M17 6l2.5 2.5M14.5 8.5l2 2\"/></svg>","lesson":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z\"/><path d=\"M12 6.5V20\"/></svg>","lock":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5v-3a4 4 0 0 1 8 0v3\"/></svg>","map":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5\" cy=\"19\" r=\"2\"/><path d=\"M7 19h5a3.5 3.5 0 0 0 0-7h-1a3.5 3.5 0 0 1 0-7h6\"/><circle cx=\"19\" cy=\"5\" r=\"2\"/></svg>","moon":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z\"/></svg>","offline":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.5a3 3 0 0 1 4 0\"/><path d=\"M4 4l16 16\"/></svg>","practice":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20l1-5L15.5 4.5a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L9 19Z\"/><path d=\"M13.5 6.5l4 4\"/></svg>","quiz":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2.5\"/><path d=\"M9.5 3h5v3h-5z\"/><path d=\"M9 13l2 2 4-4\"/></svg>","report":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21V4\"/><path d=\"M5 4.5h11l-2 4 2 4H5\"/></svg>","settings":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>","sound":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9.5h3l5-4v13l-5-4H4Z\"/><path d=\"M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11\"/></svg>","star":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.8l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z\"/></svg>","stats":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"12\" width=\"4\" height=\"8\" rx=\"1.5\"/><rect x=\"10\" y=\"7\" width=\"4\" height=\"13\" rx=\"1.5\"/><rect x=\"16\" y=\"4\" width=\"4\" height=\"16\" rx=\"1.5\"/></svg>","streak":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5 3.6-7.6.4 1.6 1.3 2.6 2.4 3 .2-3 1.4-5.5 3.6-7.2-.3 3 3.4 5.2 3.4 9.6 0 4.1-2.6 8.4-6.5 8.4Z\"/></svg>","wrong":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6\"/></svg>"},"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><defs><linearGradient id=\"gA\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2DB5A9\"/><stop offset=\"1\" stop-color=\"#1B8178\"/></linearGradient></defs><rect width=\"1024\" height=\"1024\" rx=\"232\" fill=\"url(#gA)\"/><path d=\"M714.9 521.2 A215 265 0 1 1 580.5 266.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"96\" stroke-linecap=\"round\"/><path d=\"M405 515 L495 605 L770 285\" fill=\"none\" stroke=\"#FFB020\" stroke-width=\"96\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","pat":{"symbols":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" fill=\"none\" stroke=\"#000\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 22h16M24 14v16\"/><ellipse cx=\"78\" cy=\"30\" rx=\"6.3\" ry=\"9.0\"/><path d=\"M126.0 14.0l12.0 12.0M138.0 14.0l-12.0 12.0\"/><path d=\"M44 76h16\"/><circle cx=\"52\" cy=\"70.0\" r=\"1.4\" fill=\"#000\" stroke=\"none\"/><circle cx=\"52\" cy=\"82.0\" r=\"1.4\" fill=\"#000\" stroke=\"none\"/><path d=\"M100 66.8h16M100 73.2h16\"/><path d=\"M141 96h14\"/><path d=\"M26.4 117.6L13.6 130.4\"/><circle cx=\"15.6\" cy=\"119.6\" r=\"2.24\"/><circle cx=\"24.4\" cy=\"128.4\" r=\"2.24\"/><path d=\"M73 128h14M80 121v14\"/><path d=\"M122.75 134.75l10.5 10.5M133.25 134.75l-10.5 10.5\"/></svg>","zero":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"240\" height=\"240\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path transform=\"rotate(-15 60 62)\" d=\"M87.5 63.2A27.540000000000003 34 0 1 1 70.3 30.5\" stroke=\"#25A398\" stroke-width=\"9\"/><path transform=\"rotate(20 178 46)\" d=\"M192.6 46.6A14.580000000000002 18 0 1 1 183.5 29.3\" stroke=\"#FFB020\" stroke-width=\"6\"/><path transform=\"rotate(35 170 170)\" d=\"M202.4 171.4A32.400000000000006 40 0 1 1 182.1 132.9\" stroke=\"#25A398\" stroke-width=\"10\"/><path transform=\"rotate(-40 54 186)\" d=\"M67.0 186.6A12.96 16 0 1 1 58.9 171.2\" stroke=\"#FFB020\" stroke-width=\"6\"/><path d=\"M108 112l8.0 8.0l16.0 -18.0\" stroke=\"#FFB020\" stroke-width=\"6\"/><path d=\"M206 118l4.800000000000001 4.800000000000001l9.600000000000001 -10.8\" stroke=\"#25A398\" stroke-width=\"4\"/><path d=\"M16 120l4.800000000000001 4.800000000000001l9.600000000000001 -10.8\" stroke=\"#25A398\" stroke-width=\"4\"/><path d=\"M111 214l5.6000000000000005 5.6000000000000005l11.200000000000001 -12.6\" stroke=\"#FFB020\" stroke-width=\"5\"/></svg>"}};</script>
+<script>/* احسبها صح — النموذج التفاعلي للشاشات الثمان.
+   كل شاشة دالة render ترجع HTML حسب (الوضع، الحالة). نفس الدوال ترسم الجوال التفاعلي وجوالات المعرض.
+   المحتوى من assets/content/*.json كما هو (يُحقن وقت البناء في A.u1 و A.u2). */
+const A = window.__ASSETS__;
+const U1 = A.u1, U2 = A.u2;
+const LES = U2.lessons[2];            // u2l3 جمع وطرح الكسور (الدرس الحالي)
+const UNITS = A.units;                // [{id,title_ar,title_en,count}]
+
+/* ---------- أدوات ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NUM = String.raw`[(|√]?[-−]?\d+(?:[.,]\d+)*(?:\/\d+)?[)|²³%]?`;
+const RUN = new RegExp(`${NUM}(?:\\s*[-+×÷=]\\s*(?:؟|${NUM}))*`, 'g');
+const frac = s => s.replace(/(\d+)\/(\d+)/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
+function m(s){ return esc(s).replace(RUN, r => `<span class="eq">${frac(r)}</span>`); }
+const en = s => `<span class="en">(${esc(s)})</span>`;
+const EXTRA = {
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  chev:'<path d="M15 6l-6 6 6 6"/>',
+  arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  send:'<path d="M4 12l16-8-6 16-2.5-6.5L4 12Z"/><path d="M11.5 13.5L20 4"/>',
+  refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  paste:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+  upload:'<path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+  drive:'<path d="M8.5 4h7l5.5 9.5-3.5 6h-11L3 13.5 8.5 4Z"/><path d="M8.5 4l5.5 9.5H21M3 13.5h11L10.5 19.5"/>',
+  unlock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+  text:'<path d="M4 18L9 6l5 12M5.8 14h6.4M15 18l3-7 3 7M15.8 16h4.4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/>',
+  play:'<path d="M16 5.5v13L6 12l10-6.5Z"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  swipe:'<path d="M5 12h14M15 8l4 4-4 4"/>',
+};
+function ic(n, cls=''){
+  let s = A.icons[n];
+  if (!s) s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${EXTRA[n]||''}</svg>`;
+  return s.replace('<svg ', `<svg class="i ${cls}" aria-hidden="true" `).replace(/ width="24" height="24"/, '');
+}
+const chr = (name, st, size, extra='') => `<span class="chr ${extra}" style="width:${size}px;height:${size}px">${A.chars[`${name}-${st}`]}</span>`;
+const lessonById = id => [...U1.lessons, ...U2.lessons].find(l => l.id === id);
+function confetti(n, live){
+  const sy = ['+','×','÷','=','✓','○'], col = ['var(--am)','var(--ac)','var(--am)','var(--pr)','var(--ac)'];
+  let h = ''; let seed = 7;
+  const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++){
+    const x = (r()*100).toFixed(1), y = (r()*36+1).toFixed(1), sz = 14 + Math.round(r()*14), rot = Math.round(r()*80-40);
+    h += `<span style="left:${x}%;top:${y}%;font-size:${sz}px;color:${col[i%col.length]};transform:rotate(${rot}deg);--d:${(1.1+r()*.6).toFixed(2)}s;--w:${(r()*.25).toFixed(2)}s;--y0:${400+Math.round(r()*300)}px">${sy[i%sy.length]}</span>`;
+  }
+  return `<div class="confetti ${live?'live':''}" aria-hidden="true">${h}</div>`;
+}
+const sbar = () => `<div class="sbar"><span>9:41</span><span class="si"><i style="width:15px;height:10px;clip-path:polygon(0 100%,100% 0,100% 100%)"></i><i style="width:14px;height:10px;border-radius:3px 3px 2px 2px;clip-path:polygon(50% 100%,0 15%,100% 15%)"></i><i style="width:22px;height:11px;border-radius:3px;opacity:.9"></i></span></div>`;
+const NAV = [['home','home','الرئيسية'],['map','map','الدروس'],['assistant','assistant','معيار'],['stats','stats','إحصائياتي'],['settings','settings','الإعدادات']];
+const bnav = cur => `<nav class="bnav">${NAV.map(([k,i,t]) => `<button data-go="${k}" class="${k===cur?'on':''}"><span class="pill">${ic(i)}</span>${t}</button>`).join('')}</nav><div class="gest"><i></i></div>`;
+const gest = () => `<div class="gest bare"><i></i></div>`;
+
+/* ---------- 1. الرئيسية ---------- */
+function home(p){
+  const days = [['ن','miss'],['ث','ok'],['ر','ok'],['خ','ok'],['ج','ok'],['س','ok'],['ح','today']];
+  return sbar() + `<div class="scr">
+  <div class="home-hero pat-sym">
+    <div class="home-top"><span class="logo">${A.logo}</span><span class="nm">احسبها صح</span><span class="sp"></span>
+      <button class="streak-pill" data-go="stats" aria-label="السلسلة 5 أيام">${ic('streak')}<span class="eq">5</span></button></div>
+    <div class="greet">
+      <div class="txt"><div class="headline">مساء الخير!</div>
+        <div class="bubble">سلسلتك <b>5 أيام</b>. حل درس اليوم عشان ما تنقطع.</div></div>
+      ${chr('saffour','welcome',132)}
+    </div>
+    <div class="week">${days.map(([d,s]) => `<div class="d ${s}"><i>${s==='ok'?ic('correct'):''}</i>${s==='today'?'اليوم':d}</div>`).join('')}</div>
+  </div>
+  <div class="card continue" style="margin-top:16px">
+    <div class="kick">${ic('lesson','sm')} الوحدة 2 · ${esc(U2.title_ar)} · الدرس 3 من 9</div>
+    <div class="title" style="margin-top:8px">${esc(LES.title_ar)}</div>
+    <span class="en-b">${esc(LES.title_en)}</span>
+    <div class="flx" style="margin-top:12px"><div class="bar8 sp"><i style="width:22%"></i></div><span class="cap mut eq">2/9</span></div>
+    <button class="b b-pr go" data-act="startLesson">كمّل درسك <span class="arr">${ic('arrow','sm')}</span></button>
+  </div>
+  <div class="sect-h"><span class="tsm">اقتراحات لك</span></div>
+  <div class="tiles" style="padding-top:0">
+    <button class="tile" data-go="stats"><span class="ico" style="background:var(--wrc);color:var(--wr)">${ic('target')}</span><b class="tsm">راجع نقطة ضعف</b><span class="cap mut">ترتيب العمليات ${en('Order of Operations')}</span></button>
+    <button class="tile" data-go="assistant"><span class="ico">${ic('assistant')}</span><b class="tsm">اسأل معيار</b><span class="cap mut">عن أي شيء في درسك</span></button>
+  </div>
+  </div>` + bnav('home');
+}
+
+/* ---------- 2. خريطة الدروس ---------- */
+function map(p){
+  const u = p.unit || 2;
+  const unit = u === 1 ? U1 : U2;
+  const n = unit.lessons.length;
+  const doneN = u === 1 ? n : 2;           // الوحدة 1 مكتملة، الوحدة 2: درسين
+  const xs = [160, 248, 160, 72];
+  const gap = 128, top = 56;
+  const pts = []; for (let i = 0; i <= n; i++) pts.push([xs[i % 4], top + i * gap]);
+  const H = top + n * gap + 120;
+  const seg = (a, b) => `M${a[0]} ${a[1]} C${a[0]} ${a[1]+gap*.55} ${b[0]} ${b[1]-gap*.55} ${b[0]} ${b[1]}`;
+  let road = '';
+  for (let i = 0; i < n; i++){
+    const doneSeg = i < doneN;
+    road += `<path d="${seg(pts[i],pts[i+1])}" stroke="${doneSeg?'var(--pr)':'var(--ol)'}" stroke-width="${doneSeg?8:6}" stroke-linecap="round" fill="none" ${doneSeg?'':'stroke-dasharray="2 14"'}/>`;
+  }
+  let st = '';
+  unit.lessons.forEach((l, i) => {
+    const [x, y] = pts[i];
+    const s = i < doneN ? 'done' : i === doneN ? 'cur' : 'lock';
+    const icon = s === 'done' ? 'correct' : s === 'cur' ? 'lesson' : 'lock';
+    st += `<button class="st ${s} ${s==='cur'?'pulse':''}" style="left:${x}px;top:${y}px" ${s==='cur'?'data-act="startLesson"':s==='lock'?'data-act="locked"':'data-act="startLesson"'} aria-label="${esc(l.title_ar)}">${ic(icon)}</button>`;
+    const lft = x >= 160;
+    st += `<div class="st-lbl side ${lft?'l':'r'} ${s==='lock'?'lock':''} ${s==='cur'?'curl':''}" style="left:${lft?x-40-124:x+40}px;top:${y}px"><span>${esc(l.title_ar)}</span>${s==='cur'?'<span class="cap" style="font-weight:600;color:var(--pr)">ابدأ من هنا</span>':''}</div>`;
+    if (s === 'cur'){
+      const sx = lft ? x + 34 : x - 34 - 80;
+      st += `<div style="position:absolute;left:${sx}px;top:${y-62}px">${chr('saffour','welcome',80)}</div>`;
+    }
+  });
+  const [tx, ty] = pts[n];
+  const tdone = u === 1;
+  st += `<button class="st test ${tdone?'done':'lock'}" style="left:${tx}px;top:${ty}px" data-act="${tdone?'openQuiz':'locked'}" aria-label="اختبار الوحدة">${ic(tdone?'star':'quiz','lg')}</button>`;
+  st += `<div class="st-lbl ${tdone?'':'lock'}" style="left:${tx}px;top:${ty+44}px;font-weight:600">اختبار الوحدة ${u}<span class="cap">${tdone?'نجحت <span class="eq">7/8</span>':'ينفتح بعد ما تخلص الدروس'}</span></div>`;
+  const pct = Math.round(doneN / n * 100);
+  const C = 2 * Math.PI * 24;
+  return sbar() + `<div class="scr">
+   <div class="appbar"><div class="headline">خريطة الدروس</div><button class="ibtn" data-go="stats" aria-label="الإحصائيات">${ic('stats')}</button></div>
+   <div class="units">${UNITS.map((x, i) => {
+      const k = i + 1, cls = k === u ? 'on' : k === 1 ? 'done' : k > 2 ? 'lock' : '';
+      return `<button class="unit-chip ${cls}" ${k<=2?`data-unit="${k}"`:'data-act="locked"'}><span class="n">${k===1&&u!==1?ic('correct','sm').replace('class="i','style="width:14px;height:14px;stroke-width:3" class="i'):k>2?ic('lock','sm').replace('class="i','style="width:13px;height:13px" class="i'):k}</span>${esc(x.title_ar)}</button>`;
+   }).join('')}</div>
+   <div class="unit-card card" style="padding:14px 16px">
+     <div class="ring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--sv)" stroke-width="6"/><circle cx="28" cy="28" r="24" fill="none" stroke="var(--pr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 28 28)"/></svg><span class="eq">${doneN}/${n}</span></div>
+     <div class="sp"><div class="cap mut">الوحدة ${u}</div><div class="tsm">${esc(unit.title_ar)}</div><span class="en-b" style="font-size:13px">${esc(unit.title_en)}</span></div>
+   </div>
+   <div class="path-wrap" style="height:${H}px"><svg class="road" width="320" height="${H}" viewBox="0 0 320 ${H}">${road}</svg>${st}</div>
+   ${u===2?`<div class="next-unit">${ic('lock')}<div><b class="tsm" style="color:var(--tx)">الوحدة 3: ${esc(UNITS[2].title_ar)}</b><div class="cap">تنفتح لما تنجح في اختبار الوحدة 2</div></div></div>`:''}
+  </div>` + bnav('map');
+}
+
+/* ---------- 3. الدرس (قصص) ---------- */
+const CARDS = ['real','explain','interactive','steps','worked','where','go'];
+const KIND = {real:['من الحياة','lesson'],explain:['الشرح','hint'],interactive:['جرّب بنفسك','practice'],steps:['الخطوات','report'],worked:['مثال محلول','correct'],where:['وين تستخدمها','map'],go:['التمارين','practice']};
+function illuRecipe(){
+  // كوبا قياس: نص كوب حليب، وثلث كوب ماء (u2l3 real_life)
+  const cup = (x, f, fill, lab) => `<g transform="translate(${x} 0)"><path d="M12 22h76l-8 92a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7Z" fill="#F4FBFA" stroke="none"/>
+   <clipPath id="c${x}"><path d="M12 22h76l-8 92a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7Z"/></clipPath>
+   <rect x="0" y="${121-99*f}" width="100" height="${99*f+4}" fill="${fill}" clip-path="url(#c${x})"/><path d="M14 ${121-99*f}h72" stroke="#0F3D3A" stroke-width="3" stroke-dasharray="6 5" clip-path="url(#c${x})"/>
+   <path d="M12 22h76l-8 92a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7Z" fill="none" stroke="#0F3D3A" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M88 40c14 0 18 8 18 18s-6 18-20 18" fill="none" stroke="#0F3D3A" stroke-width="5" stroke-linecap="round"/>
+   <path d="M26 ${121-99/2}h14M26 ${121-99/3}h10M26 ${121-99*2/3}h10" stroke="#0F3D3A" stroke-width="3" stroke-linecap="round"/>
+   <text x="50" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tx)" font-family="Readex Pro">${lab}</text></g>`;
+  return `<svg viewBox="0 0 300 156" width="280" height="146" aria-label="كوب فيه نص حليب، وكوب فيه ثلث ماء">
+   ${cup(170,1/2,'#FFFFFF','حليب ½')}${cup(30,1/3,'#7FD3CA','ماء ⅓')}
+   <text x="150" y="80" text-anchor="middle" font-size="34" font-weight="700" fill="var(--pr)" font-family="Readex Pro">+</text></svg>`;
+}
+function fracBar(d){
+  const fits2 = d % 2 === 0, fits3 = d % 3 === 0, both = fits2 && fits3;
+  const cells = '<span class="cell"></span>'.repeat(d);
+  const row = (num, den, cls, lbl) => `<div class="fb-row"><div class="lab eq">${frac(`${num}/${den}`)}</div><div class="fbar">${cells}<span class="fill ${cls}" style="width:${num/den*100}%"></span></div><div class="lab eq" style="width:54px;font-size:15px;color:var(--tx2)">${lbl}</div></div>`;
+  const l2 = fits2 ? frac(`${d/2}/${d}`) : '؟', l3 = fits3 ? frac(`${d/3}/${d}`) : '؟';
+  let sum = '';
+  if (both){
+    const a = d/2, b = d/3;
+    sum = `<div class="fb-row"><div class="lab">المجموع</div><div class="fbar">${cells}<span class="fill hl" style="width:${(a+b)/d*100}%"></span></div><div class="lab eq" style="width:54px;font-size:15px">${frac(`${a+b}/${d}`)}</div></div>`;
+  }
+  const msg = both
+    ? `<div class="fb-msg hl">${ic('star','sm')} <span>صار للكسرين نفس المقام: ${m(`${d/2}/${d} + ${d/3}/${d} = ${d/2+d/3}/${d}`)}</span></div>`
+    : `<div class="fb-msg">${ic('hint','sm')} <span>${fits2||fits3 ? 'كسر واحد بس ينقسم على هالعدد. جرّب عدد ثاني.' : 'القطع ما تطابق الكسرين. زوّد عدد القطع.'}</span></div>`;
+  return `<div class="fb pat-grid">
+    ${row(1,2,'',l2)}${row(1,3,'b2',l3)}${sum}
+    <div class="fb-ctl"><span class="label">عدد القطع ${en('Denominator')}</span>
+     <div class="stepper"><button data-act="fb-" aria-label="أقل">−</button><b class="eq">${d}</b><button data-act="fb+" aria-label="أكثر">+</button></div></div>
+    ${msg}</div>`;
+}
+function lessonCard(p, k){
+  const [kname, kic] = KIND[k];
+  const head = `<div class="kind"><span class="chip">${ic(kic)}${kname}</span><span class="n eq">${CARDS.indexOf(k)+1}/7</span></div>`;
+  const L = LES;
+  if (k === 'real') return head + `<div class="illu">${illuRecipe()}</div><p class="lb">${m(L.real_life)}</p>`;
+  if (k === 'explain') return head + `<p class="lb">${m(L.explanation)}</p><div class="tsm mut" style="margin-top:4px">المصطلحات</div><div class="terms">${L.terms.map(t => `<div class="term"><b>${esc(t.ar)}</b><span class="en-b" style="color:inherit;opacity:.8">${esc(t.en)}</span></div>`).join('')}</div>`;
+  if (k === 'interactive') return head + `<p class="lb" style="font-size:calc(17px*var(--ls))">غيّر عدد القطع لين يصير للكسرين نفس الحجم، وبعدها اجمعهم.</p>${fracBar(p.fb ?? 6)}`;
+  if (k === 'steps') return head + `<ol class="steps lb">${L.steps.map(s => `<li><span>${m(s)}</span></li>`).join('')}</ol>`;
+  if (k === 'worked'){
+    const shown = p.ws ?? 2, W = L.worked_example, all = shown >= W.solution_steps.length;
+    return head + `<div class="we pat-dots"><div class="prob">${m(W.problem)}</div>
+      ${W.solution_steps.map((s, i) => `<div class="ws ${i<shown?'':'hide'}"><span class="k eq">${i+1}</span><span class="lb">${m(s)}</span></div>`).join('')}</div>
+      ${all ? `<div class="ans">${ic('correct')} <span>الجواب: ${m(W.answer)}</span></div>` : `<button class="b b-ton b-sm" data-act="ws" style="align-self:flex-start">الخطوة التالية ${ic('chev','sm')}</button>`}`;
+  }
+  if (k === 'where') return head + `<p class="lb">${m(L.where_used)}</p><div class="flx" style="margin-top:auto;align-items:flex-end;padding-bottom:40px">${chr('saffour','encourage',96)}<div class="bubble tail-s" style="margin-bottom:24px">باقي خطوة: التمارين!</div></div>`;
+  return head + `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px">${chr('saffour','welcome',150)}<div class="headline">جاهز تتمرّن؟</div><p class="body mut">3 تمارين قصيرة. لو غلطت، معيار يعطيك تلميح.</p></div><button class="b b-pr" data-act="startEx">يلا نتمرّن</button>`;
+}
+function lesson(p){
+  const i = p.card ?? 0, k = CARDS[i];
+  return sbar() + `<div class="lesson-top">
+     <div class="segs">${CARDS.map((_, j) => `<i class="${j<i?'on':j===i?'cur':''}"></i>`).join('')}</div>
+     <div class="ltitle"><button class="ibtn" data-go="map" aria-label="إغلاق">${ic('close')}</button><div class="t">${esc(LES.title_ar)}<small>الوحدة 2 · الدرس 3</small></div><button class="ibtn" data-act="report" aria-label="بلّغ عن خطأ">${ic('report')}</button></div>
+   </div>
+   <div class="story" data-swipe><div class="scard">${lessonCard(p, k)}</div></div>
+   ${k!=='go'?`<button class="meyar-fab" data-go="assistant" aria-label="اسأل معيار">${i===0?'<span class="tip">محتاج مساعدة؟</span>':''}${chr('meyar','welcome',64)}</button>`:''}
+   <div class="lnav"><button class="b b-out" data-act="prev" ${i===0?'disabled':''}>السابق</button><button class="b b-pr" data-act="next" ${i===6?'disabled':''}>التالي ${ic('arrow','sm')}</button></div>
+   <div class="swipe-hint">اسحب البطاقة يمين للتالي</div>` + gest();
+}
+
+/* ---------- 4. التمارين ---------- */
+function exercise(p){
+  const e = LES.exercises[p.ex ?? 2];
+  const st = p.state || 'q';                 // q | wrong1 | wrong2 | correct | done
+  if (st === 'done') return lessonDone(p);
+  const picks = p.picks || (st==='wrong1' ? [0] : st==='wrong2' ? [0,2] : st==='correct' ? [e.answer_index] : []);
+  const solved = picks.includes(e.answer_index), out = !solved && picks.length >= 2;
+  const ch = e.choices.map((c, i) => {
+    let cls = '', mk = '';
+    if (picks.includes(i)) { if (i === e.answer_index){ cls = 'ok'; mk = ic('correct'); } else { cls = 'bad'; mk = ic('wrong'); } }
+    else if (out && i === e.answer_index){ cls = 'reveal'; mk = ic('correct'); }
+    else if (solved || out) cls = 'off';
+    const dis = picks.includes(i) || solved || out;
+    return `<button class="choice ${cls} ${p.shake===i?'shake':''}" data-pick="${i}" ${dis?'disabled':''}>${mk?`<span class="mk">${mk}</span>`:''}${m(c)}</button>`;
+  }).join('');
+  const idx = p.ex ?? 2;
+  let below = '';
+  if (picks.length === 1 && !solved) below = `<div class="hint">${chr('meyar','encourage',64)}<div><b>تلميح من معيار</b><span class="lb" style="font-size:calc(16px*var(--ls))">${m(e.hint)}</span><div class="cap mut" style="margin-top:4px">جرّب مرة ثانية، تقدر!</div></div></div>`;
+  if (out) below = `<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="reveal-line">${ic('correct')} الجواب الصحيح: ${m(e.choices[e.answer_index])}</div><p class="body mut" style="margin:0">${m(e.hint)}</p><button class="ask-link" data-go="assistant">${ic('assistant','sm')} ليش؟ اسأل معيار</button></div><button class="b b-pr" data-act="nextEx">التالي</button>`;
+  const win = solved ? `<div class="win pat-zr">${p.live?confetti(10,true):''}<div class="flx">${chr('saffour','celebrate',84)}<div><h3>صح عليك!</h3><p>${picks.length===1?'من أول محاولة. كمّل كذا.':'وصلت لها. هذا هو التعلّم.'}</p></div></div><button class="b b-am" style="margin-top:14px" data-act="nextEx">${idx===2?'خلّص الدرس':'التالي'}</button></div>` : '';
+  return sbar() + `<div class="ex-top"><button class="ibtn" data-go="map" aria-label="إغلاق">${ic('close')}</button>
+    <div class="prog">${[0,1,2].map(j => `<i class="${j<idx||(j===idx&&solved)?'ok':j===idx?'cur':''}"></i>`).join('')}</div>
+    <span class="label mut">التمرين ${idx+1} من 3</span><button class="ibtn" data-act="report" aria-label="بلّغ عن خطأ">${ic('report','sm')}</button></div>
+   <div class="scr"><div class="ex-body">
+    <div class="card qcard"><span class="chip">${esc(LES.title_ar)}</span><div class="q ls">${m(e.q)}</div></div>
+    <div class="choices">${ch}</div>${below}
+   </div></div>${win}` + gest();
+}
+function lessonDone(p){
+  return sbar() + `<div class="done-scr pat-zr">${confetti(28, p.live)}
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%">
+    ${chr('saffour','celebrate',200)}
+    <div class="big">خلّصت الدرس!</div>
+    <div class="title" style="margin-top:2px">${esc(LES.title_ar)}</div><span class="en-b">${esc(LES.title_en)}</span>
+    <div class="statrow"><div><b class="eq">3/3</b><span>تمارين صح</span></div><div><b class="eq">3/9</b><span>الوحدة 2</span></div><div><b class="am">${ic('streak','sm').replace('class="i','style="color:var(--am);vertical-align:-3px" class="i')} <span class="eq">6</span></b><span>أيام سلسلة</span></div></div>
+    </div>
+    <button class="b b-pr" data-act="afterDone" style="margin-top:18px">كمّل</button>
+    <button class="b" style="color:var(--pr);height:48px" data-go="map">ارجع للخريطة</button>
+  </div>` + gest();
+}
+
+/* ---------- 5. الاختبار ---------- */
+const T = U1.unit_test;
+function quiz(p){
+  const st = p.state || 'pass';              // q | pass | fail
+  if (st === 'q'){
+    const qi = p.qi ?? 2, q = T[qi], sel = p.sel ?? 1;
+    return sbar() + `<div class="ex-top"><button class="ibtn" data-go="map" aria-label="إغلاق">${ic('close')}</button><div class="qdots">${T.map((_, j) => `<i class="${j<qi?'a':j===qi?'c':''}"></i>`).join('')}</div><span class="label mut eq">${qi+1}/8</span></div>
+    <div class="scr"><div class="ex-body">
+      <div class="flx" style="justify-content:space-between"><div><div class="tsm">اختبار الوحدة 1</div><div class="cap mut">${esc(U1.title_ar)} ${en(U1.title_en)}</div></div><span class="chip out">${ic('hint')}بدون تلميحات</span></div>
+      <div class="card qcard"><div class="cap mut">السؤال ${qi+1} من 8</div><div class="q ${/[؀-ۿ]{3}/.test(q.q.replace('؟',''))?'txt':''} ls">${m(q.q)}</div></div>
+      <div class="choices list">${q.choices.map((c, i) => `<button class="choice ${sel===i?'sel':''}" data-qsel="${i}">${m(c)}${sel===i?`<span class="mk" style="background:var(--pr);color:var(--onpr)">${ic('correct')}</span>`:''}</button>`).join('')}</div>
+      <p class="cap mut" style="text-align:center;margin:0">تقدر تغيّر جوابك قبل ما تضغط «التالي». النتيجة تطلع في الآخر.</p>
+    </div></div>
+    <div class="lnav" style="padding-bottom:8px"><button class="b b-pr" data-act="qnext" ${sel==null?'disabled':''}>${qi===7?'سلّم الاختبار':'التالي'}</button></div>` + gest();
+  }
+  const wrong = p.wrong || (st === 'pass' ? ['u1l4'] : ['u1l4','u1l5','u1l8']);
+  const score = 8 - wrong.length, pass = score >= 6;
+  if (pass) return sbar() + `<div class="done-scr pat-zr" style="padding-top:0">${confetti(40, p.live)}
+    ${chr('saffour','celebrate',176)}
+    <div class="title mut" style="font-weight:500">اختبار الوحدة 1</div>
+    <div class="score eq">${score}/8</div>
+    <div class="big" style="font-size:32px">نجحت!</div>
+    <p class="body mut" style="margin:4px 0 14px">تحتاج 6 من 8، وجبت ${score}. أنت جاهز للي بعده.</p>
+    <div class="unlock">${'<span class="ico" style="width:44px;height:44px;border-radius:14px;background:var(--prc);color:var(--pr);display:grid;place-items:center;flex:none">'+ic('unlock')+'</span>'}<div class="sp"><b class="tsm">انفتحت الوحدة 2</b><div class="cap mut">${esc(U2.title_ar)} ${en(U2.title_en)}</div></div></div>
+    ${wrong.length?`<button class="weak" style="width:100%;margin-top:10px" data-act="review"><span class="ico h">${ic('target')}</span><span class="tx"><b>راجع: ${esc(lessonById(wrong[0]).title_ar)}</b><span class="cap mut">${wrong.length===1?'سؤال واحد غلط':`${wrong.length} أسئلة غلط`} · ${en(lessonById(wrong[0]).title_en)}</span></span>${ic('chev','sm')}</button>`:''}
+    <div class="sp"></div>
+    <button class="b b-pr" data-act="toUnit2" style="margin-top:14px">يلا للوحدة 2</button>
+  </div>` + gest();
+  return sbar() + `<div class="scr"><div class="done-scr" style="overflow:visible;padding-top:0">
+    ${chr('saffour','encourage',150)}
+    <div class="title mut" style="font-weight:500">اختبار الوحدة 1</div>
+    <div class="score no eq">${score}/8</div>
+    <div class="big" style="font-size:28px">قرّبت!</div>
+    <p class="body mut" style="margin:4px 0 16px">تحتاج 6 من 8 عشان تنجح. راجع هالدروس وارجع جرّب، الأسئلة بتكون أسهل.</p>
+    <div class="stack" style="width:100%">
+     <div class="tsm" style="text-align:start">نقاط الضعف</div>
+     ${wrong.map(id => { const l = lessonById(id); return `<button class="weak" data-act="review"><span class="ico">${ic('target')}</span><span class="tx"><b>${esc(l.title_ar)}</b><span class="cap mut">${en(l.title_en)}</span></span><span class="b b-ton b-xs">راجع</span></button>`; }).join('')}
+    </div>
+    <button class="b b-pr" data-act="review" style="margin-top:20px">ابدأ المراجعة</button>
+    <button class="b" style="color:var(--pr);height:48px" data-act="retake">عيد الاختبار</button>
+  </div></div>` + gest();
+}
+
+/* ---------- 6. الإحصائيات ---------- */
+function stats(p){
+  const ub = [[8,8,'pass'],[2,9],[0,10],[0,8],[0,8],[0,7]];
+  const wk = [['ن',0],['ث',6],['ر',9],['خ',3],['ج',12],['س',7],['ح',0,1]];
+  const mx = 12;
+  const weak = [['u1l4','غلطت فيه مرتين في اختبار الوحدة 1'],['u2l2','4 محاولات غلط في التمارين'],['u1l5','سؤال غلط في اختبار الوحدة 1']];
+  return sbar() + `<div class="scr">
+   <div class="appbar"><div class="headline">إحصائياتي</div></div>
+   <div class="kpis">
+    <div class="kpi"><span class="ico">${ic('lesson')}</span><b class="eq">10<small>/50</small></b><span>درس مكتمل</span></div>
+    <div class="kpi"><span class="ico fl">${ic('streak')}</span><b class="eq">5</b><span>أيام سلسلة<br>(الأطول 9)</span></div>
+    <div class="kpi"><span class="ico">${ic('quiz')}</span><b class="eq">88%</b><span>دقّة التمارين</span></div>
+   </div>
+   <div class="sect-h"><span class="tsm">نقاط الضعف</span><span class="cap mut">من أخطائك</span></div>
+   <div class="stack pad">${weak.map(([id, why]) => { const l = lessonById(id); return `<button class="weak" data-act="review"><span class="ico">${ic('target')}</span><span class="tx"><b>${esc(l.title_ar)}</b><span class="cap mut">${why}</span></span><span class="b b-ton b-xs">راجع</span></button>`; }).join('')}</div>
+   <div class="sect-h"><span class="tsm">هالأسبوع</span><span class="cap mut">تمارين محلولة</span></div>
+   <div class="card" style="margin:0 20px"><div class="chart">${wk.map(([d, v, t]) => `<div>${v?`<small class="eq">${v}</small>`:''}<i class="${v?'':'z'} ${t?'td':''}" style="height:${v/mx*92}px"></i></div>`).join('')}</div><div class="cdays">${wk.map(([d, v, t]) => `<span class="${t?'td':''}">${t?'اليوم':d}</span>`).join('')}</div></div>
+   <div class="sect-h"><span class="tsm">الوحدات</span></div>
+   <div class="card" style="margin:0 20px;padding:6px 16px">${UNITS.map((x, i) => { const [d, n, ps] = [ub[i][0], x.count, ub[i][2]]; const lock = i > 1;
+      return `<div class="urow ${lock?'lock':''}"><span class="n eq">${lock?ic('lock','sm'):i+1}</span><div class="m"><div class="flx"><span class="label" style="font-weight:${lock?400:600}">${esc(x.title_ar)}</span><span class="cap eq ${lock?'':'mut'}">${d}/${n}</span></div><div class="bar8"><i style="width:${d/n*100}%"></i></div></div></div>`; }).join('')}</div>
+   <div class="sect-h"><span class="tsm">درجات الاختبارات</span></div>
+   <div class="card" style="margin:0 20px 24px;padding:6px 16px">
+     <div class="att"><span class="badge fail eq">5/8</span><div class="sp"><b class="label">الوحدة 1 · المحاولة الأولى</b><div class="cap mut">ما نجح، وراجعت 3 دروس</div></div></div>
+     <div class="hr" style="margin:0"></div>
+     <div class="att"><span class="badge pass eq">7/8</span><div class="sp"><b class="label">الوحدة 1 · المحاولة الثانية</b><div class="cap mut">نجحت وانفتحت الوحدة 2</div></div>${ic('star','sm').replace('class="i','style="color:var(--am)" class="i')}</div>
+   </div>
+  </div>` + bnav('stats');
+}
+
+/* ---------- 7. المساعد (معيار) ---------- */
+const BOT1 = 'هلا! أنا معيار. أشوفك في تمرين 1/4 + 1/6. وش اللي محيّرك فيه؟';
+const ME1 = 'ليش ما أجمع البسط مع البسط والمقام مع المقام وتطلع 2/10؟';
+const BOT2 = 'سؤال حلو! تخيّل كيكتين: وحدة مقسومة 4 قطع، والثانية 6 قطع. القطع مو بنفس الحجم، فما ينفع نعدّها مع بعض.<br>أول شيء نوحّد المقام <span class="en">(Common Denominator)</span>.<br><b>تلميح:</b> وش أصغر عدد ينقسم على 4 وعلى 6؟';
+function botMsg(html, st='welcome'){ return `<div class="botrow"><span class="mini">${chr('meyar',st,36)}</span><div class="msg bot">${html}</div></div>`; }
+function assistant(p){
+  const st = p.state || 'chat';            // chat | thinking | nokey | offline | limit
+  const head = (on=true, sub) => `<div class="as-head"><span class="av">${chr('meyar', st==='thinking'?'thinking':'welcome', 52)}</span><div class="sp"><div class="nm">معيار</div><span class="st"><i class="dot ${on?'':'off'}"></i>${sub || (on?'مساعدك في الدرس · Gemini Flash':'غير متصل')}</span></div><button class="ibtn" data-act="newchat" aria-label="محادثة جديدة">${ic('refresh')}</button></div>`;
+  if (st === 'nokey') return sbar() + `<div class="empty pat-sym" style="padding-bottom:12px">${chr('meyar','welcome',180)}
+     <div class="headline">خلّني أساعدك!</div>
+     <p class="body mut">أنا أشتغل بـ Gemini من Google. أحتاج منك مفتاح مجاني مرة وحدة بس، وتجهيزه ياخذ دقيقتين.</p>
+     <button class="b b-pr" data-act="keyguide" style="margin-top:8px">${ic('key','sm')} جهّز المفتاح خطوة بخطوة</button>
+     <div class="flx cap mut" style="gap:6px;margin-top:4px">${ic('shield','sm')} المفتاح ينحفظ في جوالك بأمان، وما يوصل لأحد.</div>
+     <p class="cap mut" style="margin-top:6px">الدروس والتمارين شغالة بدون المساعد.</p>
+   </div>` + bnav('assistant');
+  const ctx = `<div class="ctx">${ic('lesson','sm')}<span class="sp">أسأل عن: <b>${esc(LES.title_ar)}</b> · التمرين 3</span>${ic('close','sm')}</div>`;
+  let msgs = botMsg(m(BOT1).replace(/1\/4|1\/6/g, x => x));
+  const chat = p.chat || [['me', ME1], ['bot', BOT2]];
+  chat.forEach(([w, t]) => { msgs += w === 'me' ? `<div class="msg me">${m(t)}</div>` : botMsg(t.includes('<')?t.replace(/(\d+)\/(\d+)/g,(x)=>`<span class="eq">${frac(x)}</span>`):m(t)); });
+  if (st === 'thinking' || p.typing) msgs += `<div class="botrow"><span class="mini">${chr('meyar','thinking',36)}</span><div class="msg bot typing"><i></i><i></i><i></i></div></div>`;
+  let bottom;
+  if (st === 'offline') bottom = `<div class="notice"><div class="flx"><span class="ico">${ic('offline')}</span><div><b class="tsm">ما فيه إنترنت</b><p class="body mut" style="font-size:14px">معيار يحتاج اتصال عشان يرد. الدروس والتمارين شغالة عادي.</p></div></div><button class="b b-out b-sm" data-act="retry" style="align-self:flex-start">${ic('refresh','sm')} جرّب مرة ثانية</button></div>`;
+  else if (st === 'limit') bottom = `<div class="notice"><div class="flx"><span class="ico">${ic('key')}</span><div><b class="tsm">خلص حد اليوم</b><p class="body mut" style="font-size:14px">وصلت للحد المجاني اليومي للمساعد، يتجدد بكرة. الدروس والتمارين شغالة عادي.</p></div></div><button class="b b-pr b-sm" data-go="lesson" style="align-self:flex-start">ارجع للدرس</button></div>`;
+  else bottom = `<div class="sugg">${['عطني تلميح ثاني','اشرح بمثال من الحياة','وين غلطتي؟'].map(s => `<button data-ask="${s}">${s}</button>`).join('')}</div>
+     <div class="composer"><input class="in" placeholder="اكتب سؤالك لمعيار..." aria-label="سؤالك" ${p.interactive?'':'tabindex="-1"'}><button class="send" data-act="send" aria-label="إرسال">${ic('send')}</button></div>`;
+  const sub = st==='offline' ? 'غير متصل' : st==='limit' ? 'متوقف لين بكرة' : st==='thinking' ? 'يكتب…' : null;
+  return sbar() + head(st!=='offline' && st!=='limit', sub) + `<div class="scr">${ctx}<div class="msgs">${msgs}${st==='limit'?'<div class="sysline">انتقلنا لـ Flash-Lite، وبعدها خلص حدّه بعد</div>':''}</div></div>` + bottom + bnav('assistant');
+}
+
+/* ---------- 8. الإعدادات ---------- */
+const SCALES = [0.9, 1, 1.15, 1.3];
+function settings(p){
+  const th = p.themePref || 'auto', si = SCALES.indexOf(p.ls ?? 1), rem = p.rem ?? true, snd = p.snd ?? true;
+  const pct = si / 3 * 100;
+  return sbar() + `<div class="scr">
+   <div class="appbar"><div class="headline">الإعدادات</div></div>
+   <div class="sgroup"><h3>المظهر</h3><div class="card">
+     <div class="srow"><span class="ico">${ic('moon')}</span><div class="tx"><b>الوضع الليلي ${en('Dark Mode')}</b></div></div>
+     <div class="segc">${[['auto','حسب الجوال'],['light','فاتح'],['dark','داكن']].map(([k, t]) => `<button class="${th===k?'on':''}" data-theme-pref="${k}">${t}</button>`).join('')}</div>
+     <div class="hr"></div>
+     <div class="srow"><span class="ico">${ic('text')}</span><div class="tx"><b>حجم خط الشرح</b><span>${['صغير','عادي','كبير','كبير جداً'][si]}</span></div></div>
+     <div class="slider"><span style="font-size:13px;font-weight:600">أ</span><div class="trk"><i style="width:${pct}%"></i><b style="inset-inline-start:${pct}%"></b><div class="stops">${SCALES.map((s, i) => `<button data-ls="${s}" aria-label="${s}"></button>`).join('')}</div></div><span style="font-size:22px;font-weight:600">أ</span></div>
+     <div class="preview"><p class="lb" style="margin:0">${m(LES.real_life)}</p></div>
+   </div></div>
+   <div class="sgroup"><h3>التذكير والأصوات</h3><div class="card">
+     <div class="srow"><span class="ico">${ic('bell')}</span><div class="tx"><b>التذكير اليومي</b><span>صفّور يذكّرك عشان ما تنقطع السلسلة</span></div><button class="sw ${rem?'on':''}" data-tog="rem" aria-label="التذكير اليومي"></button></div>
+     ${rem?`<div class="srow" style="padding-top:0;min-height:0"><span style="width:40px"></span><button class="chip out" data-act="time">${ic('clock')}<span class="eq">8:30</span> مساءً</button></div>`:''}
+     <div class="hr"></div>
+     <div class="srow"><span class="ico">${ic('sound')}</span><div class="tx"><b>الأصوات</b><span>صوت خفيف لما تحلها صح</span></div><button class="sw ${snd?'on':''}" data-tog="snd" aria-label="الأصوات"></button></div>
+   </div></div>
+   <div class="sgroup"><h3>المساعد الذكي</h3><div class="card">
+     <div class="srow"><span class="ico">${ic('key')}</span><div class="tx"><b>مفتاح Gemini</b><span>Flash، ولما يخلص الحد Flash-Lite</span></div><span class="okpill">${ic('correct','sm').replace('class="i','style="width:14px;height:14px;stroke-width:3" class="i')}شغّال</span></div>
+     <div class="keybox">${ic('shield','sm')}<code>AIza••••••••••••••</code></div>
+     <div class="btnrow"><button class="b b-out b-sm" data-act="keyguide">غيّر المفتاح</button><button class="b b-ton b-sm" data-act="testkey">اختبر</button></div>
+   </div></div>
+   <div class="sgroup"><h3>بياناتك</h3><div class="card">
+     <div class="srow"><span class="ico">${ic('backup')}</span><div class="tx"><b>النسخة الاحتياطية</b><span>آخر نسخة: أمس · تقدّمك محفوظ في جوالك</span></div></div>
+     <div class="btnrow"><button class="b b-out b-sm" data-act="export">${ic('upload','sm')} تصدير</button><button class="b b-out b-sm" data-act="import">${ic('download','sm')} استيراد</button><button class="b b-out b-sm" data-act="drive">${ic('drive','sm')} Drive</button></div>
+     <div class="hr"></div>
+     <div class="srow"><span class="ico">${ic('report')}</span><div class="tx"><b>بلاغات الأخطاء</b><span>عندك بلاغين محفوظين</span></div><button class="b b-ton b-xs" data-act="export">تصدير</button></div>
+   </div></div>
+   <p class="cap mut" style="text-align:center;margin:4px 20px 24px">احسبها صح · الإصدار 1.0 · الدروس تشتغل بدون إنترنت</p>
+  </div>` + bnav('settings');
+}
+function keyguide(p){
+  return sbar() + `<div class="appbar"><button class="ibtn" data-go="settings" aria-label="رجوع">${ic('back')}</button><div class="headline" style="font-size:20px">مفتاح Gemini</div></div>
+  <div class="scr"><div class="pat-sym" style="padding:0 20px 20px">
+    <div class="flx" style="align-items:center">${chr('meyar','welcome',104)}<div><div class="title">3 خطوات وأصير جاهز</div><p class="body mut" style="font-size:14px">المفتاح مجاني من Google. انسخه والصقه هنا.</p></div></div>
+    <div class="card stack" style="margin-top:8px;gap:18px">
+     <div class="kstep"><span class="k eq">1</span><div class="sp"><b class="tsm">افتح Google AI Studio</b><p class="cap mut">سجّل دخول بحساب Google حقّك.</p><button class="b b-ton b-sm" style="margin-top:8px" data-act="studio">${ic('ext','sm')} افتح AI Studio</button></div></div>
+     <div class="kstep"><span class="k eq">2</span><div class="sp"><b class="tsm">اضغط <span class="eq">Create API key</span></b><p class="cap mut">يُفضّل تسوي مشروع خاص بهالتطبيق، وبعدها انسخ المفتاح.</p></div></div>
+     <div class="kstep"><span class="k eq">3</span><div class="sp"><b class="tsm">الصقه هنا واختبره</b>
+       <div class="kinput"><span>AIza...</span><button class="b b-ton b-xs" data-act="paste">${ic('paste','sm')} لصق</button></div>
+       <button class="b b-pr" style="margin-top:12px" data-act="testkey">اختبر المفتاح</button></div></div>
+    </div>
+    <div class="flx cap mut" style="gap:6px;margin-top:14px;align-items:flex-start">${ic('shield','sm')}<span>ينحفظ مشفّر في جوالك بس، وما ينكتب في أي مكان ثاني. معيار يرسل لـ Gemini سياق درسك الحالي فقط.</span></div>
+  </div></div>` + gest();
+}
+
+const SCREENS = {home, map, lesson, exercise, quiz, stats, assistant, settings, keyguide};
+
+/* ---------- الجوال (حالة + أحداث) ---------- */
+class Phone {
+  constructor(el, p){ this.el = el; this.p = Object.assign({theme:'light', ls:1}, p); this.render(); if (p.interactive) this.bind(); }
+  set(o){ Object.assign(this.p, o); this.render(); }
+  render(){
+    const p = this.p;
+    this.el.className = `ph t-${p.theme} ${p.full?'full':''}`;
+    this.el.style.setProperty('--ls', p.ls);
+    this.el.dataset.screen = p.screen; this.el.dataset.state = p.state || '';
+    const sc = this.el.querySelector('.scr'); const keep = sc && this._last === p.screen + (p.state||'') ? sc.scrollTop : 0;
+    this.el.innerHTML = SCREENS[p.screen](p);
+    const ns = this.el.querySelector('.scr'); if (ns && keep) ns.scrollTop = keep;
+    if (ns && p.screen === 'assistant' && !p.full) ns.scrollTop = 1e5;
+    this._last = p.screen + (p.state||'');
+    if (p.toast){ this.el.insertAdjacentHTML('beforeend', `<div class="toast">${p.toast}</div>`); clearTimeout(this._t); this._t = setTimeout(() => this.set({toast:null}), 2200); }
+  }
+  toast(t){ this.set({toast:t}); }
+  go(screen, extra={}){ this.set(Object.assign({screen, state:null, live:false, toast:null}, extra)); const s = this.el.querySelector('.scr'); if (s) s.scrollTop = 0; }
+  bind(){
+    const el = this.el;
+    el.addEventListener('click', e => {
+      const t = e.target.closest('button,[data-go]'); if (!t || t.disabled) return;
+      const d = t.dataset, p = this.p;
+      if (d.go){ if (d.go==='assistant' && p.screen==='lesson') return this.go('assistant'); if (d.go==='lesson') return this.go('lesson',{card:0}); return this.go(d.go); }
+      if (d.unit) return this.set({unit:+d.unit});
+      if (d.pick != null) return this.pick(+d.pick);
+      if (d.qsel != null) return this.set({sel:+d.qsel});
+      if (d.ask) return this.ask(d.ask);
+      if (d.themePref){ const th = d.themePref==='dark'?'dark':d.themePref==='light'?'light':(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); this.set({themePref:d.themePref, theme:th}); syncCtrl(this); return; }
+      if (d.ls){ this.set({ls:+d.ls}); syncCtrl(this); return; }
+      if (d.tog) return this.set({[d.tog]: !(p[d.tog] ?? true)});
+      switch (d.act){
+        case 'startLesson': return this.go('lesson', {card:0, ws:0, fb:2});
+        case 'next': return this.card(+1);
+        case 'prev': return this.card(-1);
+        case 'ws': return this.set({ws:(p.ws??0)+1});
+        case 'fb+': return this.set({fb:Math.min(12,(p.fb??2)+1)});
+        case 'fb-': return this.set({fb:Math.max(1,(p.fb??2)-1)});
+        case 'startEx': return this.go('exercise', {ex:0, picks:[], state:'q'});
+        case 'nextEx': return (p.ex??0) >= 2 ? this.set({state:'done', live:true}) : this.set({ex:(p.ex??0)+1, picks:[], state:'q', live:false});
+        case 'afterDone': return this.go('map', {unit:2});
+        case 'openQuiz': return this.go('quiz', {state:'q', qi:0, sel:null, answers:[]});
+        case 'qnext': { const ans = [...(p.answers||[]), p.sel]; if (p.qi >= 7){ const wrong = T.filter((q, i) => ans[i] !== q.answer_index).map(q => q.lesson_id); return this.set({state: 8-wrong.length>=6?'pass':'fail', wrong, live:true}); } return this.set({qi:p.qi+1, sel:null, answers:ans}); }
+        case 'retake': return this.go('quiz', {state:'q', qi:0, sel:null, answers:[]});
+        case 'toUnit2': return this.go('map', {unit:2});
+        case 'review': return this.go('map', {unit:1, toast:'في التطبيق: يفتح الدرس المقترح للمراجعة'});
+        case 'locked': return this.toast('مقفل: خلّص اللي قبله أول');
+        case 'keyguide': return this.go('keyguide');
+        case 'send': { const inp = el.querySelector('.composer .in'); const v = inp && inp.value.trim(); if (v) this.ask(v); return; }
+        case 'newchat': return this.set({chat:[], typing:false});
+        case 'retry': return this.set({state:'chat'});
+        default: return this.toast('معاينة تصميم: هذا الزر يشتغل في التطبيق');
+      }
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.composer .in')){ const v = e.target.value.trim(); if (v) this.ask(v); } });
+    // سحب بطاقات الدرس: يمين = التالي (tokens: lessonStory)
+    let x0 = null, card = null;
+    el.addEventListener('pointerdown', e => { const s = e.target.closest('[data-swipe]'); if (!s || e.target.closest('button')) return; x0 = e.clientX; card = s.querySelector('.scard'); card.style.transition = 'none'; });
+    el.addEventListener('pointermove', e => { if (x0 == null) return; const dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx/40}deg)`; });
+    const up = e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; card.style.transition = ''; card.style.transform = ''; if (dx > 60) this.card(+1); else if (dx < -60) this.card(-1); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up);
+  }
+  card(dir){
+    const p = this.p, n = Math.max(0, Math.min(6, (p.card??0) + dir)); if (n === p.card) return;
+    this.set({card:n});
+    const c = this.el.querySelector('.scard'); if (!c) return;
+    c.style.transition = 'none'; c.style.transform = `translateX(${dir>0?-40:40}px)`; c.style.opacity = '.0';
+    requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; }));
+  }
+  pick(i){
+    const p = this.p, e = LES.exercises[p.ex??0], picks = [...(p.picks||[]), i];
+    this.set({picks, shake: i === e.answer_index ? null : i, live: i === e.answer_index});
+  }
+  ask(q){
+    const p = this.p, chat = [...(p.chat || [['me', ME1], ['bot', BOT2]]), ['me', q]];
+    const R = {'عطني تلميح ثاني':'أكيد. جرّب تعدّ مضاعفات 6: ‏6، 12، 18... أي واحد فيها ينقسم على 4 كمان؟',
+      'اشرح بمثال من الحياة':'تخيّل عندك ربع ساعة وتضيف لها سدس ساعة. لو حوّلناهم لدقايق: 15 + 10 = 25 دقيقة. نفس الفكرة: نحوّل للوحدة نفسها قبل الجمع. وش يقابلها في الكسور؟',
+      'وين غلطتي؟':'جمعت المقامات مع بعض (4 + 6). المقام ما ينجمع، هو اسم حجم القطعة. وحّده أول، وبعدها اجمع البسوط بس. وش المقام المشترك في رأيك؟'};
+    this.set({chat, typing:true, state:'chat'});
+    const sc = this.el.querySelector('.scr'); if (sc) sc.scrollTop = 1e5;
+    setTimeout(() => { this.set({chat:[...chat, ['bot', R[q] || 'سؤال حلو! هذي معاينة تصميم، وفي التطبيق يرد عليك Gemini بتلميح واحد يناسب سؤالك ويسألك عن الخطوة الجاية.']], typing:false}); const s = this.el.querySelector('.scr'); if (s) s.scrollTop = 1e5; }, 1300);
+  }
+}
+
+/* ---------- الصفحة ---------- */
+const svgUri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+document.documentElement.style.setProperty('--zr', svgUri(A.pat.zero));
+const symStyle = document.createElement('style');
+symStyle.textContent = `.t-light{--sym:${svgUri(A.pat.symbols.replaceAll('#000','#25A398'))}}.t-dark{--sym:${svgUri(A.pat.symbols.replaceAll('#000','#5FD3C6'))}}.page-hero .bgpat{background-image:${svgUri(A.pat.symbols.replaceAll('#000','#ffffff'))}}`;
+document.head.appendChild(symStyle);
+
+let proto;
+function syncCtrl(ph){
+  document.querySelectorAll('[data-ctl-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctlTheme === ph.p.theme));
+  document.querySelectorAll('[data-ctl-ls]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ctlLs === ph.p.ls));
+}
+const phones = [];
+function mount(){
+  const pe = document.getElementById('proto');
+  if (pe){ proto = new Phone(pe, {screen:'home', theme:'light', interactive:true}); syncCtrl(proto);
+    document.querySelectorAll('[data-ctl-theme]').forEach(b => b.onclick = () => { proto.set({theme:b.dataset.ctlTheme, themePref:b.dataset.ctlTheme}); syncCtrl(proto); });
+    document.querySelectorAll('[data-ctl-ls]').forEach(b => b.onclick = () => { proto.set({ls:+b.dataset.ctlLs}); syncCtrl(proto); });
+    document.querySelectorAll('[data-ctl-go]').forEach(b => b.onclick = e => { e.preventDefault(); const [s, st] = b.dataset.ctlGo.split(':'); const ex = {state:st||null}; if (s==='lesson') Object.assign(ex,{card:0,ws:0,fb:2}); if (s==='exercise') Object.assign(ex,{ex:0,picks:[],state:'q'}); if (s==='quiz') Object.assign(ex,{state:'q',qi:0,sel:null,answers:[]}); proto.go(s, ex); window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+  document.querySelectorAll('.ph[data-spec]').forEach(el => {
+    const o = JSON.parse(el.dataset.spec);
+    phones.push(new Phone(el, o));
+    el.setAttribute('inert', '');
+  });
+}
+mount();
+window.__phones = phones;
+</script>
+</body>
+</html>
