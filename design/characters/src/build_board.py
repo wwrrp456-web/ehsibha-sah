@@ -109,7 +109,7 @@ html = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <header><h1>صفّور ومعيار</h1><p>شخصيتا «احسبها صح» بالحالات الأربع: ترحيب، تفكير، احتفال، تشجيع. نفس خط الهوية وألوانها، والعنبري بس لحظة الإنجاز. اضغط على أي رسمة تشوف حركتها.</p>
 <div class="duo">{inline("meyar", "welcome")}{inline("saffour", "welcome")}</div></header>
 {rows}{sizes}{dark}{layers}
-<footer>المرحلة 0، الخطوة 3 · مسودة للاعتماد · المصدر: design/characters/src/gen_characters.py · الحركات: motion.json</footer>
+<footer>المرحلة 0، الخطوة 3 · معتمدة · المصدر: design/characters/src/gen_characters.py · الحركات: motion.json</footer>
 <script>{JS}</script></body></html>'''
 (ROOT / "board.html").write_text(html, encoding="utf-8")
 print("wrote board.html")
