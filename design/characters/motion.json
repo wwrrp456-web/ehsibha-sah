@@ -1,0 +1,133 @@
+{
+  "$meta": {
+    "name": "احسبها صح — حركات الشخصيات",
+    "version": "1.0.0",
+    "status": "draft — بانتظار اعتماد سعيد",
+    "canvas": "240×240 لكل الحالات (نفس الإطار عشان الانتقال بين الحالات ما يتنطط)",
+    "fps": 30,
+    "units": "المدد بالمللي ثانية، الزوايا بالدرجات، الإزاحة بوحدات viewBox (240)",
+    "pivots": "كل طبقة تتحرك فيها data-pivot = نقطة الارتكاز (anchor point) في After Effects / Lottie Creator",
+    "naming": "التسمية من منظور الشخصية: arm-right/eye-right = يمين الشخصية (يسار المشاهد)",
+    "tokens": "المدد والمنحنيات من design/identity/tokens.json > motion",
+    "reducedMotion": "لما disableAnimations = true: الحالة تظهر ثابتة (SVG) مع fade 150ms، وما فيه كونفيتي ولا قفز"
+  },
+
+  "common": {
+    "idleBlink": { "every": 4000, "layer": "eyes", "do": "scaleY 1 → 0.1 → 1 خلال 140ms (عيون مفتوحة بس، مو العيون المقوّسة)" },
+    "enter": { "do": "الشخصية تكبر 0.9 → 1 مع opacity 0 → 1", "duration": "standard 250", "easing": "pop" },
+    "switchState": { "do": "crossfade بين الحالتين", "duration": "quick 150" },
+    "sizes": { "sm": 64, "md": 120, "lg": 200, "note": "في 64dp: نشيل fx الصغيرة (اللمعات والفقاعات) ونخلّي الحركة الأساسية بس" }
+  },
+
+  "saffour": {
+    "role": "رفيق المتعلّم: يرحّب، يشجّع، يحتفل، ويذكّر بالسلسلة",
+    "layers": ["shadow", "feet (foot-right, foot-left)", "body (face-plate)", "face (cheeks, eyes > eye-right/eye-left, brow, mouth)", "arm-right", "arm-left", "fx / fx-back", "tilt / jump (مجموعات تغليف)"],
+    "states": {
+      "welcome": {
+        "file": "svg/saffour-welcome.svg",
+        "where": "الشاشة الرئيسية (lg 200)، شاشة البداية، أول مرة يفتح التطبيق",
+        "duration": 1600, "loop": "مرة عند الدخول، بعدها رمش بس",
+        "motion": [
+          "body: نطّة دخول scaleY 0.94 → 1 (pop، 250ms) من pivot القدم",
+          "arm-left: يلوّح rotate 0 → 18° → -10° → 18° → 0 (3 هزّات، 400ms كل وحدة، standard)",
+          "fx: قوسين التلويح يظهرون ويختفون مع كل هزّة (opacity 0 → 1 → 0)",
+          "mouth: مفتوح طول التلويح، بعدها يرجع ابتسامة"
+        ]
+      },
+      "thinking": {
+        "file": "svg/saffour-thinking.svg",
+        "where": "اختبار تحديد المستوى، تحميل، «خلّنا نشوف…»",
+        "duration": 2000, "loop": "يتكرر لين يخلص الانتظار",
+        "motion": [
+          "tilt: يميل rotate -5° ↔ -2° ببطء (1000ms ذهاب وإياب، standard)",
+          "bubble-1 → bubble-2 → bubble-3: تظهر بالترتيب scale 0 → 1 (pop، 150ms بين كل وحدة)، وتختفي سوا",
+          "eyes: تتحرك فوق يمين 3 وحدات وترجع",
+          "brow: يرتفع 2 وحدات مع ظهور علامة الاستفهام"
+        ]
+      },
+      "celebrate": {
+        "file": "svg/saffour-celebrate.svg",
+        "where": "إكمال درس، نجاح اختبار، يوم جديد في السلسلة. نسخة صغيرة (sm 64) مع الإجابة الصحيحة",
+        "duration": 1200, "loop": "مرة وحدة (قاعدة: احتفال واحد بس)",
+        "motion": [
+          "jump: يجلس scaleY 0.9 (150ms) → يقفز translateY -24 بنابض bouncy → ينزل مع squash خفيف 1.06/0.94",
+          "shadow: يصغر scale 0.7 وقت القفزة ويرجع",
+          "arm-right و arm-left: يرتفعون من تحت ويهزّون ±10° مرتين",
+          "fx-back (كونفيتي + ✓ ○ = ✦): تنطلق من مركز الشخصية scale 0 → 1 مع rotate خفيف وتتلاشى آخر 300ms",
+          "النسخة الصغيرة مع الإجابة الصحيحة: قفزة وحدة 400ms بدون كونفيتي (الكونفيتي يطلع من الخيار نفسه)"
+        ]
+      },
+      "encourage": {
+        "file": "svg/saffour-encourage.svg",
+        "where": "تذكير السلسلة، الرجوع بعد غياب، بعد اختبار ما نجح فيه («ولا يهمك، نعيدها سوا»)",
+        "duration": 900, "loop": "مرة، بعدها رمش",
+        "motion": [
+          "arm-left: الإبهام يطلع من تحت rotate -40° → 0 (pop، 400ms)",
+          "eye-left: غمزة scaleY 1 → 0.2 → 1 (250ms) بعد ما يوصل الإبهام",
+          "fx: اللمعات تومض scale 0 → 1 → 0.8 بالتتابع (100ms بين كل وحدة)",
+          "body: هزّة رأس خفيفة rotate 0 → 3° → 0"
+        ]
+      }
+    }
+  },
+
+  "meyar": {
+    "role": "يشرح ويعطي التلميحات، وهو وجه المساعد (Gemini)",
+    "layers": ["shadow", "feet", "torso (chest-equals)", "head (antenna > antenna-light > bulb/glow/rays، ears، screen، face > eyes/mouth)", "arm-right", "arm-left", "fx / fx-back", "tilt / jump"],
+    "states": {
+      "welcome": {
+        "file": "svg/meyar-welcome.svg",
+        "where": "شاشة المساعد الفاضية، الشاشة الإرشادية لمفتاح Gemini، زر معيار في زاوية الدرس (sm 64)",
+        "duration": 1600, "loop": "مرة عند الدخول",
+        "motion": [
+          "arm-left: يلوّح rotate ±18° (3 هزّات، 400ms)",
+          "bulb: يومض مرة وحدة (لون tealNight ثم يرجع)",
+          "head: ميلان خفيف rotate 0 → 3° → 0 مع التلويح",
+          "eyes: رمشة وحدة بعد التلويح"
+        ]
+      },
+      "thinking": {
+        "file": "svg/meyar-thinking.svg",
+        "where": "المساعد يكتب الرد (بين الإرسال ووصول الجواب)",
+        "duration": 1200, "loop": "يتكرر لين يوصل الرد، بعدها يتحول لـ welcome بـ crossfade",
+        "motion": [
+          "antenna-light: glow-inner و glow-outer ينبضون opacity 0.2 → 0.6 و scale 0.9 → 1.1 (نبضة 1200ms، standard) — مثل ما هو في الهوية",
+          "mouth: النقاط dot-1/2/3 تنطّ translateY -4 بالتتابع (150ms بين كل وحدة) = «يكتب…»",
+          "eyes: تطالع فوق وتتحرك يمين ويسار 3 وحدات ببطء",
+          "tilt: الرأس يميل 4° ↔ 1°"
+        ]
+      },
+      "celebrate": {
+        "file": "svg/meyar-celebrate.svg",
+        "where": "لما يحل المتعلّم صح بعد تلميح معيار، أو جنب صفّور في نجاح الاختبار",
+        "duration": 1200, "loop": "مرة وحدة",
+        "motion": [
+          "jump: قفزة translateY -20 بنابض bouncy",
+          "arm-right و arm-left: يرتفعون ويهزّون ±10°",
+          "bulb: يتحول عنبري، و rays تطلع scale 0 → 1 (pop) — العنبري هنا لأنه إنجاز",
+          "eyes و mouth: عيون مقوّسة وفم كبير من أول فريم",
+          "fx-back: نفس كونفيتي صفّور"
+        ]
+      },
+      "encourage": {
+        "file": "svg/meyar-encourage.svg",
+        "where": "بطاقة التلميح بعد أول إجابة خاطئة («قربت! جرّب كذا»)، رسائل المساعد التشجيعية",
+        "duration": 900, "loop": "مرة",
+        "motion": [
+          "arm-left: الإبهام يطلع rotate -40° → 0 (pop، 400ms)",
+          "eye-left: غمزة على الشاشة scaleY 1 → 0.2 → 1",
+          "fx: لمعات تومض بالتتابع",
+          "ما فيه هزّ ولا صوت (قاعدة الخطأ في الهوية)"
+        ]
+      }
+    }
+  },
+
+  "pipeline": {
+    "1": "افتح ملف SVG في After Effects (مع Bodymovin) أو Lottie Creator / Figma + LottieFiles. الطبقات بنفس أسماء id",
+    "2": "حط anchor point كل طبقة على قيمة data-pivot، وحرّكها حسب الوصف فوق",
+    "3": "صدّر Lottie JSON بإطار 240×240 و 30fps إلى assets/characters/<character>_<state>.json",
+    "4": "في Flutter: Lottie.asset(..., repeat: <حسب loop>)، والـ SVG الثابت (flutter_svg) احتياط لتقليل الحركة",
+    "budget": "كل ملف Lottie أقل من 40KB، بدون صور مضمّنة (أشكال بس)"
+  }
+}

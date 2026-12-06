@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="صفّور — تشجيع">
+<title>صفّور — تشجيع</title>
+<g id="saffour-encourage" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="46" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="feet">
+<g id="foot-right" data-pivot="100 198">
+<ellipse cx="100" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="140 198">
+<ellipse cx="140" cy="198" rx="15" ry="7.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="body" data-pivot="120 190">
+<ellipse cx="120" cy="112" rx="60" ry="78" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M76 84 Q82 58 102 44" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="5"/>
+<ellipse id="face-plate" cx="120" cy="114" rx="33" ry="47" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+</g>
+<g id="face">
+<g id="cheeks">
+<ellipse cx="99" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+<ellipse cx="141" cy="126" rx="6" ry="3.6" fill="#25A398" fill-opacity="0.28" stroke="none"/>
+</g>
+<g id="eyes" data-pivot="120 104">
+<g id="eye-right" data-pivot="107 104">
+<ellipse cx="107" cy="104" rx="5.8" ry="7.8" fill="#0F3D3A" stroke="none"/>
+<circle cx="108.9" cy="101.4" r="2" fill="#FFFFFF" stroke="none"/>
+</g>
+<g id="eye-left" data-pivot="133 104">
+<path d="M126.5 107 Q133 98 139.5 107" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 126">
+<path d="M106 122 Q120 138 134 122" stroke="#0F3D3A" stroke-width="5"/>
+<path d="M104 120 L108 124M136 120 L132 124" stroke="#0F3D3A" stroke-width="4"/>
+</g>
+</g>
+<g id="arm-right" data-pivot="62 120">
+<path d="M62 120 Q38 134 62 150" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="64" cy="150" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="178 130">
+<path d="M178 130 Q202 128 204 108" stroke="#0F3D3A" stroke-width="6"/>
+<path d="M199 98V87Q199 81 204 81Q209 81 209 87V98" fill="#25A398" stroke="#0F3D3A" stroke-width="4.5"/><circle cx="204" cy="104" r="8.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="fx">
+<path d="M224 66 Q226.24 71.76 232 74 Q226.24 76.24 224 82 Q221.76 76.24 216 74 Q221.76 71.76 224 66Z" fill="#25A398" stroke="none"/>
+<path d="M212 47 Q213.4 50.6 217 52 Q213.4 53.4 212 57 Q210.6 53.4 207 52 Q210.6 50.6 212 47Z" fill="#25A398" stroke="none"/>
+<path d="M186 66 Q187.12 68.88 190 70 Q187.12 71.12 186 74 Q184.88 71.12 182 70 Q184.88 68.88 186 66Z" fill="#25A398" stroke="none"/>
+</g>
+</g>
+</svg>
