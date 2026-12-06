@@ -1,0 +1,22 @@
+# Secrets — never commit API keys
+.env
+.env.*
+*.key
+secrets*.json
+
+# Flutter / Dart (for later phases)
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
