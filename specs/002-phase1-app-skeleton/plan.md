@@ -9,7 +9,7 @@
 ## Technical Context
 
 **Language/Version**: Dart 3.14 / Flutter 3.50.2 stable (2026-12-04)
-**Primary Dependencies**: `material_ui` (Material صار حزمة منفصلة من Flutter 3.47)، `flutter_riverpod` 3 (بدون توليد كود)، `shared_preferences`. لاحقاً: `flutter_math_fork` (الخطوة 3)، `flutter_svg` للشخصيات والأيقونات (الخطوة 2).
+**Primary Dependencies**: `material_ui` (Material صار حزمة منفصلة من Flutter 3.47)، `flutter_riverpod` 3 (بدون توليد كود)، `shared_preferences`، `flutter_svg` (الأيقونات والشخصيات من `design/`).
 **Storage**: shared_preferences: مفتاح `progress.v1` (JSON واحد للتقدّم، فيه `schema`) ومفتاح `settings.v1`.
 **Testing**: `flutter test` (unit + widget). الاختبارات تقرأ المحتوى الحقيقي من الـ assets.
 **Target Platform**: Android (minSdk حسب Flutter). applicationId: `com.ehsibhasah.app` — ثابت للأبد بعد النشر.
@@ -65,7 +65,10 @@ android/                          # applicationId com.ehsibhasah.app، الاس�
 4. **الدروس داخل الوحدة بالترتيب** (من النموذج المعتمد: «مقفل: خلّص اللي قبله أول»). الوحدات المتجاوزة بتحديد المستوى أو المجتازة: كل دروسها مفتوحة.
 5. **الخط**: Readex Pro متغيّر في Google Fonts، استخرجنا منه 4 نسخ ثابتة (400/500/600/700، HEXP=0) بـ fontTools لأن Flutter يربط `fontWeight` بالملفات الثابتة بشكل مضمون.
 6. **outline في ColorScheme** = `outlineStrong` و`outlineVariant` = `outline` (دلالات Material 3). القيمتين متاحتين في `context.colors.palette`.
-7. **APK**: بيئة العمل السحابية ما توصل لـ Android SDK (dl.google.com محجوب)، فالبناء في GitHub Actions، والـ APK يطلع كـ Artifact. توقيع release بمفتاح debug مؤقتاً (للتجربة، مو للنشر).
+7. **المعادلات بودجت `MathText` بدل flutter_math_fork**: المحتوى نص عادي (مثل `1/4 + 1/6 = ؟`) مو LaTeX. `MathText` يعزل كل مقطع رياضي LTR داخل النص العربي ويرسم الكسور فوق بعض بخط Readex Pro، بنفس منطق النموذج المعتمد (`design/screens/src/screens.src.js`). أخف وأوضح وبنفس خط الهوية، واختبار يتأكد إن كل نصوص المحتوى تمر بدون فقد. الدستور يقول «مثل flutter_math_fork» كمثال، فما فيه مخالفة. لو احتجنا معادلات معقّدة لاحقاً (جذور متداخلة، مصفوفات) نضيفه.
+8. **الشاشات**: `lib/features/` (shell، home، map، lesson، settings، stats، placeholder). القفل والفتح كله من `rulesProvider`. التمرين اللي انكشف جوابه بعد خطأين يرجع في آخر الدور، عشان قاعدة «الدرس يكتمل لما تنحل التمارين الثلاثة صح (ولو بعد محاولات)».
+9. **مؤجّل لمراحل لاحقة** (بنصوص «قريباً» واضحة): اختبار الوحدة واختبار تحديد المستوى والرسوم التفاعلية (المرحلة 2)، معيار المساعد (3)، التذكير والنسخة الاحتياطية والبلاغات ونقاط الضعف (5). أول تشغيل يبدأ من الوحدة 1 مباشرة لين ينبني اختبار تحديد المستوى.
+10. **APK**: بيئة العمل السحابية ما توصل لـ Android SDK (dl.google.com محجوب)، فالبناء في GitHub Actions، والـ APK يطلع كـ Artifact. توقيع release بمفتاح debug مؤقتاً (للتجربة، مو للنشر).
 
 ## Complexity Tracking
 

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="معيار — احتفال">
+<title>معيار — احتفال</title>
+<g id="meyar-celebrate" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="shadow" data-pivot="120 214">
+<ellipse cx="120" cy="214" rx="34" ry="6" fill="#0F3D3A" fill-opacity="0.12" stroke="none"/>
+</g>
+<g id="fx-back">
+<path d="M27 52H45M36 43V61" stroke="#FFB020" stroke-width="5"/>
+<path d="M190 34 l8 8 l16 -18" stroke="#FFB020" stroke-width="5.5"/>
+<circle cx="208" cy="96" r="7" stroke="#25A398" stroke-width="5"/>
+<circle cx="28" cy="118" r="5" stroke="#FFB020" stroke-width="4.5"/>
+<path d="M196 150H212M196 160H212" stroke="#25A398" stroke-width="4.5"/>
+<path d="M52 22H64M58 16V28" stroke="#25A398" stroke-width="4.5"/>
+<path d="M160 12 Q162.24 17.759999999999998 168 20 Q162.24 22.240000000000002 160 28 Q157.76 22.240000000000002 152 20 Q157.76 17.759999999999998 160 12Z" fill="#FFB020" stroke="none"/>
+<path d="M22 169 Q23.96 174.04 29 176 Q23.96 177.96 22 183 Q20.04 177.96 15 176 Q20.04 174.04 22 169Z" fill="#25A398" stroke="none"/>
+</g>
+<g id="jump" data-pivot="120 210" transform="translate(0 -10)">
+<g id="feet">
+<g id="foot-right" data-pivot="103 204">
+<rect x="92" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="foot-left" data-pivot="137 204">
+<rect x="126" y="198" width="22" height="13" rx="6.5" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+<g id="torso" data-pivot="120 202">
+<rect x="110" y="132" width="20" height="14" fill="#1B8178" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="84" y="142" width="72" height="60" rx="20" fill="#25A398" stroke="#0F3D3A" stroke-width="6"/>
+<path id="chest-equals" d="M108 165H132M108 178H132" stroke="#FFFFFF" stroke-width="6"/>
+</g>
+<g id="head" data-pivot="120 140">
+<g id="antenna" data-pivot="120 58">
+<path d="M120 58V36" stroke="#0F3D3A" stroke-width="6"/>
+<g id="antenna-light" data-pivot="120 28">
+<g id="rays"><path d="M120 14L120 6" stroke="#FFB020" stroke-width="4.5"/><path d="M129.94 18.060000000000002L135.62 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M110.06 18.060000000000002L104.38 12.38" stroke="#FFB020" stroke-width="4.5"/><path d="M134 28L142 28" stroke="#FFB020" stroke-width="4.5"/><path d="M106 28L98 28" stroke="#FFB020" stroke-width="4.5"/></g>
+<circle id="bulb" cx="120" cy="28" r="9" fill="#FFB020" stroke="#0F3D3A" stroke-width="5"/>
+<circle cx="117" cy="25" r="2.6" fill="#FFFFFF" stroke="none"/>
+</g>
+</g>
+<g id="ears">
+<rect x="49" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+<rect x="176" y="84" width="15" height="30" rx="7.5" fill="#25A398" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<rect x="62" y="56" width="116" height="84" rx="28" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="6"/>
+<rect id="screen" x="76" y="70" width="88" height="56" rx="18" fill="#0F3D3A" stroke="none"/>
+<g id="face">
+<g id="eyes" data-pivot="120 93">
+<g id="eye-right" data-pivot="100 93">
+<path d="M93 97 Q100 86 107 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+<g id="eye-left" data-pivot="140 93">
+<path d="M133 97 Q140 86 147 97" stroke="#5FD3C6" stroke-width="5"/>
+</g>
+</g>
+<g id="mouth" data-pivot="120 112">
+<path d="M105 106 Q120 125 135 106Z" fill="#5FD3C6" stroke="#5FD3C6" stroke-width="3"/>
+</g>
+</g>
+</g>
+<g id="arm-right" data-pivot="86 152">
+<path d="M86 152 Q50 146 40 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="38" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+<g id="arm-left" data-pivot="154 152">
+<path d="M154 152 Q190 146 200 108" stroke="#0F3D3A" stroke-width="6"/>
+<circle cx="202" cy="102" r="8.5" fill="#FFFFFF" stroke="#0F3D3A" stroke-width="5"/>
+</g>
+</g>
+</g>
+</svg>

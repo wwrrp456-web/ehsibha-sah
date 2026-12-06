@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/boot/boot_screen.dart';
+import 'features/shell/app_shell.dart';
 import 'progress/models/app_settings.dart';
 import 'progress/progress_controller.dart';
 
@@ -10,7 +10,7 @@ import 'progress/progress_controller.dart';
 class EhsibhaApp extends ConsumerWidget {
   const EhsibhaApp({super.key, this.home});
 
-  /// للاختبارات. في التطبيق الشاشة الأولى BootScreen (مؤقتة لين الخطوة 2).
+  /// للاختبارات. في التطبيق الشاشة الأولى AppShell (التبويبات الخمس).
   final Widget? home;
 
   static const locale = Locale('ar');
@@ -33,7 +33,7 @@ class EhsibhaApp extends ConsumerWidget {
       },
       // اللغة العربية تخلي الاتجاه RTL تلقائياً، وهذا تأكيد صريح لكل الشاشات.
       builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
-      home: home ?? const BootScreen(),
+      home: home ?? const AppShell(),
     );
   }
 }
