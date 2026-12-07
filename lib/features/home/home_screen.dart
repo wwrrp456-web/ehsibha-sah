@@ -9,7 +9,10 @@ import '../../core/widgets/common.dart';
 import '../../progress/models/progress.dart';
 import '../../progress/progress_controller.dart';
 import '../../progress/progression_rules.dart';
+import '../../review/spaced_review.dart';
 import '../lesson/lesson_navigation.dart';
+import '../maps/maps_screen.dart';
+import '../review/review_screen.dart';
 import '../placement/placement_screen.dart';
 import '../quiz/unit_test_screen.dart';
 
@@ -28,6 +31,11 @@ class HomeScreen extends ConsumerWidget {
       padding: EdgeInsets.zero,
       children: [
         _Header(streak: progress.streak, now: now),
+        if (progress.completedLessons.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.screenPadding, AppSpacing.screenPadding, AppSpacing.screenPadding, 0),
+            child: _ReviewCard(progress: progress, now: now),
+          ),
         Padding(
           padding: const EdgeInsets.all(AppSpacing.screenPadding),
           child: _NextStepCard(rules: rules),
@@ -298,4 +306,71 @@ class _PrimaryButton extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// «مراجعة اليوم»: الدروس المستحقة في المراجعة المتباعدة، و«خرائطي».
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.progress, required this.now});
+
+  final Progress progress;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final type = context.type;
+    final colors = context.colors;
+    final scheme = Theme.of(context).colorScheme;
+    final due = SpacedReview.dueLessons(progress, now).length;
+    final count = due > SpacedReview.maxLessonsPerSession ? SpacedReview.maxLessonsPerSession : due;
+    final maps = TextButton.icon(
+      onPressed: () => openMaps(context),
+      icon: const AppIcon(AppIcons.map, size: AppSizes.iconSm),
+      label: const Text('خرائطي'),
+    );
+    if (due == 0) {
+      return SurfaceCard(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.sm, AppSpacing.sm),
+        child: Row(children: [
+          AppIcon(AppIcons.correct, size: AppSizes.iconSm, color: scheme.primary),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(child: Text('ما عندك مراجعة اليوم', style: type.body)),
+          maps,
+        ]),
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: colors.hintContainer,
+        borderRadius: AppRadius.card,
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('مراجعة اليوم', style: type.title),
+              const SizedBox(height: 2),
+              Text(
+                '$count ${count == 1 ? 'درس' : (count == 2 ? 'درسين' : 'دروس')} يحتاج تذكير · حوالي 5 دقايق',
+                style: type.body.copyWith(color: colors.onHintContainer),
+              ),
+            ]),
+          ),
+          const Character(CharacterKind.meyar, CharacterMood.thinking, size: AppSizes.characterSm),
+        ]),
+        const SizedBox(height: AppSpacing.md),
+        Row(children: [
+          Expanded(
+            child: FilledButton(
+              onPressed: () => openReview(context),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(AppSizes.buttonHeight)),
+              child: const Text('ابدأ المراجعة'),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          maps,
+        ]),
+      ]),
+    );
+  }
 }

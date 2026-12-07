@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+import 'review_item.dart';
+
+export 'review_item.dart';
+
 /// يوم محلي بصيغة "yyyy-MM-dd" (بدون وقت ولا منطقة زمنية) للسلسلة اليومية.
 String dayKey(DateTime t) =>
     '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
@@ -142,6 +146,7 @@ class Progress {
     this.streak = const StreakState(),
     this.exerciseCorrect = 0,
     this.dailyExercises = const {},
+    this.reviews = const {},
   });
 
   /// رقم نسخة البنية: لو تغيّرت البنية لاحقاً نرفعه ونكتب ترقية في fromJson.
@@ -169,6 +174,10 @@ class Progress {
 
   static const keepDailyDays = 30;
 
+  /// الدرس ← حالته في المراجعة المتباعدة (lib/review/spaced_review.dart).
+  /// الدروس المكتملة قبل هذي الميزة ما لها مدخل هنا وتُحسب تلقائياً.
+  final Map<String, ReviewItem> reviews;
+
   /// دقّة التمارين 0..1، أو null لو ما حل شي بعد.
   double? get exerciseAccuracy {
     final wrong = exerciseMistakes.values.fold<int>(0, (a, b) => a + b);
@@ -187,6 +196,7 @@ class Progress {
     StreakState? streak,
     int? exerciseCorrect,
     Map<String, int>? dailyExercises,
+    Map<String, ReviewItem>? reviews,
   }) =>
       Progress(
         completedLessons: completedLessons ?? this.completedLessons,
@@ -196,6 +206,7 @@ class Progress {
         streak: streak ?? this.streak,
         exerciseCorrect: exerciseCorrect ?? this.exerciseCorrect,
         dailyExercises: dailyExercises ?? this.dailyExercises,
+        reviews: reviews ?? this.reviews,
       );
 
   Map<String, dynamic> toJson() => {
@@ -207,6 +218,7 @@ class Progress {
         'streak': streak.toJson(),
         'exercise_correct': exerciseCorrect,
         'daily_exercises': dailyExercises,
+        'reviews': {for (final e in reviews.entries) e.key: e.value.toJson()},
       };
 
   /// يرمي FormatException لو البيانات تالفة أو من نسخة أحدث ما نعرفها.
@@ -228,6 +240,13 @@ class Progress {
         // حقلان اختياريان (أُضيفا في المرحلة 5): النسخ القديمة بدونهما تنفتح عادي.
         exerciseCorrect: (j['exercise_correct'] as int?) ?? 0,
         dailyExercises: j['daily_exercises'] == null ? const {} : Map<String, int>.from(j['daily_exercises'] as Map),
+        // اختياري (أُضيف مع المراجعة المتباعدة): النسخ القديمة بدونه تنفتح عادي.
+        reviews: j['reviews'] == null
+            ? const {}
+            : {
+                for (final e in (j['reviews'] as Map<String, dynamic>).entries)
+                  e.key: ReviewItem.fromJson(e.value as Map<String, dynamic>),
+              },
       );
     } on TypeError catch (e) {
       throw FormatException('بيانات تقدّم تالفة: $e');

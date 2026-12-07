@@ -12,6 +12,7 @@ import '../../core/widgets/character.dart';
 import '../../platform/sound_service.dart';
 import '../../progress/progress_controller.dart';
 import '../quiz/unit_test_screen.dart';
+import '../life/lesson_map_card.dart';
 import 'lesson_navigation.dart';
 
 /// لحظة إكمال الدرس: كونفيتي رموز رياضية، حلقات الصفر، وصفّور يحتفل.
@@ -105,11 +106,19 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> wit
                                 valueColor: colors.onAchievementContainer,
                               ),
                             ]),
+                            const SizedBox(height: AppSpacing.lg),
+                            LessonMapCardView(lessonId: lesson.id),
+                            if (ref.watch(lifeProvider).value?.lesson(lesson.id) != null) ...[
+                              const SizedBox(height: AppSpacing.sm),
+                              Text('محفوظة في «خرائطي»، والدرس بيرجع لك في المراجعة عشان ما يطير.',
+                                  style: type.caption.copyWith(fontSize: 14), textAlign: TextAlign.center),
+                            ],
                           ],
                         ),
                       ),
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.sm),
                   FilledButton(
                     onPressed: () {
                       if (next != null) {

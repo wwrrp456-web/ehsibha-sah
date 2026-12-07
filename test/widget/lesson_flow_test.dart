@@ -16,7 +16,16 @@ List<int> answersFor(String lessonId) {
   return [for (final e in (lesson['exercises'] as List<dynamic>).cast<Map<String, dynamic>>()) e['answer_index'] as int];
 }
 
+/// أجوبة «من حياتك» من ملف الإضافات نفسه.
+List<int> lifeAnswersFor(String lessonId) {
+  final unit = jsonDecode(File('assets/life/unit${lessonId[1]}.json').readAsStringSync()) as Map<String, dynamic>;
+  final life = ((unit['lessons'] as Map<String, dynamic>)[lessonId] as Map<String, dynamic>)['life'] as Map<String, dynamic>;
+  return [for (final q in (life['questions'] as List<dynamic>).cast<Map<String, dynamic>>()) q['answer_index'] as int];
+}
+
 Future<void> tapChoice(WidgetTester tester, int i) async {
+  await tester.ensureVisible(find.byKey(ValueKey('choice-$i')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(ValueKey('choice-$i')));
   await tester.pumpAndSettle();
 }
@@ -69,8 +78,34 @@ void main() {
     await tester.tap(find.text('خلّص الدرس'));
     await settle(tester);
 
-    expect(find.text('خلّصت الدرس!'), findsOneWidget);
+    // «من حياتك»: موقف واقعي بخطوتين، الأولى بغلطة ← تلميح.
     expect(store.progress.isLessonCompleted('u1l1'), isTrue);
+    expect(store.progress.reviews['u1l1']?.due, '2026-12-07', reason: 'يرجع للمراجعة بكرة');
+    expect(find.text('من حياتك'), findsWidgets);
+    final life = lifeAnswersFor('u1l1');
+    await tester.tap(find.text('يلا نحلّه'));
+    await tester.pumpAndSettle();
+    expect(find.text('الخطوة 1 من 2'), findsOneWidget);
+    await tapChoice(tester, (life[0] + 1) % 3);
+    expect(find.text('تلميح من معيار'), findsOneWidget);
+    await tapChoice(tester, life[0]);
+    await tester.ensureVisible(find.text('الخطوة الجاية'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الخطوة الجاية'));
+    await tester.pumpAndSettle();
+    await tapChoice(tester, life[1]);
+    expect(find.text('صح عليك!'), findsOneWidget);
+    await tester.ensureVisible(find.text('وش طلع معنا؟'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('وش طلع معنا؟'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('شوف خريطة الدرس'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('شوف خريطة الدرس'));
+    await settle(tester);
+
+    expect(find.text('خلّصت الدرس!'), findsOneWidget);
+    expect(find.text('خريطة الدرس'), findsOneWidget);
     expect(store.progress.streak.current, 1);
 
     // «ارجع للخريطة»: u1l1 مكتمل و u1l2 الحالي
@@ -114,6 +149,10 @@ void main() {
     await tester.tap(find.text('خلّص الدرس'));
     await settle(tester);
     expect(store.progress.isLessonCompleted('u1l1'), isTrue);
+    // «تخطّى» في «من حياتك» يروح للإكمال مباشرة.
+    await tester.tap(find.text('تخطّى'));
+    await settle(tester);
+    expect(find.text('خلّصت الدرس!'), findsOneWidget);
   });
 
   testWidgets('الخريطة: الدرس المقفل يعطي رسالة وما ينفتح', (tester) async {
