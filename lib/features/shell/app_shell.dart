@@ -6,6 +6,7 @@ import '../../progress/progress_controller.dart';
 import '../home/home_screen.dart';
 import '../map/lesson_map_screen.dart';
 import '../assistant/assistant_screen.dart';
+import '../placement/placement_screen.dart';
 import '../settings/settings_screen.dart';
 import '../stats/stats_screen.dart';
 
@@ -28,14 +29,38 @@ class SelectedUnit extends Notifier<int?> {
 
 final selectedUnitProvider = NotifierProvider<SelectedUnit, int?>(SelectedUnit.new);
 
+/// هل يفتح اختبار تحديد المستوى تلقائياً في أول تشغيل. main.dart يشغّله،
+/// والاختبارات تتركه مطفي (البطاقة في الرئيسية تفتحه يدوياً).
+final autoOpenPlacementProvider = Provider<bool>((ref) => false);
+
 /// الهيكل: شريط سفلي بخمس تبويبات (قرار التصميم في design/screens/README.md).
-class AppShell extends ConsumerWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  bool _placementOffered = false;
+
+  /// أول تشغيل بدون نتيجة تحديد مستوى: نعرض الاختبار مرة وحدة في الجلسة.
+  void _maybeOfferPlacement() {
+    if (_placementOffered || !ref.read(autoOpenPlacementProvider)) return;
+    if (ref.read(contentProvider).value == null) return;
+    if (ref.read(progressProvider).placement != null) return;
+    _placementOffered = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) openPlacement(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final tab = ref.watch(tabProvider);
     final content = ref.watch(contentProvider);
+    ref.listen(contentProvider, (_, _) => _maybeOfferPlacement());
+    _maybeOfferPlacement();
 
     return Scaffold(
       body: content.when(

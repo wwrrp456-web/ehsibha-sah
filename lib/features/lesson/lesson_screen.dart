@@ -12,6 +12,7 @@ import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
 import '../assistant/assistant_launcher.dart';
 import '../interactive/interactive_factory.dart';
+import '../reports/report_sheet.dart';
 import 'exercise_screen.dart';
 import '../../core/widgets/clarification_card.dart';
 
@@ -56,7 +57,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         child: Column(
           children: [
             _StoryProgress(count: cards.length, index: _index),
-            _LessonTopBar(title: lesson.titleAr, subtitle: 'الوحدة ${lesson.unitId} · الدرس ${lesson.number}'),
+            _LessonTopBar(lessonId: lesson.id, title: lesson.titleAr, subtitle: 'الوحدة ${lesson.unitId} · الدرس ${lesson.number}'),
             Expanded(
               child: Stack(
                 children: [
@@ -152,8 +153,9 @@ class _StoryProgress extends StatelessWidget {
 }
 
 class _LessonTopBar extends StatelessWidget {
-  const _LessonTopBar({required this.title, required this.subtitle});
+  const _LessonTopBar({required this.lessonId, required this.title, required this.subtitle});
 
+  final String lessonId;
   final String title;
   final String subtitle;
 
@@ -166,7 +168,7 @@ class _LessonTopBar extends StatelessWidget {
         children: [
           IconButton(
             tooltip: 'بلّغ عن خطأ',
-            onPressed: () => showToast(context, Strings.reportLater),
+            onPressed: () => openReportSheet(context, lessonId: lessonId),
             icon: const AppIcon(AppIcons.report),
           ),
           Expanded(

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../content/clarifications.dart';
 import '../content/content_repository.dart';
+import '../reports/report.dart';
 import 'models/app_settings.dart';
 import 'models/progress.dart';
 import 'progress_store.dart';
@@ -44,6 +45,19 @@ class ProgressController extends Notifier<Progress> {
   Future<void> recordExerciseMistake(String lessonId) => _commit(state.copyWith(
         exerciseMistakes: {...state.exerciseMistakes, lessonId: (state.exerciseMistakes[lessonId] ?? 0) + 1},
       ));
+
+  /// تمرين انحلّ صح (لدقّة التمارين ولرسم الأسبوع).
+  Future<void> recordExerciseCorrect() {
+    final today = dayKey(_now());
+    final daily = {...state.dailyExercises, today: (state.dailyExercises[today] ?? 0) + 1};
+    if (daily.length > Progress.keepDailyDays) {
+      final keys = daily.keys.toList()..sort();
+      for (final k in keys.take(daily.length - Progress.keepDailyDays)) {
+        daily.remove(k);
+      }
+    }
+    return _commit(state.copyWith(exerciseCorrect: state.exerciseCorrect + 1, dailyExercises: daily));
+  }
 
   /// نتيجة محاولة اختبار وحدة. يرجّع السجل الجديد.
   Future<UnitTestRecord> recordUnitTest(Unit unit, List<int?> answers) async {
@@ -110,13 +124,62 @@ final rulesProvider = Provider<ProgressionRules?>((ref) {
   return ProgressionRules(content, ref.watch(progressProvider));
 });
 
-/// تصدير التقدّم والإعدادات كنص JSON (للنسخة الاحتياطية).
-String exportBackup(WidgetRef ref) =>
-    BackupCodec.encode(ref.read(progressProvider), ref.read(settingsProvider));
+/// بلاغات الأخطاء المحفوظة محلياً (الأحدث أولاً).
+class ReportsController extends Notifier<List<Report>> {
+  @override
+  List<Report> build() => ref.read(progressStoreProvider).loadReports();
 
-/// استيراد نسخة احتياطية. يرمي FormatException برسالة عربية واضحة لو الملف غلط.
-Future<void> importBackup(WidgetRef ref, String text) async {
-  final (progress, settings) = BackupCodec.decode(text);
-  await ref.read(progressProvider.notifier).replaceAll(progress);
-  await ref.read(settingsProvider.notifier).update((_) => settings);
+  Future<Report> add({
+    required ReportKind kind,
+    required String lessonId,
+    int? questionIndex,
+    required String note,
+  }) async {
+    final now = ref.read(clockProvider)();
+    final report = Report(
+      id: '${now.microsecondsSinceEpoch}-${state.length}',
+      kind: kind,
+      lessonId: lessonId,
+      questionIndex: questionIndex,
+      note: note.trim(),
+      date: now.toIso8601String(),
+    );
+    await _set([report, ...state]);
+    return report;
+  }
+
+  Future<void> remove(String id) => _set([for (final r in state) if (r.id != id) r]);
+
+  Future<void> clear() => _set(const []);
+
+  Future<void> replaceAll(List<Report> reports) => _set(reports);
+
+  Future<void> _set(List<Report> next) async {
+    state = next;
+    await ref.read(progressStoreProvider).saveReports(next);
+  }
 }
+
+final reportsProvider = NotifierProvider<ReportsController, List<Report>>(ReportsController.new);
+
+/// النسخة الاحتياطية: تصدير (تقدّم + إعدادات + بلاغات) وتطبيق نسخة تم التحقق منها.
+class BackupService {
+  BackupService(this._ref);
+  final Ref _ref;
+
+  String export() => BackupCodec.encode(
+        _ref.read(progressProvider),
+        _ref.read(settingsProvider),
+        now: _ref.read(clockProvider)(),
+        reports: _ref.read(reportsProvider),
+      );
+
+  /// يستبدل كل شي بمحتوى [data] (استدعِه بعد تأكيد المستخدم).
+  Future<void> apply(BackupData data) async {
+    await _ref.read(progressProvider.notifier).replaceAll(data.progress);
+    await _ref.read(settingsProvider.notifier).update((_) => data.settings);
+    await _ref.read(reportsProvider.notifier).replaceAll(data.reports);
+  }
+}
+
+final backupServiceProvider = Provider<BackupService>(BackupService.new);
