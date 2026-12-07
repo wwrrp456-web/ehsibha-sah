@@ -11,7 +11,7 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
 import '../assistant/assistant_launcher.dart';
-import '../interactive/number_line.dart';
+import '../interactive/interactive_factory.dart';
 import 'exercise_screen.dart';
 import '../../core/widgets/clarification_card.dart';
 
@@ -247,9 +247,9 @@ class _LessonCardView extends StatelessWidget {
     final body = switch (card) {
       LessonCard.realLife => _textBody(lesson.realLife, top: const _CardCharacter(CharacterMood.thinking)),
       LessonCard.explanation => _ExplanationBody(lesson: lesson, type: type),
-      LessonCard.interactive => lesson.interactive == InteractiveType.numberLine
-          ? NumberLineInteractive(lessonId: lesson.id, textScale: type.lessonBody.fontSize! / 18)
-          : _InteractivePlaceholder(type: type),
+      LessonCard.interactive => lesson.interactive == null
+          ? _InteractivePlaceholder(type: type)
+          : buildInteractive(lesson.interactive!, lessonId: lesson.id, textScale: type.lessonBody.fontSize! / 18),
       LessonCard.steps => _StepsBody(lessonId: lesson.id, steps: lesson.steps, type: type),
       LessonCard.workedExample => _WorkedExampleBody(lessonId: lesson.id, example: lesson.workedExample, type: type),
       LessonCard.whereUsed => _WhereUsedBody(text: lesson.whereUsed, type: type),
