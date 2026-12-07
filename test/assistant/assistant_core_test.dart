@@ -105,6 +105,21 @@ void main() {
       expect(GeminiClient.classify(503, '{}'), isA<ServerFailure>());
     });
 
+    test('ACCESS_TOKEN_TYPE_UNSUPPORTED ← نعيد مرة بـ ?key= ونقبل الرد', () async {
+      final urls = <Uri>[];
+      final client = GeminiClient(MockClient((r) async {
+        urls.add(r.url);
+        if (r.headers.containsKey('x-goog-api-key')) {
+          return err('{"error":{"code":401,"status":"UNAUTHENTICATED","details":[{"reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED"}]}}', 401);
+        }
+        return ok(jsonEncode({'models': []}));
+      }));
+      expect(await client.listModels('AQ.abc_def_ghi_jkl_mno_pqr'), isEmpty);
+      expect(urls, hasLength(2));
+      expect(urls.last.queryParameters['key'], 'AQ.abc_def_ghi_jkl_mno_pqr');
+      expect(urls.last.queryParameters['pageSize'], '1000');
+    });
+
     test('بدون نت ← OfflineFailure', () async {
       final client = GeminiClient(MockClient((_) async => throw const SocketException('no net')));
       expect(client.listModels(fakeKey), throwsA(isA<OfflineFailure>()));
@@ -162,6 +177,10 @@ void main() {
       expect(ApiKeyStore.mask(fakeKey), 'AIza••••0000');
       expect(ApiKeyStore.looksLikeKey(fakeKey), isTrue);
       expect(ApiKeyStore.looksLikeKey('hello'), isFalse);
+      const aq = 'AQ.Ab8RN6I6L_nTlH13_tiwKQXjZLuyzLhb7UlSyznmwEIGYH-dqbcA';
+      expect(ApiKeyStore.looksLikeKey(aq), isTrue);
+      expect(ApiKeyStore.clean(' "$aq"\n'), aq);
+      expect(ApiKeyStore.mask(aq), 'AQ.A••••qbcA');
     });
   });
 

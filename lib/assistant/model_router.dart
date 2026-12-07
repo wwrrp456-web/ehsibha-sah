@@ -16,7 +16,16 @@ class ModelRouterState {
     this.liteModel = defaultLite,
     this.flashExhaustedDay,
     this.liteExhaustedDay,
+    this.claudeModel = defaultClaude,
+    this.openaiModel = defaultOpenai,
   });
+
+  /// الجهات المدفوعة الاختيارية: أرخص نموذج، ويتحدّث عند اختبار المفتاح.
+  static const defaultClaude = 'claude-haiku-5-5';
+  static const defaultOpenai = 'gpt-6-luna';
+
+  final String claudeModel;
+  final String openaiModel;
 
   /// راجعناها في توثيق Google (ai.google.dev/gemini-api/docs/models) يوم 2026-12-06:
   /// «For any new projects, use our latest models: 3.5 Flash-Lite or 3.8 Flash».
@@ -45,13 +54,20 @@ class ModelRouterState {
         liteModel: liteModel,
         flashExhaustedDay: t == ModelTier.flash ? today : flashExhaustedDay,
         liteExhaustedDay: t == ModelTier.lite ? today : liteExhaustedDay,
+        claudeModel: claudeModel,
+        openaiModel: openaiModel,
       );
 
-  ModelRouterState withModels({String? flash, String? lite}) => ModelRouterState(
+  /// خلصت حصة Gemini المجانية اليوم (الطبقتين)؟
+  bool geminiExhausted(String today) => available(today).isEmpty;
+
+  ModelRouterState withModels({String? flash, String? lite, String? claude, String? openai}) => ModelRouterState(
         flashModel: flash ?? flashModel,
         liteModel: lite ?? liteModel,
         flashExhaustedDay: flashExhaustedDay,
         liteExhaustedDay: liteExhaustedDay,
+        claudeModel: claude ?? claudeModel,
+        openaiModel: openai ?? openaiModel,
       );
 
   Map<String, dynamic> toJson() => {
@@ -59,6 +75,8 @@ class ModelRouterState {
         'lite': liteModel,
         'flash_exhausted': flashExhaustedDay,
         'lite_exhausted': liteExhaustedDay,
+        'claude': claudeModel,
+        'openai': openaiModel,
       };
 
   factory ModelRouterState.fromJson(Map<String, dynamic> j) => ModelRouterState(
@@ -66,6 +84,8 @@ class ModelRouterState {
         liteModel: (j['lite'] as String?) ?? defaultLite,
         flashExhaustedDay: j['flash_exhausted'] as String?,
         liteExhaustedDay: j['lite_exhausted'] as String?,
+        claudeModel: (j['claude'] as String?) ?? defaultClaude,
+        openaiModel: (j['openai'] as String?) ?? defaultOpenai,
       );
 
   /// يوم حصة Google: تتجدد منتصف الليل بتوقيت المحيط الهادي (نستخدم UTC-8 ثابت).

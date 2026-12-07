@@ -3,7 +3,7 @@ description: "احسبها صح — تطبيق لتعلّم الرياضيات �
 publish_to: 'none'
 
 # المرحلتان 2 و3 (الوحدة الأولى + معيار). الرقم بعد + هو versionCode في أندرويد.
-version: 0.3.0+3
+version: 0.5.0+5
 
 environment:
   sdk: ^3.14.2
@@ -21,6 +21,13 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   http: ^1.6.0
   url_launcher: ^6.3.3
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  audioplayers: ^6.8.1
+  share_plus: ^13.3.1
+  file_picker: ^13.5.0
+  path_provider: ^2.1.6
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -47,6 +54,8 @@ flutter:
     - assets/icons/
     - assets/characters/
     - assets/patterns/
+    # مؤثرات صوتية أصلية (tool/gen_sounds.py).
+    - assets/sounds/
 
   # Readex Pro (OFL 1.1، الرخصة في assets/fonts/OFL.txt) مضمّن عشان التطبيق
   # يشتغل بدون إنترنت. نسخ ثابتة مستخرجة من الملف المتغيّر (wght 400–700، HEXP 0).

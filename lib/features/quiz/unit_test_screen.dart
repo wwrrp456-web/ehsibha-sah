@@ -8,6 +8,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
+import '../../reports/report.dart';
+import '../reports/report_sheet.dart';
 import 'unit_test_result_screen.dart';
 
 /// يفتح اختبار الوحدة لو مفتوح، وإلا رسالة.
@@ -100,7 +102,12 @@ class _UnitTestScreenState extends ConsumerState<UnitTestScreen> {
                     },
                     icon: const Icon(Icons.close),
                   ),
-                  const SizedBox(width: AppSpacing.sm),
+                  IconButton(
+                    tooltip: 'بلّغ عن خطأ',
+                    onPressed: () => openReportSheet(context,
+                        lessonId: q.lessonId, questionIndex: _index, kind: ReportKind.unitTest),
+                    icon: const AppIcon(AppIcons.report, size: AppSizes.iconSm),
+                  ),
                   Expanded(
                     child: Directionality(
                       // الشرائط تمتلئ من اليمين.

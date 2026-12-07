@@ -1,5 +1,12 @@
 <!--
 Sync Impact Report
+- Version: 1.0.0 → 1.1.0 (MINOR, 2026-12-07, approved by سعيد): principle VI expanded —
+  Gemini stays the default/recommended free assistant; the learner may optionally add their own
+  key for Claude (Anthropic) or ChatGPT (OpenAI), used when Gemini is unavailable or exhausted.
+  Same key-safety and context rules apply to every provider.
+- Templates: no edits needed.
+
+Previous report:
 - Version: (template) → 1.0.0
 - Ratified from: docs/idea-and-build-plan.md + project standing decisions (approved by سعيد, 2026-12-06)
 - Principles added: I–IX (all new)
@@ -42,10 +49,11 @@ Sync Impact Report
 - الدروس والتمارين والاختبارات واختبار تحديد المستوى تشتغل كاملة بدون اتصال (المحتوى مضمّن في الـ assets).
 - المساعد الذكي وحده يحتاج إنترنت، ولما ما فيه شبكة تظهر رسالة واضحة والباقي يكمل عادي.
 
-### VI. المساعد الذكي: Gemini، والمفتاح عند المستخدم (AI Assistant & Key Safety — NON-NEGOTIABLE)
-- النموذج الأساسي Gemini Flash. عند تجاوز الحد (HTTP 429) ينتقل تلقائياً لـ Gemini Flash-Lite، ويرجع لـ Flash لما يتجدد الحد. لو خلص حد الاثنين: رسالة واضحة والدروس تكمل بدون المساعد.
-- أسماء النماذج وحدودها تُراجع في Google AI Studio وقت البناء (لا تُفترض من الذاكرة).
-- مفتاح API يدخله المستخدم من شاشة إرشادية، ويُحفظ بأمان (`flutter_secure_storage`). **ممنوع** كتابة أي مفتاح في الكود أو في المستودع أو في ملفات إعداد مرفوعة.
+### VI. المساعد الذكي: Gemini أساسي، والمفتاح عند المستخدم (AI Assistant & Key Safety — NON-NEGOTIABLE)
+- النموذج الأساسي والموصى به Gemini Flash (مجاني). عند تجاوز الحد (HTTP 429) ينتقل تلقائياً لـ Gemini Flash-Lite، ويرجع لـ Flash لما يتجدد الحد. لو خلص حد الاثنين وما فيه مفتاح ثاني: رسالة واضحة والدروس تكمل بدون المساعد.
+- اختياري: المتعلّم يقدر يضيف مفتاحه الخاص من Claude (Anthropic) أو ChatGPT (OpenAI). الجهة تُعرف من بداية المفتاح أو يختارها المتعلّم. تُستخدم لما ما يكون فيه مفتاح Gemini أو لما يخلص حده أو يرفض المفتاح، والواجهة توضّح إنها مدفوعة. (تعديل 1.1.0، بموافقة سعيد 2026-12-07)
+- أسماء النماذج وحدودها تُراجع في توثيق كل جهة وقت البناء (لا تُفترض من الذاكرة)، والتطبيق يحدّثها من قائمة النماذج عند اختبار المفتاح.
+- مفتاح API (لأي جهة) يدخله المستخدم من شاشة إرشادية، ويُحفظ بأمان (`flutter_secure_storage`). **ممنوع** كتابة أي مفتاح في الكود أو في المستودع أو في ملفات إعداد مرفوعة.
 - يُرسل للمساعد سياق الدرس الحالي فقط (العنوان، الشرح، الخطوات، السؤال الحالي، إجابة المتعلّم)، مع تعليمات النظام الموجودة في `assets/content/README.md`. لا يُرسل محتوى الوحدة كامل.
 - المساعد يعطي تلميحاً واحداً في كل رد ولا يعطي الحل النهائي مباشرة.
 
@@ -80,4 +88,4 @@ Sync Impact Report
 - كل plan يمر على «Constitution Check» مقابل المبادئ I–IX قبل التنفيذ.
 - إرشادات التشغيل اليومية لأي agent في `AGENTS.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-06
+**Version**: 1.1.0 | **Ratified**: 2026-12-06 | **Last Amended**: 2026-12-07

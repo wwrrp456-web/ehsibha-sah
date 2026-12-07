@@ -7,9 +7,13 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/common.dart';
 import '../../progress/models/app_settings.dart';
 import '../../progress/progress_controller.dart';
+import '../../assistant/ai_provider.dart';
 import '../../assistant/api_key_store.dart';
 import '../../assistant/assistant_controller.dart';
 import '../assistant/key_guide_screen.dart';
+import 'backup_section.dart';
+import 'reminder_section.dart';
+import 'reports_screen.dart';
 
 /// الإعدادات: الوضع الليلي، حجم خط الشرح، والأصوات. الباقي في مراحل لاحقة.
 class SettingsScreen extends ConsumerWidget {
@@ -28,14 +32,6 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xs),
             SurfaceCard(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)),
           ]),
-        );
-
-    Widget later(AppIcons icon, String title, String when) => ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: AppIcon(icon, color: context.colors.textSecondary),
-          title: Text(title),
-          trailing: Text(when, style: type.caption),
-          onTap: () => showToast(context, '$title: $when'),
         );
 
     return SafeArea(
@@ -97,25 +93,42 @@ class SettingsScreen extends ConsumerWidget {
           ]),
           section('المساعد معيار', [
             Builder(builder: (context) {
-              final key = ref.watch(apiKeyProvider).value;
+              final keys = ref.watch(apiKeysProvider).value ?? const <AiProvider, String>{};
               return ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const AppIcon(AppIcons.key),
-                title: const Text('مفتاح Gemini'),
-                subtitle: key == null
-                    ? const Text('ما انضاف. اضغط وجهّزه بدقيقتين')
-                    : Directionality(textDirection: TextDirection.ltr, child: Text(ApiKeyStore.mask(key), textAlign: TextAlign.right)),
+                title: const Text('مفاتيح المساعد'),
+                subtitle: keys.isEmpty
+                    ? const Text('ما انضاف. اضغط وجهّز مفتاح Gemini المجاني بدقيقتين')
+                    : Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          [for (final e in keys.entries) '${e.key.label}: ${ApiKeyStore.mask(e.value)}'].join('\n'),
+                          textAlign: TextAlign.right,
+                        ),
+                      ),
                 trailing: const Icon(Icons.chevron_left),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KeyGuideScreen())),
               );
             }),
           ]),
-          section('قريباً', [
-            later(AppIcons.bell, 'التذكير اليومي', 'المرحلة 5'),
-            later(AppIcons.backup, 'النسخة الاحتياطية', 'المرحلة 5'),
-            later(AppIcons.report, 'البلاغات', 'المرحلة 5'),
+          section('التذكير', [const ReminderRows()]),
+          section('النسخة الاحتياطية', [const BackupRows()]),
+          section('البلاغات', [
+            Builder(builder: (context) {
+              final count = ref.watch(reportsProvider).length;
+              return ListTile(
+                key: const ValueKey('reports-row'),
+                contentPadding: EdgeInsets.zero,
+                leading: const AppIcon(AppIcons.report),
+                title: const Text('بلاغات الأخطاء'),
+                subtitle: Text(count == 0 ? 'ما فيه بلاغات' : '$count محفوظ على جوالك'),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ReportsScreen())),
+              );
+            }),
           ]),
-          Center(child: Text('احسبها صح · نسخة تجريبية 0.3', style: type.caption)),
+          Center(child: Text('احسبها صح · نسخة تجريبية 0.5', style: type.caption)),
         ],
       ),
     );

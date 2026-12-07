@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-/// أسباب فشل طلب Gemini، كل واحد له رسالة واضحة في الواجهة.
+/// أسباب فشل طلب المساعد (Gemini أو Claude أو ChatGPT)، كل واحد له رسالة واضحة في الواجهة.
 sealed class GeminiFailure implements Exception {
   const GeminiFailure([this.detail = '']);
   final String detail;
@@ -39,6 +39,11 @@ class ModelGoneFailure extends GeminiFailure {
   const ModelGoneFailure([super.detail]);
 }
 
+/// مفتاح auth جديد (AQ.) Google رفضت نوعه (401 ACCESS_TOKEN_TYPE_UNSUPPORTED).
+class KeyTypeFailure extends GeminiFailure {
+  const KeyTypeFailure([super.detail]);
+}
+
 /// Gemini مو متاح في منطقة المستخدم.
 class RegionFailure extends GeminiFailure {
   const RegionFailure([super.detail]);
@@ -47,6 +52,11 @@ class RegionFailure extends GeminiFailure {
 /// الرد انحجب أو جا فاضي.
 class EmptyReplyFailure extends GeminiFailure {
   const EmptyReplyFailure([super.detail]);
+}
+
+/// الحساب ما فيه رصيد (Claude وChatGPT مدفوعين).
+class NoCreditFailure extends GeminiFailure {
+  const NoCreditFailure([super.detail]);
 }
 
 /// خطأ من السيرفر (5xx) أو شي غير متوقع.
@@ -72,12 +82,22 @@ class GeminiClient {
 
   static const base = 'https://generativelanguage.googleapis.com/v1beta';
 
-  Map<String, String> _headers(String key) => {'x-goog-api-key': key.trim(), 'Content-Type': 'application/json'};
+  /// المفتاح (القديم AIza أو الجديد AQ.) يروح في الرأس `x-goog-api-key`، وهذا
+  /// اللي يقبله Google للنوعين. لو رفض نوع المفتاح نجرّب مرة وحدة بـ `?key=`.
+  Map<String, String> _headers(String key, {bool inHeader = true}) => {
+        if (inHeader) 'x-goog-api-key': key,
+        'Content-Type': 'application/json',
+      };
+
+  Uri _uri(String path, String key, {bool inHeader = true, Map<String, String> query = const {}}) =>
+      Uri.parse('$base/$path').replace(queryParameters: {...query, if (!inHeader) 'key': key});
 
   /// النماذج اللي تدعم generateContent (بدون "models/"). يُستخدم أيضاً لاختبار المفتاح
   /// لأنه ما يستهلك من حصة التوليد.
   Future<List<String>> listModels(String key) async {
-    final res = await _send(() => _http.get(Uri.parse('$base/models?pageSize=1000'), headers: _headers(key)));
+    final k = key.trim();
+    final res = await _sendWithFallback(
+        (h) => _http.get(_uri('models', k, inHeader: h, query: const {'pageSize': '1000'}), headers: _headers(k, inHeader: h)));
     final json = _decode(_text(res));
     final models = (json['models'] as List?) ?? const [];
     return [
@@ -111,9 +131,10 @@ class GeminiClient {
       ],
       'generationConfig': {'temperature': 0.7},
     });
-    final res = await _send(() => _http.post(
-          Uri.parse('$base/models/$model:generateContent'),
-          headers: _headers(key),
+    final k = key.trim();
+    final res = await _sendWithFallback((h) => _http.post(
+          _uri('models/$model:generateContent', k, inHeader: h),
+          headers: _headers(k, inHeader: h),
           body: body,
         ));
     final json = _decode(_text(res));
@@ -134,7 +155,24 @@ class GeminiClient {
     return text;
   }
 
-  Future<http.Response> _send(Future<http.Response> Function() request) async {
+  Future<http.Response> _sendWithFallback(Future<http.Response> Function(bool inHeader) request) async {
+    try {
+      return await _send(() => request(true));
+    } on KeyTypeFailure {
+      return _send(() => request(false));
+    }
+  }
+
+  Future<http.Response> _send(Future<http.Response> Function() request) =>
+      sendGuarded(request, timeout: timeout, classify: classify);
+
+  /// يرسل الطلب ويحوّل أخطاء الشبكة لـ [OfflineFailure] وأي رد غير 200 عبر [classify].
+  /// مشترك بين كل الجهات.
+  static Future<http.Response> sendGuarded(
+    Future<http.Response> Function() request, {
+    required Duration timeout,
+    required GeminiFailure Function(int status, String body) classify,
+  }) async {
     final http.Response res;
     try {
       res = await request().timeout(timeout);
@@ -152,6 +190,10 @@ class GeminiClient {
   }
 
   /// الرد دايم UTF-8 (فيه عربي) حتى لو الرأس ما ذكر الترميز.
+  static String bodyText(http.Response r) => _text(r);
+
+  static Map<String, dynamic> decodeJson(String body) => _decode(body);
+
   static String _text(http.Response r) => utf8.decode(r.bodyBytes, allowMalformed: true);
 
   static Map<String, dynamic> _decode(String body) {
@@ -177,6 +219,7 @@ class GeminiClient {
       return InvalidKeyFailure(body);
     }
     if (lower.contains('location is not supported')) return RegionFailure(body);
+    if (lower.contains('access_token_type_unsupported')) return KeyTypeFailure(body);
     if (status == 401 || status == 403) return InvalidKeyFailure(body);
     if (status == 404) return ModelGoneFailure(body);
     return ServerFailure(body, status);

@@ -8,6 +8,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# سعيد وافق (2026-12-06) على إن البناء ينشر كل نسخة في Releases، فيحتاج صلاحية كتابة.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,3 +37,15 @@ jobs:
           name: ehsibha-sah-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+      # نسخة تجريبية في Releases (تنزيل مباشر بدون zip). بس مع push، مو مع PR.
+      - name: Publish APK to Releases
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHORT=${GITHUB_SHA::7}
+          cp build/app/outputs/flutter-apk/app-release.apk ehsibha-sah-$SHORT.apk
+          gh release create "build-$SHORT" "ehsibha-sah-$SHORT.apk" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "نسخة تجريبية $SHORT" \
+            --notes "نسخة للتجربة على الجوال من ${GITHUB_REF_NAME}. موقّعة بمفتاح debug (مو للنشر على Google Play)."

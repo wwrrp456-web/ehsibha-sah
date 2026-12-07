@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/character.dart';
+import '../../platform/sound_service.dart';
 import '../../progress/progress_controller.dart';
 import '../quiz/unit_test_screen.dart';
 import 'lesson_navigation.dart';
@@ -33,6 +34,7 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> wit
   void initState() {
     super.initState();
     HapticFeedback.mediumImpact();
+    ref.read(soundServiceProvider).play(SoundEffect.complete);
   }
 
   @override

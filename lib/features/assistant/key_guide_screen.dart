@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../assistant/ai_provider.dart';
 import '../../assistant/api_key_store.dart';
 import '../../assistant/assistant_controller.dart';
 import '../../core/theme/app_theme.dart';
@@ -16,6 +17,8 @@ class KeyGuideScreen extends ConsumerStatefulWidget {
   const KeyGuideScreen({super.key});
 
   static final aiStudioUrl = Uri.parse('https://aistudio.google.com/apikey');
+  static final anthropicUrl = Uri.parse('https://console.anthropic.com/settings/keys');
+  static final openaiUrl = Uri.parse('https://platform.openai.com/api-keys');
 
   @override
   ConsumerState<KeyGuideScreen> createState() => _KeyGuideScreenState();
@@ -26,6 +29,15 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
   bool _checking = false;
   String? _error;
   bool _success = false;
+  String? _warning;
+
+  /// الجهة لما ما نقدر نعرفها من بداية المفتاح (يختارها المتعلّم).
+  AiProvider _picked = AiProvider.gemini;
+
+  /// الجهة اللي آخر مفتاح انحفظ لها (لرسالة النجاح).
+  AiProvider? _savedFor;
+
+  AiProvider? get _detected => AiProvider.detect(ApiKeyStore.clean(_field.text));
 
   @override
   void dispose() {
@@ -33,9 +45,9 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
     super.dispose();
   }
 
-  Future<void> _openStudio() async {
-    final ok = await launchUrl(KeyGuideScreen.aiStudioUrl, mode: LaunchMode.externalApplication);
-    if (!ok && mounted) showToast(context, 'ما قدرنا نفتح المتصفح. افتح aistudio.google.com/apikey بنفسك.');
+  Future<void> _open(Uri url) async {
+    final ok = await launchUrl(url, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) showToast(context, 'ما قدرنا نفتح المتصفح. افتح ${url.host}${url.path} بنفسك.');
   }
 
   Future<void> _paste() async {
@@ -52,34 +64,49 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
   }
 
   Future<void> _check() async {
-    final key = _field.text.trim();
-    if (!ApiKeyStore.looksLikeKey(key)) {
-      setState(() => _error = 'هذا ما يشبه مفتاح Gemini. المفتاح يبدأ غالباً بـ AIza وطوله حوالي 39 حرف.');
+    final key = ApiKeyStore.clean(_field.text);
+    if (key.isEmpty) {
+      setState(() => _error = 'الصق المفتاح أول.');
       return;
     }
+    final provider = _detected ?? _picked;
+    // الشكل الغريب تنبيه بس: الجهة نفسها هي اللي تقرر في الاختبار.
     setState(() {
       _checking = true;
       _error = null;
+      _warning = provider != AiProvider.gemini || ApiKeyStore.looksLikeKey(key)
+          ? null
+          : 'شكل المفتاح غير معتاد (عادة يبدأ بـ AQ. أو AIza). بنجرّبه مع Google ونشوف.';
     });
-    final result = await checkAndSaveKey(ref, key);
+    final result = await checkAndSaveKey(ref, key, provider);
     if (!mounted) return;
+    final where = provider == AiProvider.gemini ? 'AI Studio' : provider.label;
     setState(() {
       _checking = false;
       _success = result == KeyCheck.ok;
+      _savedFor = _success ? provider : null;
       _error = switch (result) {
         KeyCheck.ok => null,
-        KeyCheck.invalid => 'المفتاح مو صحيح. تأكد إنك نسخته كامل من AI Studio.',
+        KeyCheck.invalid => 'المفتاح مو صحيح. تأكد إنك نسخته كامل من $where.',
+        KeyCheck.keyType =>
+          'Google رفضت هالمفتاح. سوّ مفتاح جديد من AI Studio (Create API key) وجرّب مرة ثانية.',
         KeyCheck.offline => 'ما فيه إنترنت. اتصل وجرّب مرة ثانية.',
         KeyCheck.region => 'Google ما تقدّم Gemini API في منطقتك حالياً.',
-        KeyCheck.error => 'صار خلل عند Google. جرّب بعد شوي.',
+        KeyCheck.noCredit => 'المفتاح صحيح بس حسابك في ${provider.label} ما فيه رصيد.',
+        KeyCheck.error => 'صار خلل عند ${provider.label}. جرّب بعد شوي.',
       };
     });
-    if (_success) _field.clear();
+    if (_success) {
+      _field.clear();
+      _warning = null;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final saved = ref.watch(apiKeyProvider).value;
+    final saved = ref.watch(apiKeysProvider).value ?? const <AiProvider, String>{};
+    final detected = _detected;
+    final showPicker = _field.text.trim().isNotEmpty && detected == null;
     final scheme = Theme.of(context).colorScheme;
     final colors = context.colors;
     final type = context.type;
@@ -110,27 +137,38 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
               const Character(CharacterKind.meyar, CharacterMood.welcome, size: 96),
             ]),
             const SizedBox(height: AppSpacing.md),
-            if (saved != null) ...[
+            if (saved.isNotEmpty) ...[
               SurfaceCard(
-                child: Row(children: [
-                  AppIcon(AppIcons.correct, color: scheme.primary),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(_success ? 'تمام! معيار جاهز يساعدك' : 'فيه مفتاح محفوظ', style: type.titleSmall),
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(ApiKeyStore.mask(saved), key: const ValueKey('masked-key'), style: type.termEn),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text(
+                    _success && _savedFor != null ? 'تمام! انحفظ مفتاح ${_savedFor!.label} ومعيار جاهز يساعدك' : 'المفاتيح المحفوظة',
+                    style: type.titleSmall,
+                  ),
+                  for (final e in saved.entries)
+                    Row(children: [
+                      AppIcon(AppIcons.correct, color: scheme.primary),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(e.key.isFree ? '${e.key.label} (مجاني)' : e.key.label, style: type.body),
+                          Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: Text(
+                              ApiKeyStore.mask(e.value),
+                              key: e.key == AiProvider.gemini ? const ValueKey('masked-key') : ValueKey('masked-key-${e.key.name}'),
+                              style: type.termEn,
+                            ),
+                          ),
+                        ]),
+                      ),
+                      TextButton(
+                        onPressed: () async {
+                          await ref.read(apiKeysProvider.notifier).remove(e.key);
+                          if (mounted) setState(() => _success = false);
+                        },
+                        child: const Text('احذف'),
                       ),
                     ]),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      await ref.read(apiKeyProvider.notifier).remove();
-                      if (mounted) setState(() => _success = false);
-                    },
-                    child: const Text('احذف'),
-                  ),
                 ]),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -154,7 +192,7 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: FilledButton.tonalIcon(
-                      onPressed: _openStudio,
+                      onPressed: () => _open(KeyGuideScreen.aiStudioUrl),
                       icon: const Icon(Icons.open_in_new, size: 20),
                       label: const Text('افتح AI Studio'),
                     ),
@@ -169,7 +207,7 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                 const SizedBox(height: AppSpacing.lg),
                 _Step(
                   n: 3,
-                  title: saved == null ? 'الصقه هنا واختبره' : 'تبي تغيّره؟ الصق الجديد واختبره',
+                  title: saved.isEmpty ? 'الصقه هنا واختبره' : 'تبي تضيف أو تغيّر؟ الصق المفتاح واختبره',
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Directionality(
                       textDirection: TextDirection.ltr,
@@ -178,9 +216,12 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                         controller: _field,
                         autocorrect: false,
                         enableSuggestions: false,
-                        onChanged: (_) => setState(() => _error = null),
+                        onChanged: (_) => setState(() {
+                          _error = null;
+                          _warning = null;
+                        }),
                         decoration: InputDecoration(
-                          hintText: 'AIza...',
+                          hintText: 'AQ. أو AIza...',
                           border: const OutlineInputBorder(borderRadius: AppRadius.button),
                           suffixIcon: Padding(
                             padding: const EdgeInsets.all(6),
@@ -193,6 +234,28 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                         ),
                       ),
                     ),
+                    if (detected != null && detected != AiProvider.gemini) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Text('هذا مفتاح ${detected.label} (مدفوع).',
+                          key: const ValueKey('key-detected'), style: type.caption.copyWith(fontSize: 14)),
+                    ],
+                    if (showPicker) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Text('ما عرفنا نوع المفتاح. من وين جبته؟', style: type.caption.copyWith(fontSize: 14)),
+                      Wrap(spacing: AppSpacing.xs, children: [
+                        for (final p in AiProvider.values)
+                          ChoiceChip(
+                            key: ValueKey('pick-${p.name}'),
+                            label: Text(p.label),
+                            selected: _picked == p,
+                            onSelected: (_) => setState(() => _picked = p),
+                          ),
+                      ]),
+                    ],
+                    if (_warning != null && _error == null) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(_warning!, key: const ValueKey('key-warning'), style: type.caption.copyWith(fontSize: 14)),
+                    ],
                     if (_error != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(_error!, key: const ValueKey('key-error'), style: type.body.copyWith(color: colors.wrong)),
@@ -210,12 +273,38 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
               ]),
             ),
             const SizedBox(height: AppSpacing.md),
+            SurfaceCard(
+              key: const ValueKey('other-providers'),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('عندك مفتاح Claude أو ChatGPT؟', style: type.titleSmall),
+                const SizedBox(height: 2),
+                Text(
+                  'الصقه في نفس الخانة فوق ونعرف نوعه. هذي الخدمات مدفوعة من رصيدك عندهم. '
+                  'Gemini يبقى الأساسي المجاني، والمفتاح الثاني يشتغل لما يخلص حد Gemini أو ما يكون عندك مفتاحه.',
+                  style: type.body.copyWith(color: colors.textSecondary),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(spacing: AppSpacing.xs, runSpacing: AppSpacing.xs, children: [
+                  OutlinedButton.icon(
+                    onPressed: () => _open(KeyGuideScreen.anthropicUrl),
+                    icon: const Icon(Icons.open_in_new, size: 18),
+                    label: const Text('مفاتيح Claude'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _open(KeyGuideScreen.openaiUrl),
+                    icon: const Icon(Icons.open_in_new, size: 18),
+                    label: const Text('مفاتيح ChatGPT'),
+                  ),
+                ]),
+              ]),
+            ),
+            const SizedBox(height: AppSpacing.md),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(Icons.verified_user_outlined, size: 20, color: colors.textSecondary),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(
-                  'ينحفظ مشفّر في جوالك بس، وما ينكتب في أي مكان ثاني. معيار يرسل لـ Gemini سياق درسك الحالي فقط.',
+                  'ينحفظ مشفّر في جوالك بس، وما ينكتب في أي مكان ثاني. معيار يرسل سياق درسك الحالي فقط.',
                   style: type.caption.copyWith(fontSize: 14),
                 ),
               ),

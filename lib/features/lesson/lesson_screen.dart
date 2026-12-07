@@ -11,7 +11,8 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
 import '../assistant/assistant_launcher.dart';
-import '../interactive/number_line.dart';
+import '../interactive/interactive_factory.dart';
+import '../reports/report_sheet.dart';
 import 'exercise_screen.dart';
 import '../../core/widgets/clarification_card.dart';
 
@@ -56,7 +57,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         child: Column(
           children: [
             _StoryProgress(count: cards.length, index: _index),
-            _LessonTopBar(title: lesson.titleAr, subtitle: 'الوحدة ${lesson.unitId} · الدرس ${lesson.number}'),
+            _LessonTopBar(lessonId: lesson.id, title: lesson.titleAr, subtitle: 'الوحدة ${lesson.unitId} · الدرس ${lesson.number}'),
             Expanded(
               child: Stack(
                 children: [
@@ -152,8 +153,9 @@ class _StoryProgress extends StatelessWidget {
 }
 
 class _LessonTopBar extends StatelessWidget {
-  const _LessonTopBar({required this.title, required this.subtitle});
+  const _LessonTopBar({required this.lessonId, required this.title, required this.subtitle});
 
+  final String lessonId;
   final String title;
   final String subtitle;
 
@@ -166,7 +168,7 @@ class _LessonTopBar extends StatelessWidget {
         children: [
           IconButton(
             tooltip: 'بلّغ عن خطأ',
-            onPressed: () => showToast(context, Strings.reportLater),
+            onPressed: () => openReportSheet(context, lessonId: lessonId),
             icon: const AppIcon(AppIcons.report),
           ),
           Expanded(
@@ -247,9 +249,9 @@ class _LessonCardView extends StatelessWidget {
     final body = switch (card) {
       LessonCard.realLife => _textBody(lesson.realLife, top: const _CardCharacter(CharacterMood.thinking)),
       LessonCard.explanation => _ExplanationBody(lesson: lesson, type: type),
-      LessonCard.interactive => lesson.interactive == InteractiveType.numberLine
-          ? NumberLineInteractive(lessonId: lesson.id, textScale: type.lessonBody.fontSize! / 18)
-          : _InteractivePlaceholder(type: type),
+      LessonCard.interactive => lesson.interactive == null
+          ? _InteractivePlaceholder(type: type)
+          : buildInteractive(lesson.interactive!, lessonId: lesson.id, textScale: type.lessonBody.fontSize! / 18),
       LessonCard.steps => _StepsBody(lessonId: lesson.id, steps: lesson.steps, type: type),
       LessonCard.workedExample => _WorkedExampleBody(lessonId: lesson.id, example: lesson.workedExample, type: type),
       LessonCard.whereUsed => _WhereUsedBody(text: lesson.whereUsed, type: type),
