@@ -14,12 +14,6 @@ class ComingSoonScreen extends StatelessWidget {
     this.mood = CharacterMood.thinking,
   });
 
-  const ComingSoonScreen.assistant({super.key})
-      : title = 'معيار، مساعدك الذكي',
-        message = 'معيار بيشرح لك ويعطيك تلميحات وأنت في الدرس. يوصل في المرحلة 3.\nالحين الدروس والتمارين شغّالة كاملة بدون إنترنت.',
-        kind = CharacterKind.meyar,
-        mood = CharacterMood.thinking;
-
   final String title;
   final String message;
   final CharacterKind kind;

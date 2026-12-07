@@ -87,7 +87,6 @@ void showToast(BuildContext context, String message) {
 /// نصوص متكررة في الواجهة (لهجة بسيطة، الدستور IX).
 abstract final class Strings {
   static const locked = 'مقفل: خلّص اللي قبله أول';
-  static const assistantLater = 'معيار المساعد يوصل في المرحلة 3. الحين كمّل الدرس عادي.';
-  static const unitTestLater = 'اختبار الوحدة يوصل في التحديث الجاي (المرحلة 2).';
+  static const unitTestLocked = 'خلّص كل دروس الوحدة عشان ينفتح الاختبار';
   static const reportLater = 'زر «بلّغ عن خطأ» يوصل قريباً.';
 }

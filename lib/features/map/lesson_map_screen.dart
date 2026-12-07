@@ -10,6 +10,7 @@ import '../../core/widgets/common.dart';
 import '../../progress/progress_controller.dart';
 import '../../progress/progression_rules.dart';
 import '../lesson/lesson_navigation.dart';
+import '../quiz/unit_test_screen.dart';
 import '../shell/app_shell.dart';
 
 /// خريطة الدروس: شرائح الوحدات، بطاقة الوحدة، وطريق متعرّج بمحطات الدروس.
@@ -234,7 +235,7 @@ class _LessonPath extends ConsumerWidget {
             ),
             for (var i = 0; i < lessons.length; i++)
               ..._lessonStation(context, ref, center(i), lessons[i], statuses[i], w),
-            ..._testStation(context, center(lessons.length), testUnlocked, testPassed, w),
+            ..._testStation(context, ref, unit.unitId, center(lessons.length), testUnlocked, testPassed, w),
           ],
         ),
       );
@@ -329,7 +330,8 @@ class _LessonPath extends ConsumerWidget {
     ];
   }
 
-  List<Widget> _testStation(BuildContext context, Offset c, bool unlocked, bool passed, double width) {
+  List<Widget> _testStation(
+      BuildContext context, WidgetRef ref, int unitId, Offset c, bool unlocked, bool passed, double width) {
     final scheme = Theme.of(context).colorScheme;
     final colors = context.colors;
     final Widget circle = passed
@@ -346,7 +348,7 @@ class _LessonPath extends ConsumerWidget {
           button: true,
           label: 'اختبار الوحدة',
           child: GestureDetector(
-            onTap: () => showToast(context, unlocked ? Strings.unitTestLater : 'خلّص كل دروس الوحدة عشان ينفتح الاختبار'),
+            onTap: () => openUnitTest(context, ref, unitId),
             child: circle,
           ),
         ),

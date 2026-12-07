@@ -10,7 +10,7 @@ import '../../progress/models/progress.dart';
 import '../../progress/progress_controller.dart';
 import '../../progress/progression_rules.dart';
 import '../lesson/lesson_navigation.dart';
-import '../shell/app_shell.dart';
+import '../quiz/unit_test_screen.dart';
 
 /// الرئيسية: صفّور يرحّب، السلسلة (آخر 7 أيام)، وبطاقة «كمّل درسك».
 class HomeScreen extends ConsumerWidget {
@@ -261,9 +261,9 @@ class _NextStepCard extends ConsumerWidget {
             children: [
               Text('خلّصت دروس الوحدة ${unit.unitId}!', style: type.headline),
               const SizedBox(height: AppSpacing.xs),
-              Text('${Strings.unitTestLater} تقدر تراجع أي درس من الخريطة.', style: type.body),
+              Text('باقي اختبار الوحدة: 8 أسئلة، وتنجح من 6. لو نجحت تنفتح الوحدة اللي بعدها.', style: type.body),
               const SizedBox(height: AppSpacing.lg),
-              _PrimaryButton(label: 'افتح الخريطة', onPressed: () => ref.read(tabProvider.notifier).go(AppTab.map)),
+              _PrimaryButton(label: 'ابدأ اختبار الوحدة', onPressed: () => openUnitTest(context, ref, unit.unitId)),
             ],
           ),
         );

@@ -57,11 +57,16 @@ void main() {
     expect(store.settings.lessonTextScale, LessonTextScale.xlarge);
   });
 
-  testWidgets('تبويبات المراحل اللاحقة تعرض حالة لطيفة', (tester) async {
+  testWidgets('تبويب معيار بدون مفتاح يعرض «خلّني أساعدك!»، والإحصائيات تشتغل', (tester) async {
     await pumpApp(tester, InMemoryProgressStore());
     await tester.tap(find.text('معيار').last);
     await tester.pumpAndSettle();
-    expect(find.text('معيار، مساعدك الذكي'), findsOneWidget);
+    expect(find.text('خلّني أساعدك!'), findsOneWidget);
+    await tester.tap(find.text('جهّز المفتاح خطوة بخطوة'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 خطوات وأصير جاهز'), findsOneWidget);
+    await tester.tap(find.byTooltip('رجوع'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إحصائياتي').last);
     await tester.pumpAndSettle();
     expect(find.textContaining('درس مكتمل من 50'), findsOneWidget);
