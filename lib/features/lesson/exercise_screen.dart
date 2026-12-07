@@ -325,13 +325,13 @@ class _ChoiceTile extends StatelessWidget {
     final c = context.colors;
     final (bg, border, fg, width, mark) = switch (state) {
       _ChoiceState.normal => (scheme.surface, c.palette.outline, scheme.onSurface, AppBorders.normal, null),
-      _ChoiceState.correct => (c.achievementContainer, c.achievement, c.onAchievementContainer, AppBorders.selected, AppIcons.correct),
+      _ChoiceState.correct => (c.achievementContainer, c.achievementStrong, c.onAchievementContainer, AppBorders.selected, AppIcons.correct),
       _ChoiceState.wrong => (c.wrongContainer, c.wrong, c.onWrongContainer, AppBorders.focus, AppIcons.wrong),
       _ChoiceState.reveal => (scheme.surface, scheme.primary, scheme.primary, AppBorders.selected, AppIcons.correct),
       _ChoiceState.off => (scheme.surface, c.palette.outline, c.textDisabled, AppBorders.hairline, null),
     };
     final markColor = switch (state) {
-      _ChoiceState.correct => c.achievement,
+      _ChoiceState.correct => c.achievementStrong,
       _ChoiceState.wrong => c.wrong,
       _ => scheme.primary,
     };

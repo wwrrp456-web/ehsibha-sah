@@ -25,6 +25,7 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get textSecondary => palette.textSecondary;
   Color get textDisabled => palette.textDisabled;
   Color get achievement => palette.achievement;
+  Color get achievementStrong => palette.achievementStrong;
   Color get onAchievement => palette.onAchievement;
   Color get achievementContainer => palette.achievementContainer;
   Color get onAchievementContainer => palette.onAchievementContainer;
