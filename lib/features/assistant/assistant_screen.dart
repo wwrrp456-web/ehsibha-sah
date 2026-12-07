@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../assistant/ai_provider.dart';
 import '../../assistant/assistant_controller.dart';
 import '../../assistant/model_router.dart';
 import '../../core/theme/app_theme.dart';
@@ -52,7 +53,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final key = ref.watch(apiKeyProvider);
+    final key = ref.watch(apiKeysProvider);
     // نحمّل تعليمات النظام من أول ما تنفتح الشاشة، عشان أول سؤال ما يتأخر.
     ref.watch(systemPromptProvider);
     ref.listen(assistantProvider.select((s) => (s.messages.length, s.thinking, s.issue)), (_, _) => _scrollToEnd());
@@ -61,7 +62,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (_, _) => _NoKey(standalone: widget.standalone),
       data: (k) {
-        if (k == null) return _NoKey(standalone: widget.standalone);
+        if (k.isEmpty) return _NoKey(standalone: widget.standalone);
         if (widget.autoHint && !_autoHintSent) {
           _autoHintSent = true;
           WidgetsBinding.instance.addPostFrameCallback((_) => _send(AssistantPrompts.firstHint));
@@ -93,7 +94,13 @@ class _Header extends ConsumerWidget {
     final (status, live) = switch (s.issue) {
       AssistantIssue.offline => ('غير متصل', false),
       AssistantIssue.limit => ('متوقف لين بكرة', false),
-      _ => (s.tier == ModelTier.flash ? 'متصل · Gemini Flash' : 'متصل · Gemini Flash-Lite', true),
+      _ => (
+          switch (s.provider) {
+            AiProvider.gemini => s.tier == ModelTier.flash ? 'متصل · Gemini Flash' : 'متصل · Gemini Flash-Lite',
+            final p => 'متصل · ${p.label}',
+          },
+          true
+        ),
     };
     return Container(
       padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.xs, AppSpacing.sm),
@@ -350,6 +357,7 @@ class _IssueCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ctrl = ref.read(assistantProvider.notifier);
+    final s = ref.watch(assistantProvider);
     void openKey() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KeyGuideScreen()));
     final (IconData icon, String title, String body, String action, VoidCallback onAction) = switch (issue) {
       AssistantIssue.offline => (
@@ -376,7 +384,7 @@ class _IssueCard extends ConsumerWidget {
       AssistantIssue.invalidKey => (
           Icons.key_off_outlined,
           'المفتاح ما اشتغل',
-          'يمكن انحذف من AI Studio أو انتسخ ناقص. جهّز مفتاح جديد وجرّب.',
+          'يمكن انحذف من حسابك أو انتسخ ناقص. جهّز مفتاح جديد وجرّب.',
           'غيّر المفتاح',
           openKey,
         ),
@@ -387,12 +395,19 @@ class _IssueCard extends ConsumerWidget {
           'تمام',
           () => standalone ? Navigator.of(context).maybePop() : null,
         ),
+      AssistantIssue.noCredit => (
+          Icons.account_balance_wallet_outlined,
+          'الرصيد خلص',
+          'حسابك في ${s.provider == AiProvider.gemini ? 'الجهة' : s.provider.label} ما فيه رصيد. اشحن الرصيد أو استخدم مفتاح Gemini المجاني.',
+          'المفاتيح',
+          openKey,
+        ),
       AssistantIssue.server || AssistantIssue.empty => (
           Icons.cloud_off,
           'معيار ما قدر يرد',
           issue == AssistantIssue.empty
               ? 'ما طلع رد هالمرة. جرّب تسأل بطريقة ثانية.'
-              : 'صار خلل عند Gemini. جرّب بعد شوي.',
+              : 'صار خلل عند ${s.provider.label}. جرّب بعد شوي.',
           'جرّب مرة ثانية',
           ctrl.retry,
         ),

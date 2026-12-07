@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-/// أسباب فشل طلب Gemini، كل واحد له رسالة واضحة في الواجهة.
+/// أسباب فشل طلب المساعد (Gemini أو Claude أو ChatGPT)، كل واحد له رسالة واضحة في الواجهة.
 sealed class GeminiFailure implements Exception {
   const GeminiFailure([this.detail = '']);
   final String detail;
@@ -52,6 +52,11 @@ class RegionFailure extends GeminiFailure {
 /// الرد انحجب أو جا فاضي.
 class EmptyReplyFailure extends GeminiFailure {
   const EmptyReplyFailure([super.detail]);
+}
+
+/// الحساب ما فيه رصيد (Claude وChatGPT مدفوعين).
+class NoCreditFailure extends GeminiFailure {
+  const NoCreditFailure([super.detail]);
 }
 
 /// خطأ من السيرفر (5xx) أو شي غير متوقع.
@@ -158,7 +163,16 @@ class GeminiClient {
     }
   }
 
-  Future<http.Response> _send(Future<http.Response> Function() request) async {
+  Future<http.Response> _send(Future<http.Response> Function() request) =>
+      sendGuarded(request, timeout: timeout, classify: classify);
+
+  /// يرسل الطلب ويحوّل أخطاء الشبكة لـ [OfflineFailure] وأي رد غير 200 عبر [classify].
+  /// مشترك بين كل الجهات.
+  static Future<http.Response> sendGuarded(
+    Future<http.Response> Function() request, {
+    required Duration timeout,
+    required GeminiFailure Function(int status, String body) classify,
+  }) async {
     final http.Response res;
     try {
       res = await request().timeout(timeout);
@@ -176,6 +190,10 @@ class GeminiClient {
   }
 
   /// الرد دايم UTF-8 (فيه عربي) حتى لو الرأس ما ذكر الترميز.
+  static String bodyText(http.Response r) => _text(r);
+
+  static Map<String, dynamic> decodeJson(String body) => _decode(body);
+
   static String _text(http.Response r) => utf8.decode(r.bodyBytes, allowMalformed: true);
 
   static Map<String, dynamic> _decode(String body) {

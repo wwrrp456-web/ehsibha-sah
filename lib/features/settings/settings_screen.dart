@@ -7,6 +7,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/common.dart';
 import '../../progress/models/app_settings.dart';
 import '../../progress/progress_controller.dart';
+import '../../assistant/ai_provider.dart';
 import '../../assistant/api_key_store.dart';
 import '../../assistant/assistant_controller.dart';
 import '../assistant/key_guide_screen.dart';
@@ -97,14 +98,20 @@ class SettingsScreen extends ConsumerWidget {
           ]),
           section('المساعد معيار', [
             Builder(builder: (context) {
-              final key = ref.watch(apiKeyProvider).value;
+              final keys = ref.watch(apiKeysProvider).value ?? const <AiProvider, String>{};
               return ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const AppIcon(AppIcons.key),
-                title: const Text('مفتاح Gemini'),
-                subtitle: key == null
-                    ? const Text('ما انضاف. اضغط وجهّزه بدقيقتين')
-                    : Directionality(textDirection: TextDirection.ltr, child: Text(ApiKeyStore.mask(key), textAlign: TextAlign.right)),
+                title: const Text('مفاتيح المساعد'),
+                subtitle: keys.isEmpty
+                    ? const Text('ما انضاف. اضغط وجهّز مفتاح Gemini المجاني بدقيقتين')
+                    : Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          [for (final e in keys.entries) '${e.key.label}: ${ApiKeyStore.mask(e.value)}'].join('\n'),
+                          textAlign: TextAlign.right,
+                        ),
+                      ),
                 trailing: const Icon(Icons.chevron_left),
                 onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KeyGuideScreen())),
               );

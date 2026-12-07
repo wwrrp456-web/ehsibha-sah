@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:ehsibha_sah/assistant/ai_provider.dart';
 import 'package:ehsibha_sah/assistant/api_key_store.dart';
 import 'package:ehsibha_sah/progress/models/progress.dart';
 import 'package:ehsibha_sah/progress/progress_store.dart';
@@ -100,9 +101,9 @@ void main() {
     await pumpApp(tester, started(), keys: keys, httpClient: client);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('مفتاح Gemini', skipOffstage: false));
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('مفتاح Gemini'));
+    await tester.tap(find.text('مفاتيح المساعد'));
     await tester.pumpAndSettle();
 
     // فاضي ← رسالة بدون اتصال.
@@ -126,9 +127,9 @@ void main() {
     await pumpApp(tester, started(), keys: keys, httpClient: client);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('مفتاح Gemini', skipOffstage: false));
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('مفتاح Gemini'));
+    await tester.tap(find.text('مفاتيح المساعد'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('key-field')), fakeKey);
     await tester.tap(find.text('اختبر المفتاح'));
@@ -152,9 +153,9 @@ void main() {
     await pumpApp(tester, started(), keys: keys, httpClient: client);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('مفتاح Gemini', skipOffstage: false));
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('مفتاح Gemini'));
+    await tester.tap(find.text('مفاتيح المساعد'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('key-field')), ' $aqKey\n');
     await tester.tap(find.text('اختبر المفتاح'));
@@ -175,14 +176,60 @@ void main() {
     await pumpApp(tester, started(), keys: keys, httpClient: client);
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('مفتاح Gemini', skipOffstage: false));
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('مفتاح Gemini'));
+    await tester.tap(find.text('مفاتيح المساعد'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('key-field')), 'hello');
     await tester.tap(find.text('اختبر المفتاح'));
     await pumpUntilFound(tester, find.byKey(const ValueKey('key-error')));
     expect(calls, greaterThan(0));
     expect(await keys.read(), isNull);
+  });
+
+  testWidgets('مفتاح Claude: يتعرّف عليه من بدايته، ويختبره عند Anthropic، وينحفظ في خانته', (tester) async {
+    const claudeKey = 'sk-ant-api03-TEST-not-real-0000000000';
+    final keys = InMemoryApiKeyStore();
+    final seen = <http.Request>[];
+    final client = MockClient((r) async {
+      seen.add(r);
+      return ok({
+        'data': [
+          {'id': 'claude-haiku-5-5', 'type': 'model'},
+          {'id': 'claude-opus-5-5', 'type': 'model'},
+        ],
+      });
+    });
+    await pumpApp(tester, started(), keys: keys, httpClient: client);
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('مفاتيح المساعد'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('other-providers'), skipOffstage: false), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('key-field')), claudeKey);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('key-detected')), findsOneWidget);
+    await tester.tap(find.text('اختبر المفتاح'));
+    await pumpUntilFound(tester, find.byKey(const ValueKey('masked-key-claude')));
+    expect(seen.single.url.host, 'api.anthropic.com');
+    expect(seen.single.headers['x-api-key'], claudeKey);
+    expect(await keys.read(AiProvider.claude), claudeKey);
+    expect(await keys.read(), isNull);
+  });
+
+  testWidgets('مفتاح ما نعرف نوعه: تظهر خيارات الجهة', (tester) async {
+    await pumpApp(tester, started(), httpClient: MockClient((r) async => ok({})));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('الإعدادات')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('مفاتيح المساعد', skipOffstage: false));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('مفاتيح المساعد'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('key-field')), 'xyz-123');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('pick-claude')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pick-openai')), findsOneWidget);
   });
 }

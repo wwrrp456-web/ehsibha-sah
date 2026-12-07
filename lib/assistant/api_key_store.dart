@@ -1,11 +1,23 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// مكان مفتاح Gemini. المفتاح يدخله المتعلّم ويُحفظ مشفّر في الجوال بس
-/// (الدستور VI). ممنوع يُكتب في الكود أو المستودع.
+import 'ai_provider.dart';
+
+/// مكان مفاتيح المساعد (مفتاح لكل جهة). المفتاح يدخله المتعلّم ويُحفظ مشفّر
+/// في الجوال بس (الدستور VI). ممنوع يُكتب في الكود أو المستودع.
 abstract class ApiKeyStore {
-  Future<String?> read();
-  Future<void> write(String key);
-  Future<void> delete();
+  Future<String?> read([AiProvider provider = AiProvider.gemini]);
+  Future<void> write(String key, [AiProvider provider = AiProvider.gemini]);
+  Future<void> delete([AiProvider provider = AiProvider.gemini]);
+
+  /// كل المفاتيح المحفوظة.
+  Future<Map<AiProvider, String>> readAll() async {
+    final out = <AiProvider, String>{};
+    for (final p in AiProvider.values) {
+      final k = await read(p);
+      if (k != null) out[p] = k;
+    }
+    return out;
+  }
 
   /// عرض آمن: `AIza••••1234` (المفتاح ما يظهر كامل أبداً).
   static String mask(String key) {
@@ -30,12 +42,11 @@ class SecureApiKeyStore implements ApiKeyStore {
   SecureApiKeyStore([FlutterSecureStorage? storage]) : _s = storage ?? const FlutterSecureStorage();
 
   final FlutterSecureStorage _s;
-  static const _k = 'gemini_api_key';
 
   @override
-  Future<String?> read() async {
+  Future<String?> read([AiProvider provider = AiProvider.gemini]) async {
     try {
-      final v = await _s.read(key: _k);
+      final v = await _s.read(key: provider.storageKey);
       return (v == null || v.isEmpty) ? null : v;
     } catch (_) {
       // تخزين تالف (مثلاً بعد استرجاع نسخة جوال): نعتبره ما فيه مفتاح.
@@ -44,24 +55,40 @@ class SecureApiKeyStore implements ApiKeyStore {
   }
 
   @override
-  Future<void> write(String key) => _s.write(key: _k, value: ApiKeyStore.clean(key));
+  Future<void> write(String key, [AiProvider provider = AiProvider.gemini]) =>
+      _s.write(key: provider.storageKey, value: ApiKeyStore.clean(key));
 
   @override
-  Future<void> delete() => _s.delete(key: _k);
+  Future<void> delete([AiProvider provider = AiProvider.gemini]) => _s.delete(key: provider.storageKey);
+
+  @override
+  Future<Map<AiProvider, String>> readAll() async {
+    final out = <AiProvider, String>{};
+    for (final p in AiProvider.values) {
+      final k = await read(p);
+      if (k != null) out[p] = k;
+    }
+    return out;
+  }
 }
 
 /// للاختبارات.
 class InMemoryApiKeyStore implements ApiKeyStore {
-  InMemoryApiKeyStore([this._key]);
+  InMemoryApiKeyStore([String? geminiKey, Map<AiProvider, String> others = const {}])
+      : _keys = {AiProvider.gemini: ?geminiKey, ...others};
 
-  String? _key;
-
-  @override
-  Future<String?> read() async => _key;
+  final Map<AiProvider, String> _keys;
 
   @override
-  Future<void> write(String key) async => _key = ApiKeyStore.clean(key);
+  Future<String?> read([AiProvider provider = AiProvider.gemini]) async => _keys[provider];
 
   @override
-  Future<void> delete() async => _key = null;
+  Future<void> write(String key, [AiProvider provider = AiProvider.gemini]) async =>
+      _keys[provider] = ApiKeyStore.clean(key);
+
+  @override
+  Future<void> delete([AiProvider provider = AiProvider.gemini]) async => _keys.remove(provider);
+
+  @override
+  Future<Map<AiProvider, String>> readAll() async => Map.of(_keys);
 }

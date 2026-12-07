@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../progress/progress_controller.dart';
+import 'ai_provider.dart';
 import 'api_key_store.dart';
 import 'gemini_client.dart';
 import 'model_router.dart';
+import 'other_clients.dart';
 import 'system_prompt.dart';
 
 // ---------------- providers الأساسية ----------------
@@ -29,41 +31,58 @@ final httpClientProvider = Provider<http.Client>((ref) {
 
 final geminiClientProvider = Provider<GeminiClient>((ref) => GeminiClient(ref.watch(httpClientProvider)));
 
+final claudeClientProvider = Provider<ClaudeClient>((ref) => ClaudeClient(ref.watch(httpClientProvider)));
+
+final openAiClientProvider = Provider<OpenAiClient>((ref) => OpenAiClient(ref.watch(httpClientProvider)));
+
+PaidChatClient _paidClient(Ref ref, AiProvider p) =>
+    p == AiProvider.claude ? ref.read(claudeClientProvider) : ref.read(openAiClientProvider);
+
 final systemPromptProvider = FutureProvider<SystemPrompt>((ref) => SystemPrompt.load(rootBundle));
 
-/// مفتاح Gemini الحالي (null = ما انضاف).
-class ApiKeyController extends AsyncNotifier<String?> {
+/// المفاتيح المحفوظة لكل جهة (فاضي = ما انضاف ولا مفتاح).
+class ApiKeysController extends AsyncNotifier<Map<AiProvider, String>> {
   @override
-  Future<String?> build() => ref.read(apiKeyStoreProvider).read();
+  Future<Map<AiProvider, String>> build() => ref.read(apiKeyStoreProvider).readAll();
 
-  Future<void> save(String key) async {
-    await ref.read(apiKeyStoreProvider).write(key);
-    state = AsyncData(key.trim());
+  Future<void> save(String key, [AiProvider provider = AiProvider.gemini]) async {
+    await ref.read(apiKeyStoreProvider).write(key, provider);
+    state = AsyncData({...?state.value, provider: ApiKeyStore.clean(key)});
   }
 
-  Future<void> remove() async {
-    await ref.read(apiKeyStoreProvider).delete();
-    state = const AsyncData(null);
+  Future<void> remove([AiProvider provider = AiProvider.gemini]) async {
+    await ref.read(apiKeyStoreProvider).delete(provider);
+    state = AsyncData({...?state.value}..remove(provider));
   }
 }
 
-final apiKeyProvider = AsyncNotifierProvider<ApiKeyController, String?>(ApiKeyController.new);
+final apiKeysProvider = AsyncNotifierProvider<ApiKeysController, Map<AiProvider, String>>(ApiKeysController.new);
 
 // ---------------- اختبار المفتاح ----------------
 
 /// نتيجة «اختبر المفتاح».
-enum KeyCheck { ok, invalid, keyType, offline, region, error }
+enum KeyCheck { ok, invalid, keyType, offline, region, noCredit, error }
 
-/// يختبر المفتاح بـ models.list (ما يستهلك حصة التوليد)، ولو صح يحفظه
-/// ويحدّث أسماء النماذج لأحدث Flash وFlash-Lite.
-Future<KeyCheck> checkAndSaveKey(WidgetRef ref, String key) async {
+/// يختبر المفتاح بقائمة النماذج (ما تستهلك حصة ولا رصيد)، ولو صح يحفظه
+/// ويحدّث اسم النموذج لأحدث واحد مناسب عند هالجهة.
+Future<KeyCheck> checkAndSaveKey(WidgetRef ref, String key, [AiProvider provider = AiProvider.gemini]) async {
   try {
-    final models = await ref.read(geminiClientProvider).listModels(key);
-    final latest = ModelRouterState.pickLatest(models);
     final store = ref.read(modelRouterStoreProvider);
-    await store.save(store.load().withModels(flash: latest.flash, lite: latest.lite));
-    await ref.read(apiKeyProvider.notifier).save(key);
+    switch (provider) {
+      case AiProvider.gemini:
+        final latest = ModelRouterState.pickLatest(await ref.read(geminiClientProvider).listModels(key));
+        await store.save(store.load().withModels(flash: latest.flash, lite: latest.lite));
+      case AiProvider.claude:
+        final m = ClaudeClient.pickModel(await ref.read(claudeClientProvider).listModels(key));
+        await store.save(store.load().withModels(claude: m));
+      case AiProvider.openai:
+        final m = OpenAiClient.pickModel(await ref.read(openAiClientProvider).listModels(key));
+        await store.save(store.load().withModels(openai: m));
+    }
+    await ref.read(apiKeysProvider.notifier).save(key, provider);
     return KeyCheck.ok;
+  } on NoCreditFailure {
+    return KeyCheck.noCredit;
   } on InvalidKeyFailure {
     return KeyCheck.invalid;
   } on KeyTypeFailure {
@@ -113,7 +132,7 @@ class ChatMessage {
 }
 
 /// مشكلة تمنع الرد، وكل وحدة لها بطاقة في الشاشة.
-enum AssistantIssue { offline, limit, minute, invalidKey, region, server, empty }
+enum AssistantIssue { offline, limit, minute, invalidKey, region, noCredit, server, empty }
 
 @immutable
 class AssistantState {
@@ -123,6 +142,7 @@ class AssistantState {
     this.thinking = false,
     this.issue,
     this.tier = ModelTier.flash,
+    this.provider = AiProvider.gemini,
   });
 
   final AssistantContext context;
@@ -133,6 +153,9 @@ class AssistantState {
   /// آخر طبقة ردّت (للعنوان: Gemini Flash أو Flash-Lite).
   final ModelTier tier;
 
+  /// آخر جهة ردّت (للعنوان: Gemini أو Claude أو ChatGPT).
+  final AiProvider provider;
+
   AssistantState copyWith({
     AssistantContext? context,
     List<ChatMessage>? messages,
@@ -140,6 +163,7 @@ class AssistantState {
     AssistantIssue? issue,
     bool clearIssue = false,
     ModelTier? tier,
+    AiProvider? provider,
   }) =>
       AssistantState(
         context: context ?? this.context,
@@ -147,6 +171,7 @@ class AssistantState {
         thinking: thinking ?? this.thinking,
         issue: clearIssue ? null : (issue ?? this.issue),
         tier: tier ?? this.tier,
+        provider: provider ?? this.provider,
       );
 }
 
@@ -168,7 +193,7 @@ class AssistantController extends Notifier<AssistantState> {
   /// يغيّر سياق المحادثة. سياق جديد ← محادثة جديدة بترحيب يناسبه.
   void setContext(AssistantContext ctx, {bool autoHint = false}) {
     if (ctx != state.context || state.messages.isEmpty) {
-      state = AssistantState(context: ctx, messages: [ChatMessage(ChatRole.meyar, _greeting(ctx))], tier: state.tier);
+      state = AssistantState(context: ctx, messages: [ChatMessage(ChatRole.meyar, _greeting(ctx))], tier: state.tier, provider: state.provider);
     }
     if (autoHint && !state.thinking) send(AssistantPrompts.firstHint);
   }
@@ -206,8 +231,8 @@ class AssistantController extends Notifier<AssistantState> {
   }
 
   Future<void> _ask() async {
-    final key = await ref.read(apiKeyProvider.future);
-    if (key == null) {
+    final keys = await ref.read(apiKeysProvider.future);
+    if (keys.isEmpty) {
       state = state.copyWith(issue: AssistantIssue.invalidKey);
       return;
     }
@@ -221,15 +246,16 @@ class AssistantController extends Notifier<AssistantState> {
           ? lesson.exercises[ctx.exerciseIndex!]
           : null;
       final system = prompt.fill(lesson: lesson, exercise: exercise, userAnswer: ctx.userAnswer);
-      final (reply, tier, switched) = await _generateWithFallback(key, system, _history());
+      final r = await _generateAcrossProviders(keys, system, _history());
       if (state.context != ctx) return; // تغيّر السياق وهو يفكّر
       state = state.copyWith(
         thinking: false,
-        tier: tier,
+        tier: r.tier,
+        provider: r.provider,
         messages: [
           ...state.messages,
-          if (switched) const ChatMessage(ChatRole.note, 'خلص حد Gemini Flash اليوم، فانتقلنا لـ Flash-Lite.'),
-          ChatMessage(ChatRole.meyar, cleanReply(reply)),
+          for (final n in r.notes) ChatMessage(ChatRole.note, n),
+          ChatMessage(ChatRole.meyar, cleanReply(r.reply)),
         ],
       );
     } on GeminiFailure catch (f) {
@@ -252,6 +278,54 @@ class AssistantController extends Notifier<AssistantState> {
       start++;
     }
     return msgs.sublist(start);
+  }
+
+  /// Gemini أول (المجاني)، ولو خلصت حصته اليوم أو المفتاح ما اشتغل ننتقل لمفاتيح
+  /// المتعلّم الثانية بالترتيب (Claude ثم ChatGPT). نفس السياق ونفس التعليمات.
+  Future<({String reply, AiProvider provider, ModelTier tier, List<String> notes})> _generateAcrossProviders(
+      Map<AiProvider, String> keys, String system, List<GeminiMessage> history) async {
+    final order = [for (final p in AiProvider.values) if (keys.containsKey(p)) p];
+    final notes = <String>[];
+    GeminiFailure? last;
+    for (var i = 0; i < order.length; i++) {
+      final p = order[i];
+      final hasNext = i < order.length - 1;
+      try {
+        if (p == AiProvider.gemini) {
+          final (reply, tier, switched) = await _generateWithFallback(keys[p]!, system, history);
+          if (switched) notes.add('خلص حد Gemini Flash اليوم، فانتقلنا لـ Flash-Lite.');
+          return (reply: reply, provider: p, tier: tier, notes: notes);
+        }
+        final model = _paidModel(p);
+        final reply = await _paidClient(ref, p).generate(
+          key: keys[p]!,
+          model: model,
+          systemInstruction: system,
+          messages: history,
+        );
+        return (reply: reply, provider: p, tier: ModelTier.flash, notes: notes);
+      } on GeminiFailure catch (f) {
+        last = f;
+        // ننتقل للجهة الجاية بس لما المشكلة في هالجهة نفسها (حد، مفتاح، رصيد، منطقة).
+        final movable = f is DailyQuotaFailure ||
+            f is InvalidKeyFailure ||
+            f is KeyTypeFailure ||
+            f is RegionFailure ||
+            f is NoCreditFailure ||
+            (f is ModelGoneFailure && p != AiProvider.gemini);
+        if (!hasNext || !movable) rethrow;
+        final next = order[i + 1].label;
+        notes.add(p == AiProvider.gemini && f is DailyQuotaFailure
+            ? 'خلص حد Gemini المجاني اليوم، فانتقلنا لمفتاحك في $next.'
+            : 'مفتاح ${p.label} ما اشتغل هالمرة، فانتقلنا لـ $next.');
+      }
+    }
+    throw last ?? const InvalidKeyFailure('ما فيه مفتاح');
+  }
+
+  String _paidModel(AiProvider p) {
+    final routes = ref.read(modelRouterStoreProvider).load();
+    return p == AiProvider.claude ? routes.claudeModel : routes.openaiModel;
   }
 
   /// Flash أول، ولو خلصت حصته اليومية (429) نعلّمه ونعيد نفس الطلب على Flash-Lite.
@@ -311,6 +385,7 @@ class AssistantController extends Notifier<AssistantState> {
         MinuteQuotaFailure() => AssistantIssue.minute,
         InvalidKeyFailure() || KeyTypeFailure() => AssistantIssue.invalidKey,
         RegionFailure() => AssistantIssue.region,
+        NoCreditFailure() => AssistantIssue.noCredit,
         EmptyReplyFailure() => AssistantIssue.empty,
         ModelGoneFailure() || ServerFailure() => AssistantIssue.server,
       };
