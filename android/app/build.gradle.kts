@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.ehsibhasah.app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications و androidx.core 1.19 يطلبون compileSdk 37 (ما يأثر على الأجهزة المدعومة).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
