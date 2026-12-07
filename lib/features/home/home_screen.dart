@@ -10,6 +10,7 @@ import '../../progress/models/progress.dart';
 import '../../progress/progress_controller.dart';
 import '../../progress/progression_rules.dart';
 import '../lesson/lesson_navigation.dart';
+import '../placement/placement_screen.dart';
 import '../quiz/unit_test_screen.dart';
 
 /// الرئيسية: صفّور يرحّب، السلسلة (آخر 7 أيام)، وبطاقة «كمّل درسك».
@@ -205,9 +206,11 @@ class _NextStepCard extends ConsumerWidget {
             children: [
               Text('نبدأ من الصفر؟', style: type.headline),
               const SizedBox(height: AppSpacing.xs),
-              Text('أول درس: ${first.titleAr}. خطوة خطوة، وبأمثلة من حياتك.', style: type.body),
+              Text('اختبار قصير (12 سؤال) نعرف منه من وين تبدأ. أو ابدأ من أول درس: ${first.titleAr}.', style: type.body),
               const SizedBox(height: AppSpacing.lg),
-              _PrimaryButton(label: 'ابدأ أول درس', onPressed: () => openLesson(context, ref, first)),
+              _PrimaryButton(label: 'حدّد مستواي', onPressed: () => openPlacement(context)),
+              const SizedBox(height: AppSpacing.xs),
+              TextButton(onPressed: () => openLesson(context, ref, first), child: const Text('ابدأ أول درس')),
             ],
           ),
         );

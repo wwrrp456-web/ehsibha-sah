@@ -16,6 +16,8 @@ import '../../progress/progression_rules.dart';
 import '../../content/clarifications.dart';
 import '../../core/widgets/clarification_card.dart';
 import '../assistant/assistant_launcher.dart';
+import '../../platform/sound_service.dart';
+import '../reports/report_sheet.dart';
 import 'lesson_complete_screen.dart';
 
 /// التمارين: الضغط على الخيار يتحقق فوراً. خطأ أول ← تلميح معيار، خطأ ثاني ←
@@ -58,6 +60,8 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
     });
     if (ex.isCorrect(choice)) {
       HapticFeedback.lightImpact();
+      ref.read(soundServiceProvider).play(SoundEffect.correct);
+      ref.read(progressProvider.notifier).recordExerciseCorrect();
       if (_picks.length == 1 && !_retried.contains(_current)) _firstTryCorrect++;
     } else {
       await ref.read(progressProvider.notifier).recordExerciseMistake(lesson.id);
@@ -117,6 +121,8 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
               total: lesson.exercises.length,
               solved: _solved.length + (solved ? 1 : 0),
               position: _solved.length + 1,
+              lessonId: lesson.id,
+              questionIndex: _current,
             ),
             Expanded(
               child: ListView(
@@ -195,7 +201,16 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
 }
 
 class _ExerciseTopBar extends StatelessWidget {
-  const _ExerciseTopBar({required this.total, required this.solved, required this.position});
+  const _ExerciseTopBar({
+    required this.total,
+    required this.solved,
+    required this.position,
+    required this.lessonId,
+    required this.questionIndex,
+  });
+
+  final String lessonId;
+  final int questionIndex;
 
   final int total;
   final int solved;
@@ -210,7 +225,7 @@ class _ExerciseTopBar extends StatelessWidget {
         children: [
           IconButton(
             tooltip: 'بلّغ عن خطأ',
-            onPressed: () => showToast(context, Strings.reportLater),
+            onPressed: () => openReportSheet(context, lessonId: lessonId, questionIndex: questionIndex),
             icon: const AppIcon(AppIcons.report, size: AppSizes.iconSm),
           ),
           Text('التمرين ${math.min(position, total)} من $total',

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:ehsibha_sah/progress/progress_controller.dart';
 import 'package:ehsibha_sah/progress/progress_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,6 +19,7 @@ Future<void> pumpApp(
   ModelRouterStore? models,
   http.Client? httpClient,
   Widget? home,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;
@@ -30,6 +32,7 @@ Future<void> pumpApp(
       apiKeyStoreProvider.overrideWithValue(keys ?? InMemoryApiKeyStore()),
       modelRouterStoreProvider.overrideWithValue(models ?? InMemoryModelRouterStore()),
       if (httpClient != null) httpClientProvider.overrideWithValue(httpClient),
+      ...overrides,
     ],
     child: EhsibhaApp(home: home),
   ));

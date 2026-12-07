@@ -140,6 +140,8 @@ class Progress {
     this.unitTests = const {},
     this.placement,
     this.streak = const StreakState(),
+    this.exerciseCorrect = 0,
+    this.dailyExercises = const {},
   });
 
   /// رقم نسخة البنية: لو تغيّرت البنية لاحقاً نرفعه ونكتب ترقية في fromJson.
@@ -159,6 +161,21 @@ class Progress {
   final PlacementResult? placement;
   final StreakState streak;
 
+  /// عدد التمارين اللي انحلّت صح (لدقّة التمارين في الإحصائيات). حقل اختياري في JSON.
+  final int exerciseCorrect;
+
+  /// اليوم ← عدد التمارين المحلولة صح فيه (لرسم الأسبوع). نحتفظ بآخر [keepDailyDays] يوم.
+  final Map<String, int> dailyExercises;
+
+  static const keepDailyDays = 30;
+
+  /// دقّة التمارين 0..1، أو null لو ما حل شي بعد.
+  double? get exerciseAccuracy {
+    final wrong = exerciseMistakes.values.fold<int>(0, (a, b) => a + b);
+    final total = exerciseCorrect + wrong;
+    return total == 0 ? null : exerciseCorrect / total;
+  }
+
   bool isLessonCompleted(String lessonId) => completedLessons.containsKey(lessonId);
   bool isUnitTestPassed(int unitId) => unitTests[unitId]?.passed ?? false;
 
@@ -168,6 +185,8 @@ class Progress {
     Map<int, UnitTestRecord>? unitTests,
     PlacementResult? placement,
     StreakState? streak,
+    int? exerciseCorrect,
+    Map<String, int>? dailyExercises,
   }) =>
       Progress(
         completedLessons: completedLessons ?? this.completedLessons,
@@ -175,6 +194,8 @@ class Progress {
         unitTests: unitTests ?? this.unitTests,
         placement: placement ?? this.placement,
         streak: streak ?? this.streak,
+        exerciseCorrect: exerciseCorrect ?? this.exerciseCorrect,
+        dailyExercises: dailyExercises ?? this.dailyExercises,
       );
 
   Map<String, dynamic> toJson() => {
@@ -184,6 +205,8 @@ class Progress {
         'unit_tests': {for (final e in unitTests.entries) '${e.key}': e.value.toJson()},
         'placement': placement?.toJson(),
         'streak': streak.toJson(),
+        'exercise_correct': exerciseCorrect,
+        'daily_exercises': dailyExercises,
       };
 
   /// يرمي FormatException لو البيانات تالفة أو من نسخة أحدث ما نعرفها.
@@ -202,6 +225,9 @@ class Progress {
         },
         placement: j['placement'] == null ? null : PlacementResult.fromJson(j['placement'] as Map<String, dynamic>),
         streak: StreakState.fromJson(j['streak'] as Map<String, dynamic>),
+        // حقلان اختياريان (أُضيفا في المرحلة 5): النسخ القديمة بدونهما تنفتح عادي.
+        exerciseCorrect: (j['exercise_correct'] as int?) ?? 0,
+        dailyExercises: j['daily_exercises'] == null ? const {} : Map<String, int>.from(j['daily_exercises'] as Map),
       );
     } on TypeError catch (e) {
       throw FormatException('بيانات تقدّم تالفة: $e');
