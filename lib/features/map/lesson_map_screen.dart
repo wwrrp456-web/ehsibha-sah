@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../maps/maps_screen.dart';
+
 import '../../content/content_repository.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
@@ -64,7 +66,14 @@ class _LessonMapScreenState extends ConsumerState<LessonMapScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 AppSpacing.screenPadding, AppSpacing.md, AppSpacing.screenPadding, AppSpacing.sm),
-            child: Text('خريطة الدروس', style: context.type.headline.copyWith(fontSize: 28)),
+            child: Row(children: [
+              Expanded(child: Text('خريطة الدروس', style: context.type.headline.copyWith(fontSize: 28))),
+              TextButton.icon(
+                onPressed: () => openMaps(context, unitId: unit.unitId),
+                icon: const AppIcon(AppIcons.map, size: AppSizes.iconSm),
+                label: const Text('خرائطي'),
+              ),
+            ]),
           ),
           _UnitChips(rules: rules, selected: unit.unitId),
           Padding(

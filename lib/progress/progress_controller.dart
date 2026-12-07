@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../content/clarifications.dart';
 import '../content/content_repository.dart';
+import '../content/life_content.dart';
+import '../review/spaced_review.dart';
 import '../reports/report.dart';
 import 'models/app_settings.dart';
 import 'models/progress.dart';
@@ -38,7 +40,25 @@ class ProgressController extends Notifier<Progress> {
     final completed = state.isLessonCompleted(lessonId)
         ? state.completedLessons
         : {...state.completedLessons, lessonId: dayKey(now)};
-    await _commit(state.copyWith(completedLessons: completed, streak: state.streak.recordActivity(now)));
+    // أول إكمال يدخل الدرس المراجعة المتباعدة (يرجع بكرة).
+    final reviews = state.reviews.containsKey(lessonId)
+        ? state.reviews
+        : {...state.reviews, lessonId: SpacedReview.firstSchedule(now)};
+    await _commit(state.copyWith(
+      completedLessons: completed,
+      reviews: reviews,
+      streak: state.streak.recordActivity(now),
+    ));
+  }
+
+  /// نتيجة مراجعة درس واحد في جلسة المراجعة اليومية.
+  Future<void> recordReview(String lessonId, {required int correct, required int total}) async {
+    final now = _now();
+    final item = SpacedReview.itemsOf(state)[lessonId] ?? SpacedReview.firstSchedule(now);
+    await _commit(state.copyWith(
+      reviews: {...state.reviews, lessonId: SpacedReview.applyResult(item, correct: correct, total: total, now: now)},
+      streak: state.streak.recordActivity(now),
+    ));
   }
 
   /// كل إجابة خاطئة في تمرين (لنقاط الضعف).
@@ -116,6 +136,9 @@ final contentProvider = FutureProvider<ContentLibrary>((ref) => ref.watch(conten
 
 /// توضيحات معيار (ملف منفصل عن المحتوى الأصلي). لو فشل التحميل: فاضية.
 final clarificationsProvider = FutureProvider<Clarifications>((ref) => Clarifications.load(rootBundle));
+
+/// «من حياتك» و«خريطة الدرس» وأسئلة المراجعة (assets/life/، منفصلة عن المحتوى الأصلي).
+final lifeProvider = FutureProvider<LifeLibrary>((ref) => LifeLibrary.load(rootBundle));
 
 /// قواعد القفل والفتح على التقدّم الحالي. null لين يتحمّل المحتوى.
 final rulesProvider = Provider<ProgressionRules?>((ref) {

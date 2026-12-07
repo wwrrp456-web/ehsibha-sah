@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/character.dart';
+import '../../core/widgets/choice_grid.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
@@ -18,6 +19,7 @@ import '../../core/widgets/clarification_card.dart';
 import '../assistant/assistant_launcher.dart';
 import '../../platform/sound_service.dart';
 import '../reports/report_sheet.dart';
+import '../life/life_screen.dart';
 import 'lesson_complete_screen.dart';
 
 /// التمارين: الضغط على الخيار يتحقق فوراً. خطأ أول ← تلميح معيار، خطأ ثاني ←
@@ -85,8 +87,12 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
     if (_queue.isEmpty) {
       await ref.read(progressProvider.notifier).completeLesson(lesson.id);
       if (!mounted) return;
+      // «من حياتك» بعد التمارين (لو له موقف)، وبعده شاشة الإكمال مع «خريطة الدرس».
+      final hasLife = ref.read(lifeProvider).value?.lesson(lesson.id) != null;
       Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-        builder: (_) => LessonCompleteScreen(
+        builder: (_) => hasLife
+            ? LifeScreen(lessonId: lesson.id, firstTryCorrect: _firstTryCorrect, total: lesson.exercises.length)
+            : LessonCompleteScreen(
           lessonId: lesson.id,
           firstTryCorrect: _firstTryCorrect,
           total: lesson.exercises.length,
@@ -103,6 +109,8 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
   @override
   Widget build(BuildContext context) {
     final lesson = ref.watch(contentProvider).value?.lesson(widget.lessonId);
+    // نحمّل «من حياتك» من الحين عشان يكون جاهز لما تخلص التمارين.
+    ref.watch(lifeProvider);
     if (lesson == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     _init(lesson);
     final scale = ref.watch(settingsProvider.select((s) => s.lessonTextScale));
@@ -144,7 +152,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                     ]),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  _Choices(
+                  ChoiceGrid(
                     exercise: ex,
                     picks: _picks,
                     revealed: revealed,
@@ -253,176 +261,6 @@ class _ExerciseTopBar extends StatelessWidget {
   }
 }
 
-enum _ChoiceState { normal, correct, wrong, reveal, off }
-
-class _Choices extends StatelessWidget {
-  const _Choices({
-    required this.exercise,
-    required this.picks,
-    required this.revealed,
-    required this.shake,
-    required this.type,
-    required this.onPick,
-  });
-
-  final Exercise exercise;
-  final List<int> picks;
-  final bool revealed;
-  final int? shake;
-  final AppTypography type;
-  final ValueChanged<int> onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final solved = picks.any(exercise.isCorrect);
-    _ChoiceState stateOf(int i) {
-      if (picks.contains(i)) return exercise.isCorrect(i) ? _ChoiceState.correct : _ChoiceState.wrong;
-      if (revealed && exercise.isCorrect(i)) return _ChoiceState.reveal;
-      if (solved || revealed) return _ChoiceState.off;
-      return _ChoiceState.normal;
-    }
-
-    return LayoutBuilder(builder: (context, c) {
-      // خيارات قصيرة ← عمودين، طويلة ← عمود واحد.
-      final long = exercise.choices.any((s) => s.length > 14);
-      final w = long ? c.maxWidth : (c.maxWidth - AppSpacing.sm) / 2;
-      return Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.sm,
-        children: [
-          for (var i = 0; i < exercise.choices.length; i++)
-            SizedBox(
-              width: w,
-              child: _ShakeOnce(
-                key: ValueKey('shake-$i-${shake == i ? picks.length : 0}'),
-                active: shake == i,
-                child: _ChoiceTile(
-                  key: ValueKey('choice-$i'),
-                  text: exercise.choices[i],
-                  state: stateOf(i),
-                  type: type,
-                  onTap: () => onPick(i),
-                ),
-              ),
-            ),
-        ],
-      );
-    });
-  }
-}
-
-class _ChoiceTile extends StatelessWidget {
-  const _ChoiceTile({super.key, required this.text, required this.state, required this.type, required this.onTap});
-
-  final String text;
-  final _ChoiceState state;
-  final AppTypography type;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final c = context.colors;
-    final (bg, border, fg, width, mark) = switch (state) {
-      _ChoiceState.normal => (scheme.surface, c.palette.outline, scheme.onSurface, AppBorders.normal, null),
-      _ChoiceState.correct => (c.achievementContainer, c.achievementStrong, c.onAchievementContainer, AppBorders.selected, AppIcons.correct),
-      _ChoiceState.wrong => (c.wrongContainer, c.wrong, c.onWrongContainer, AppBorders.focus, AppIcons.wrong),
-      _ChoiceState.reveal => (scheme.surface, scheme.primary, scheme.primary, AppBorders.selected, AppIcons.correct),
-      _ChoiceState.off => (scheme.surface, c.palette.outline, c.textDisabled, AppBorders.hairline, null),
-    };
-    final markColor = switch (state) {
-      _ChoiceState.correct => c.achievementStrong,
-      _ChoiceState.wrong => c.wrong,
-      _ => scheme.primary,
-    };
-    final enabled = state == _ChoiceState.normal;
-    final label = switch (state) {
-      _ChoiceState.correct => '، صح',
-      _ChoiceState.wrong => '، خطأ',
-      _ChoiceState.reveal => '، الجواب الصحيح',
-      _ => '',
-    };
-
-    return Semantics(
-      button: true,
-      enabled: enabled,
-      label: '$text$label',
-      excludeSemantics: true,
-      child: AnimatedContainer(
-        duration: AppMotion.of(context, AppMotion.quick),
-        constraints: const BoxConstraints(minHeight: 72),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: AppRadius.choice,
-          border: Border.all(color: border, width: width),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            borderRadius: AppRadius.choice,
-            onTap: enabled ? onTap : null,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-                  child: Center(
-                    child: MathText(text,
-                        style: type.title.copyWith(color: fg, fontSize: (type.title.fontSize ?? 20) * 0.95),
-                        textAlign: TextAlign.center),
-                  ),
-                ),
-                if (mark != null)
-                  PositionedDirectional(
-                    top: AppSpacing.xs,
-                    start: AppSpacing.xs,
-                    child: AppIcon(mark, size: AppSizes.iconSm, color: markColor),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// هزّة أفقية ±6dp ثلاث مرات متناقصة عند الخطأ (بدون اهتزاز للجوال).
-class _ShakeOnce extends StatefulWidget {
-  const _ShakeOnce({super.key, required this.active, required this.child});
-
-  final bool active;
-  final Widget child;
-
-  @override
-  State<_ShakeOnce> createState() => _ShakeOnceState();
-}
-
-class _ShakeOnceState extends State<_ShakeOnce> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: AppMotion.emphasized);
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (widget.active && !AppMotion.reduced(context) && !_c.isAnimating && _c.value == 0) _c.forward();
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _c,
-        builder: (context, child) {
-          final t = _c.value;
-          final dx = math.sin(t * math.pi * 6) * 6 * (1 - t);
-          return Transform.translate(offset: Offset(dx, 0), child: child);
-        },
-        child: widget.child,
-      );
-}
 
 class _HintCard extends StatelessWidget {
   const _HintCard({required this.hint, required this.type});

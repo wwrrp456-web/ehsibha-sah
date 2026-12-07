@@ -8,7 +8,7 @@ import 'package:timezone/timezone.dart' as tz;
 /// نص التذكير من صفّور.
 abstract final class ReminderTexts {
   static const title = 'صفّور يذكّرك';
-  static const body = 'وقت درسك! خمس دقايق بس تحافظ على سلسلتك.';
+  static const body = 'وقت مراجعتك ودرسك! خمس دقايق تثبّت اللي تعلّمته وتحافظ على سلسلتك.';
 }
 
 /// التذكير اليومي. يُستبدل في الاختبارات بنسخة وهمية.
@@ -33,7 +33,7 @@ class LocalNotificationsReminderService implements ReminderService {
   static const _channel = AndroidNotificationDetails(
     'daily_reminder',
     'التذكير اليومي',
-    channelDescription: 'تذكير يومي من صفّور بدرسك',
+    channelDescription: 'تذكير يومي من صفّور بالمراجعة والدرس',
     importance: Importance.defaultImportance,
     priority: Priority.defaultPriority,
   );

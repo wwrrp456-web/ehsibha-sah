@@ -3,7 +3,7 @@ description: "احسبها صح — تطبيق لتعلّم الرياضيات �
 publish_to: 'none'
 
 # المرحلتان 2 و3 (الوحدة الأولى + معيار). الرقم بعد + هو versionCode في أندرويد.
-version: 0.5.0+5
+version: 0.6.0+6
 
 environment:
   sdk: ^3.14.2
@@ -49,6 +49,8 @@ flutter:
     - assets/content/README.md
     # توضيحات معيار (اعتمدها سعيد، ملف منفصل عن المحتوى الأصلي).
     - assets/clarifications/clarifications.json
+    # «من حياتك» و«خريطة الدرس» وأسئلة المراجعة المتباعدة (إضافة منفصلة، 2026-12-07).
+    - assets/life/
     - assets/brand/icon-512.png
     # من design/ المعتمد (المرحلة 0): أيقونات الهوية، الشخصيتان، والأنماط.
     - assets/icons/
