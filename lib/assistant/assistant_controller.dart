@@ -52,7 +52,7 @@ final apiKeyProvider = AsyncNotifierProvider<ApiKeyController, String?>(ApiKeyCo
 // ---------------- اختبار المفتاح ----------------
 
 /// نتيجة «اختبر المفتاح».
-enum KeyCheck { ok, invalid, offline, region, error }
+enum KeyCheck { ok, invalid, keyType, offline, region, error }
 
 /// يختبر المفتاح بـ models.list (ما يستهلك حصة التوليد)، ولو صح يحفظه
 /// ويحدّث أسماء النماذج لأحدث Flash وFlash-Lite.
@@ -66,6 +66,8 @@ Future<KeyCheck> checkAndSaveKey(WidgetRef ref, String key) async {
     return KeyCheck.ok;
   } on InvalidKeyFailure {
     return KeyCheck.invalid;
+  } on KeyTypeFailure {
+    return KeyCheck.keyType;
   } on OfflineFailure {
     return KeyCheck.offline;
   } on RegionFailure {
@@ -307,7 +309,7 @@ class AssistantController extends Notifier<AssistantState> {
         OfflineFailure() => AssistantIssue.offline,
         DailyQuotaFailure() => AssistantIssue.limit,
         MinuteQuotaFailure() => AssistantIssue.minute,
-        InvalidKeyFailure() => AssistantIssue.invalidKey,
+        InvalidKeyFailure() || KeyTypeFailure() => AssistantIssue.invalidKey,
         RegionFailure() => AssistantIssue.region,
         EmptyReplyFailure() => AssistantIssue.empty,
         ModelGoneFailure() || ServerFailure() => AssistantIssue.server,

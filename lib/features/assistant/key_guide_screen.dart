@@ -26,6 +26,7 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
   bool _checking = false;
   String? _error;
   bool _success = false;
+  String? _warning;
 
   @override
   void dispose() {
@@ -52,14 +53,18 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
   }
 
   Future<void> _check() async {
-    final key = _field.text.trim();
-    if (!ApiKeyStore.looksLikeKey(key)) {
-      setState(() => _error = 'هذا ما يشبه مفتاح Gemini. المفتاح يبدأ غالباً بـ AIza وطوله حوالي 39 حرف.');
+    final key = ApiKeyStore.clean(_field.text);
+    if (key.isEmpty) {
+      setState(() => _error = 'الصق المفتاح أول.');
       return;
     }
+    // الشكل الغريب تنبيه بس: Google هي اللي تقرر في الاختبار.
     setState(() {
       _checking = true;
       _error = null;
+      _warning = ApiKeyStore.looksLikeKey(key)
+          ? null
+          : 'شكل المفتاح غير معتاد (عادة يبدأ بـ AQ. أو AIza). بنجرّبه مع Google ونشوف.';
     });
     final result = await checkAndSaveKey(ref, key);
     if (!mounted) return;
@@ -69,12 +74,17 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
       _error = switch (result) {
         KeyCheck.ok => null,
         KeyCheck.invalid => 'المفتاح مو صحيح. تأكد إنك نسخته كامل من AI Studio.',
+        KeyCheck.keyType =>
+          'Google رفضت هالمفتاح. سوّ مفتاح جديد من AI Studio (Create API key) وجرّب مرة ثانية.',
         KeyCheck.offline => 'ما فيه إنترنت. اتصل وجرّب مرة ثانية.',
         KeyCheck.region => 'Google ما تقدّم Gemini API في منطقتك حالياً.',
         KeyCheck.error => 'صار خلل عند Google. جرّب بعد شوي.',
       };
     });
-    if (_success) _field.clear();
+    if (_success) {
+      _field.clear();
+      _warning = null;
+    }
   }
 
   @override
@@ -178,9 +188,12 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                         controller: _field,
                         autocorrect: false,
                         enableSuggestions: false,
-                        onChanged: (_) => setState(() => _error = null),
+                        onChanged: (_) => setState(() {
+                          _error = null;
+                          _warning = null;
+                        }),
                         decoration: InputDecoration(
-                          hintText: 'AIza...',
+                          hintText: 'AQ. أو AIza...',
                           border: const OutlineInputBorder(borderRadius: AppRadius.button),
                           suffixIcon: Padding(
                             padding: const EdgeInsets.all(6),
@@ -193,6 +206,10 @@ class _KeyGuideScreenState extends ConsumerState<KeyGuideScreen> {
                         ),
                       ),
                     ),
+                    if (_warning != null && _error == null) ...[
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(_warning!, key: const ValueKey('key-warning'), style: type.caption.copyWith(fontSize: 14)),
+                    ],
                     if (_error != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(_error!, key: const ValueKey('key-error'), style: type.body.copyWith(color: colors.wrong)),

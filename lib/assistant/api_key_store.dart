@@ -14,8 +14,15 @@ abstract class ApiKeyStore {
     return '${k.substring(0, 4)}••••${k.substring(k.length - 4)}';
   }
 
-  /// فحص شكلي سريع قبل ما نتصل (مفاتيح Google حروف وأرقام و - و _).
-  static bool looksLikeKey(String key) => RegExp(r'^[A-Za-z0-9_\-]{30,60}$').hasMatch(key.trim());
+  /// ينظّف المفتاح الملصوق: يشيل المسافات والأسطر وعلامات التنصيص.
+  static String clean(String key) => key.replaceAll(RegExp(r'''[\s"'`]'''), '');
+
+  /// شكل معروف؟ القديم `AIza...` (39 حرف) والجديد `AQ.` (مفاتيح auth من 2026).
+  /// هذا للتنبيه بس، والحكم النهائي لاختبار المفتاح الحقيقي مع Google.
+  static bool looksLikeKey(String key) {
+    final k = clean(key);
+    return RegExp(r'^AIza[A-Za-z0-9_\-]{30,}$').hasMatch(k) || RegExp(r'^AQ\.[A-Za-z0-9_.\-]{20,}$').hasMatch(k);
+  }
 }
 
 /// التخزين الفعلي: Android Keystore عبر flutter_secure_storage.
@@ -37,7 +44,7 @@ class SecureApiKeyStore implements ApiKeyStore {
   }
 
   @override
-  Future<void> write(String key) => _s.write(key: _k, value: key.trim());
+  Future<void> write(String key) => _s.write(key: _k, value: ApiKeyStore.clean(key));
 
   @override
   Future<void> delete() => _s.delete(key: _k);
@@ -53,7 +60,7 @@ class InMemoryApiKeyStore implements ApiKeyStore {
   Future<String?> read() async => _key;
 
   @override
-  Future<void> write(String key) async => _key = key.trim();
+  Future<void> write(String key) async => _key = ApiKeyStore.clean(key);
 
   @override
   Future<void> delete() async => _key = null;
