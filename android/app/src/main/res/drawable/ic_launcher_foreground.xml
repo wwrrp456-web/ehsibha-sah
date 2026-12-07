@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- الطبقة الأمامية: حلقة الصفر البيضاء وعلامة الصح العنبرية.
+     المساحة 108dp = 1536 وحدة، والجزء الظاهر 72dp = 1024 وحدة في الوسط،
+     فرسمة design/logo/icon.svg (1024×1024) تنزاح 256 وحدة. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group android:translateX="256" android:translateY="256">
+        <path
+            android:pathData="M714.9,521.2 A215,265 0 1,1 580.5,266.3"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="96"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M405,515 L495,605 L770,285"
+            android:strokeColor="#FFB020"
+            android:strokeWidth="96"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

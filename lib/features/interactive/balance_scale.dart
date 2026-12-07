@@ -158,7 +158,8 @@ class _ScaleCanvas extends StatelessWidget {
           height: 220,
           child: TweenAnimationBuilder<double>(
             tween: Tween(end: BalanceMath.beamAngle(eq, x)),
-            duration: const Duration(milliseconds: 250),
+            // مع «تقليل الحركة» الكفّة تنتقل لمكانها مباشرة بدل الميلان.
+            duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.standard,
             builder: (context, angle, _) => CustomPaint(
               size: Size.infinite,
               painter: _ScalePainter(

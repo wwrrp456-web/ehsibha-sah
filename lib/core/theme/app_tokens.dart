@@ -24,6 +24,7 @@ class TokenPalette {
     required this.textSecondary,
     required this.textDisabled,
     required this.achievement,
+    required this.achievementStrong,
     required this.onAchievement,
     required this.achievementContainer,
     required this.onAchievementContainer,
@@ -52,6 +53,9 @@ class TokenPalette {
   final Color textSecondary;
   final Color textDisabled;
   final Color achievement;
+
+  /// عنبري أغمق لعلامة ✓ وحد الخيار الصحيح فوق achievementContainer (تباين 3:1 أو أعلى).
+  final Color achievementStrong;
   final Color onAchievement;
   final Color achievementContainer;
   final Color onAchievementContainer;
@@ -81,6 +85,7 @@ class TokenPalette {
         'textSecondary': textSecondary,
         'textDisabled': textDisabled,
         'achievement': achievement,
+        'achievementStrong': achievementStrong,
         'onAchievement': onAchievement,
         'achievementContainer': achievementContainer,
         'onAchievementContainer': onAchievementContainer,
@@ -166,6 +171,7 @@ abstract final class AppTokens {
     textSecondary: Color(0xFF4A6764),
     textDisabled: Color(0xFF8AA5A1),
     achievement: Color(0xFFFFB020),
+    achievementStrong: Color(0xFFB06F00),
     onAchievement: Color(0xFF0F3D3A),
     achievementContainer: Color(0xFFFFF3D9),
     onAchievementContainer: Color(0xFF6B4500),
@@ -195,6 +201,7 @@ abstract final class AppTokens {
     textSecondary: Color(0xFF9DBDB8),
     textDisabled: Color(0xFF5E7F7A),
     achievement: Color(0xFFFFC24D),
+    achievementStrong: Color(0xFFFFC24D),
     onAchievement: Color(0xFF0E1E1D),
     achievementContainer: Color(0xFF3A2A0C),
     onAchievementContainer: Color(0xFFFFD27A),
