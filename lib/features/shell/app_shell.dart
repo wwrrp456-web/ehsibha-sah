@@ -5,7 +5,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../progress/progress_controller.dart';
 import '../home/home_screen.dart';
 import '../map/lesson_map_screen.dart';
-import '../placeholder/coming_soon_screen.dart';
+import '../assistant/assistant_screen.dart';
 import '../settings/settings_screen.dart';
 import '../stats/stats_screen.dart';
 
@@ -46,7 +46,7 @@ class AppShell extends ConsumerWidget {
           children: const [
             HomeScreen(),
             LessonMapScreen(),
-            ComingSoonScreen.assistant(),
+            AssistantScreen(),
             StatsScreen(),
             SettingsScreen(),
           ],

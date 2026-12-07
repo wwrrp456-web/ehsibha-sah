@@ -2,8 +2,8 @@ name: ehsibha_sah
 description: "احسبها صح — تطبيق لتعلّم الرياضيات من الصفر بشرح عربي بسيط"
 publish_to: 'none'
 
-# المرحلة 1 (الهيكل الأساسي). الرقم بعد + هو versionCode في أندرويد.
-version: 0.1.0+1
+# المرحلتان 2 و3 (الوحدة الأولى + معيار). الرقم بعد + هو versionCode في أندرويد.
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.2
@@ -18,6 +18,9 @@ dependencies:
   # التخزين المحلي للتقدّم والإعدادات (الدستور IV: بدون سيرفر).
   shared_preferences: ^2.5.6
   flutter_svg: ^2.5.1
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+  url_launcher: ^6.3.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -35,6 +38,10 @@ flutter:
     - assets/content/unit4_geometry.json
     - assets/content/unit5_statistics.json
     - assets/content/unit6_functions.json
+    # تعليمات نظام المساعد معيار تُقرأ من دليل المحتوى نفسه (مصدر واحد).
+    - assets/content/README.md
+    # توضيحات معيار (اعتمدها سعيد، ملف منفصل عن المحتوى الأصلي).
+    - assets/clarifications/clarifications.json
     - assets/brand/icon-512.png
     # من design/ المعتمد (المرحلة 0): أيقونات الهوية، الشخصيتان، والأنماط.
     - assets/icons/

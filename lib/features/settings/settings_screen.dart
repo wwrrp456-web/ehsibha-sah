@@ -7,6 +7,9 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/common.dart';
 import '../../progress/models/app_settings.dart';
 import '../../progress/progress_controller.dart';
+import '../../assistant/api_key_store.dart';
+import '../../assistant/assistant_controller.dart';
+import '../assistant/key_guide_screen.dart';
 
 /// الإعدادات: الوضع الليلي، حجم خط الشرح، والأصوات. الباقي في مراحل لاحقة.
 class SettingsScreen extends ConsumerWidget {
@@ -92,13 +95,27 @@ class SettingsScreen extends ConsumerWidget {
               onChanged: (v) => ctrl.update((x) => x.copyWith(soundEnabled: v)),
             ),
           ]),
+          section('المساعد معيار', [
+            Builder(builder: (context) {
+              final key = ref.watch(apiKeyProvider).value;
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const AppIcon(AppIcons.key),
+                title: const Text('مفتاح Gemini'),
+                subtitle: key == null
+                    ? const Text('ما انضاف. اضغط وجهّزه بدقيقتين')
+                    : Directionality(textDirection: TextDirection.ltr, child: Text(ApiKeyStore.mask(key), textAlign: TextAlign.right)),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const KeyGuideScreen())),
+              );
+            }),
+          ]),
           section('قريباً', [
             later(AppIcons.bell, 'التذكير اليومي', 'المرحلة 5'),
-            later(AppIcons.key, 'مفتاح Gemini', 'المرحلة 3'),
             later(AppIcons.backup, 'النسخة الاحتياطية', 'المرحلة 5'),
             later(AppIcons.report, 'البلاغات', 'المرحلة 5'),
           ]),
-          Center(child: Text('احسبها صح · نسخة تجريبية 0.1', style: type.caption)),
+          Center(child: Text('احسبها صح · نسخة تجريبية 0.3', style: type.caption)),
         ],
       ),
     );

@@ -13,6 +13,9 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
 import '../../progress/progression_rules.dart';
+import '../../content/clarifications.dart';
+import '../../core/widgets/clarification_card.dart';
+import '../assistant/assistant_launcher.dart';
 import 'lesson_complete_screen.dart';
 
 /// التمارين: الضغط على الخيار يتحقق فوراً. خطأ أول ← تلميح معيار، خطأ ثاني ←
@@ -144,7 +147,28 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                     onPick: (i) => _pick(lesson, i),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  if (!solved && wrongs == 1) _HintCard(hint: ex.hint, type: type),
+                  if (!solved && wrongs == 1) ...[
+                    _HintCard(hint: ex.hint, type: type),
+                    ClarificationsAt(
+                      lessonId: lesson.id,
+                      anchors: const [ClarificationAnchor.exercise],
+                      index: _current,
+                      textScale: type.lessonBody.fontSize! / 18,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    OutlinedButton.icon(
+                      onPressed: () => openAssistant(
+                        context,
+                        ref,
+                        lessonId: lesson.id,
+                        exerciseIndex: _current,
+                        userAnswer: ex.choices[_picks.lastWhere((p) => !ex.isCorrect(p))],
+                        autoHint: true,
+                      ),
+                      icon: const AppIcon(AppIcons.assistant, size: AppSizes.iconSm),
+                      label: const Text('اسأل معيار خطوة بخطوة'),
+                    ),
+                  ],
                   if (revealed) ...[
                     _RevealCard(exercise: ex, type: type),
                     const SizedBox(height: AppSpacing.md),

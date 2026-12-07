@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../content/clarifications.dart';
 import '../content/content_repository.dart';
 import 'models/app_settings.dart';
 import 'models/progress.dart';
@@ -98,6 +99,9 @@ final settingsProvider = NotifierProvider<SettingsController, AppSettings>(Setti
 /// المحتوى كامل (يتحمّل مرة وحدة من الـ assets).
 final contentRepositoryProvider = Provider<ContentRepository>((ref) => ContentRepository(rootBundle));
 final contentProvider = FutureProvider<ContentLibrary>((ref) => ref.watch(contentRepositoryProvider).load());
+
+/// توضيحات معيار (ملف منفصل عن المحتوى الأصلي). لو فشل التحميل: فاضية.
+final clarificationsProvider = FutureProvider<Clarifications>((ref) => Clarifications.load(rootBundle));
 
 /// قواعد القفل والفتح على التقدّم الحالي. null لين يتحمّل المحتوى.
 final rulesProvider = Provider<ProgressionRules?>((ref) {

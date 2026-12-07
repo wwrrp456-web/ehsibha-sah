@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../content/clarifications.dart';
 import '../../content/content_repository.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
@@ -9,7 +10,10 @@ import '../../core/widgets/character.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/math_text.dart';
 import '../../progress/progress_controller.dart';
+import '../assistant/assistant_launcher.dart';
+import '../interactive/number_line.dart';
 import 'exercise_screen.dart';
+import '../../core/widgets/clarification_card.dart';
 
 /// شاشة الدرس: بطاقات بترتيب دليل المحتوى (7، أو 6 بدون رسم تفاعلي).
 /// السحب يمين = التالي، وأزرار السابق/التالي دايم موجودة.
@@ -75,7 +79,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     PositionedDirectional(
                       end: AppSpacing.md,
                       bottom: AppSpacing.xs,
-                      child: _MeyarFab(showTip: _index == 0),
+                      child: _MeyarFab(showTip: _index == 0, lessonId: lesson.id),
                     ),
                 ],
               ),
@@ -180,13 +184,14 @@ class _LessonTopBar extends StatelessWidget {
   }
 }
 
-class _MeyarFab extends StatelessWidget {
-  const _MeyarFab({required this.showTip});
+class _MeyarFab extends ConsumerWidget {
+  const _MeyarFab({required this.showTip, required this.lessonId});
 
   final bool showTip;
+  final String lessonId;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -202,7 +207,7 @@ class _MeyarFab extends StatelessWidget {
           button: true,
           label: 'اسأل معيار',
           child: GestureDetector(
-            onTap: () => showToast(context, Strings.assistantLater),
+            onTap: () => openAssistant(context, ref, lessonId: lessonId),
             child: const Character(CharacterKind.meyar, CharacterMood.welcome, size: AppSizes.characterSm),
           ),
         ),
@@ -242,9 +247,11 @@ class _LessonCardView extends StatelessWidget {
     final body = switch (card) {
       LessonCard.realLife => _textBody(lesson.realLife, top: const _CardCharacter(CharacterMood.thinking)),
       LessonCard.explanation => _ExplanationBody(lesson: lesson, type: type),
-      LessonCard.interactive => _InteractivePlaceholder(type: type),
-      LessonCard.steps => _StepsBody(steps: lesson.steps, type: type),
-      LessonCard.workedExample => _WorkedExampleBody(example: lesson.workedExample, type: type),
+      LessonCard.interactive => lesson.interactive == InteractiveType.numberLine
+          ? NumberLineInteractive(lessonId: lesson.id, textScale: type.lessonBody.fontSize! / 18)
+          : _InteractivePlaceholder(type: type),
+      LessonCard.steps => _StepsBody(lessonId: lesson.id, steps: lesson.steps, type: type),
+      LessonCard.workedExample => _WorkedExampleBody(lessonId: lesson.id, example: lesson.workedExample, type: type),
       LessonCard.whereUsed => _WhereUsedBody(text: lesson.whereUsed, type: type),
       LessonCard.exercises => _GoBody(lesson: lesson),
     };
@@ -341,6 +348,12 @@ class _ExplanationBody extends StatelessWidget {
               ],
             );
           }),
+          ClarificationsAt(
+            lessonId: lesson.id,
+            anchors: const [ClarificationAnchor.explanation, ClarificationAnchor.terms],
+            textScale: type.lessonBody.fontSize! / 18,
+            padding: const EdgeInsets.only(top: AppSpacing.md),
+          ),
         ],
       ),
     );
@@ -369,8 +382,9 @@ class _InteractivePlaceholder extends StatelessWidget {
 }
 
 class _StepsBody extends StatelessWidget {
-  const _StepsBody({required this.steps, required this.type});
+  const _StepsBody({required this.lessonId, required this.steps, required this.type});
 
+  final String lessonId;
   final List<String> steps;
   final AppTypography type;
 
@@ -379,12 +393,23 @@ class _StepsBody extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 72),
         itemCount: steps.length,
         separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-        itemBuilder: (context, i) => Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        itemBuilder: (context, i) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _NumberBadge(i + 1),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: MathText(steps[i], style: type.lessonBody)),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _NumberBadge(i + 1),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: MathText(steps[i], style: type.lessonBody)),
+              ],
+            ),
+            ClarificationsAt(
+              lessonId: lessonId,
+              anchors: const [ClarificationAnchor.steps],
+              index: i,
+              textScale: type.lessonBody.fontSize! / 18,
+            ),
           ],
         ),
       );
@@ -411,8 +436,9 @@ class _NumberBadge extends StatelessWidget {
 
 /// المثال المحلول خطوة خطوة بزر «الخطوة التالية».
 class _WorkedExampleBody extends StatefulWidget {
-  const _WorkedExampleBody({required this.example, required this.type});
+  const _WorkedExampleBody({required this.lessonId, required this.example, required this.type});
 
+  final String lessonId;
   final WorkedExample example;
   final AppTypography type;
 
@@ -471,6 +497,13 @@ class _WorkedExampleBodyState extends State<_WorkedExampleBody> {
               ),
             ),
           ),
+          for (var i = 0; i < ex.solutionSteps.length && i < _shown; i++)
+            ClarificationsAt(
+              lessonId: widget.lessonId,
+              anchors: const [ClarificationAnchor.workedExample],
+              index: i,
+              textScale: type.lessonBody.fontSize! / 18,
+            ),
           const SizedBox(height: AppSpacing.md),
           if (all)
             Container(

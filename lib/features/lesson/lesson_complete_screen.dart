@@ -10,6 +10,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/character.dart';
 import '../../progress/progress_controller.dart';
+import '../quiz/unit_test_screen.dart';
 import 'lesson_navigation.dart';
 
 /// لحظة إكمال الدرس: كونفيتي رموز رياضية، حلقات الصفر، وصفّور يحتفل.
@@ -56,6 +57,7 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> wit
     final unit = rules.content.unit(lesson.unitId)!;
     final streak = rules.progress.streak.current;
     final next = rules.currentLessonIn(unit);
+    final testDue = next == null && rules.isUnitTestUnlocked(unit.unitId) && !rules.progress.isUnitTestPassed(unit.unitId);
     final type = context.type;
     final colors = context.colors;
     final reduced = AppMotion.reduced(context);
@@ -63,8 +65,8 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> wit
     return Scaffold(
       body: Stack(
         children: [
-          const Positioned.fill(child: _ZeroRings()),
-          if (!reduced) Positioned.fill(child: IgnorePointer(child: _Confetti(animation: _c))),
+          const Positioned.fill(child: ZeroRings()),
+          if (!reduced) Positioned.fill(child: IgnorePointer(child: Confetti(animation: _c))),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.screenPadding),
@@ -110,20 +112,20 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> wit
                     onPressed: () {
                       if (next != null) {
                         openLesson(context, ref, next, replace: true);
+                      } else if (testDue) {
+                        openUnitTest(context, ref, unit.unitId, replace: true);
                       } else {
                         backToMap(context, ref, unit.unitId);
                       }
                     },
                     style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(AppSizes.buttonHeight)),
-                    child: Text(next != null ? 'كمّل للدرس الجاي' : 'كمّل'),
+                    child: Text(next != null ? 'كمّل للدرس الجاي' : (testDue ? 'يلا لاختبار الوحدة' : 'كمّل')),
                   ),
                   TextButton(
                     onPressed: () => backToMap(context, ref, unit.unitId),
                     child: const Text('ارجع للخريطة'),
                   ),
-                  if (next == null && rules.isUnitTestUnlocked(unit.unitId) && !rules.progress.isUnitTestPassed(unit.unitId))
-                    Text('خلّصت دروس الوحدة! اختبارها يوصل في التحديث الجاي.',
-                        style: type.caption.copyWith(fontSize: 14), textAlign: TextAlign.center),
+
                 ],
               ),
             ),
@@ -167,8 +169,8 @@ class _Stat extends StatelessWidget {
 }
 
 /// نمط «حلقات الصفر»: محجوز للإنجاز فقط.
-class _ZeroRings extends StatelessWidget {
-  const _ZeroRings();
+class ZeroRings extends StatelessWidget {
+  const ZeroRings({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -191,8 +193,8 @@ class _ZeroRings extends StatelessWidget {
 }
 
 /// كونفيتي من رموز رياضية (+ × ÷ = ✓ ○) بألوان الإنجاز والفيروزي، تطلع وتنزل بجاذبية.
-class _Confetti extends StatelessWidget {
-  const _Confetti({required this.animation});
+class Confetti extends StatelessWidget {
+  const Confetti({super.key, required this.animation});
 
   final Animation<double> animation;
 
