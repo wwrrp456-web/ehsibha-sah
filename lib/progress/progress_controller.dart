@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../content/clarifications.dart';
 import '../content/content_repository.dart';
 import '../content/life_content.dart';
+import '../content/tricks_content.dart';
 import '../review/spaced_review.dart';
 import '../reports/report.dart';
 import 'models/app_settings.dart';
@@ -58,6 +59,24 @@ class ProgressController extends Notifier<Progress> {
     await _commit(state.copyWith(
       reviews: {...state.reviews, lessonId: SpacedReview.applyResult(item, correct: correct, total: total, now: now)},
       streak: state.streak.recordActivity(now),
+    ));
+  }
+
+  /// خلّص أسئلة حيلة في «صندوق الحيل». يحسب في السلسلة اليومية.
+  Future<void> completeTrick(String trickId) async {
+    final now = _now();
+    await _commit(state.copyWith(
+      tricksDone: state.tricksDone.containsKey(trickId) ? state.tricksDone : {...state.tricksDone, trickId: dayKey(now)},
+      streak: state.streak.recordActivity(now),
+    ));
+  }
+
+  /// نتيجة «التحدي السريع»: نحفظ الأحسن بس.
+  Future<void> recordTrickChallenge(int score) async {
+    final best = state.trickChallengeBest;
+    await _commit(state.copyWith(
+      trickChallengeBest: best == null || score > best ? score : best,
+      streak: state.streak.recordActivity(_now()),
     ));
   }
 
@@ -139,6 +158,9 @@ final clarificationsProvider = FutureProvider<Clarifications>((ref) => Clarifica
 
 /// «من حياتك» و«خريطة الدرس» وأسئلة المراجعة (assets/life/، منفصلة عن المحتوى الأصلي).
 final lifeProvider = FutureProvider<LifeLibrary>((ref) => LifeLibrary.load(rootBundle));
+
+/// «صندوق الحيل»: حيل جدول الضرب والقسمة (assets/tricks/، منفصل عن المحتوى الأصلي).
+final tricksProvider = FutureProvider<TricksLibrary>((ref) => TricksLibrary.load(rootBundle));
 
 /// قواعد القفل والفتح على التقدّم الحالي. null لين يتحمّل المحتوى.
 final rulesProvider = Provider<ProgressionRules?>((ref) {

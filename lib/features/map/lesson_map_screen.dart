@@ -14,6 +14,7 @@ import '../../progress/progression_rules.dart';
 import '../lesson/lesson_navigation.dart';
 import '../quiz/unit_test_screen.dart';
 import '../shell/app_shell.dart';
+import '../tricks/tricks_screen.dart';
 
 /// خريطة الدروس: شرائح الوحدات، بطاقة الوحدة، وطريق متعرّج بمحطات الدروس.
 class LessonMapScreen extends ConsumerStatefulWidget {
@@ -81,6 +82,10 @@ class _LessonMapScreenState extends ConsumerState<LessonMapScreen> {
             child: _UnitHeader(unit: unit, rules: rules),
           ),
           _LessonPath(unit: unit, rules: rules),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(AppSpacing.screenPadding, AppSpacing.lg, AppSpacing.screenPadding, 0),
+            child: _TricksBanner(),
+          ),
         ],
       ),
     );
@@ -108,9 +113,11 @@ class _UnitChips extends ConsumerWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenPadding),
-        itemCount: rules.content.units.length,
+        itemCount: rules.content.units.length + 1,
         separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
         itemBuilder: (context, i) {
+          // آخر شريحة: «صندوق الحيل» (مفتوح دايماً).
+          if (i == rules.content.units.length) return const _TricksChip();
           final u = rules.content.units[i];
           final status = rules.unitStatus(u.unitId);
           final isSel = u.unitId == selected;
@@ -144,6 +151,63 @@ class _UnitChips extends ConsumerWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// شريحة «صندوق الحيل» في آخر شرائح الوحدات.
+class _TricksChip extends StatelessWidget {
+  const _TricksChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Material(
+      color: c.hintContainer,
+      shape: StadiumBorder(side: BorderSide(color: context.colors.palette.outline)),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: () => openTricks(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          child: Row(children: [
+            AppIcon(AppIcons.star, size: 20, color: c.onHintContainer),
+            const SizedBox(width: AppSpacing.xs),
+            Text('صندوق الحيل', style: context.type.label.copyWith(color: c.onHintContainer, fontSize: 15)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// بطاقة «صندوق الحيل» تحت طريق الدروس.
+class _TricksBanner extends StatelessWidget {
+  const _TricksBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final type = context.type;
+    return SurfaceCard(
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: AppRadius.card,
+        onTap: () => openTricks(context),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Row(children: [
+            const Character(CharacterKind.saffour, CharacterMood.encourage, size: AppSizes.characterSm),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('صندوق الحيل', style: type.titleSmall),
+                const SizedBox(height: 2),
+                Text('حيل سهلة تحفظ فيها جدول الضرب والقسمة', style: type.body),
+              ]),
+            ),
+          ]),
+        ),
       ),
     );
   }
