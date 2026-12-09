@@ -30,22 +30,53 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      # release موقّع بمفتاح debug مؤقتاً (يكفي للتجربة على الجوال، مو للنشر على Google Play).
-      - run: flutter build apk --release
+      # مفتاح التوقيع الثابت من أسرار المستودع (لو موجود). بدونه ينبني بمفتاح debug.
+      - name: Prepare signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "SIGNED_WITH=release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ما فيه مفتاح توقيع ثابت (ANDROID_KEYSTORE_BASE64). النسخة موقّعة بمفتاح debug."
+            echo "SIGNED_WITH=debug" >> "$GITHUB_ENV"
+          fi
+      # رقم البناء يزيد مع كل تشغيل، عشان أندرويد يعتبر كل نسخة تحديث.
+      - name: Build APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: flutter build apk --release --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: ehsibha-sah-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
-      # نسخة تجريبية في Releases (تنزيل مباشر بدون zip). بس مع push، مو مع PR.
-      - name: Publish APK to Releases
-        if: github.event_name == 'push'
+      # نسخة تجريبية في Releases لفروع العمل (claude/**). ما تظهر في الرابط الثابت.
+      - name: Publish test APK (work branches)
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHORT=${GITHUB_SHA::7}
           cp build/app/outputs/flutter-apk/app-release.apk ehsibha-sah-$SHORT.apk
           gh release create "build-$SHORT" "ehsibha-sah-$SHORT.apk" \
-            --target "$GITHUB_SHA" --prerelease \
+            --target "$GITHUB_SHA" --prerelease --latest=false \
             --title "نسخة تجريبية $SHORT" \
-            --notes "نسخة للتجربة على الجوال من ${GITHUB_REF_NAME}. موقّعة بمفتاح debug (مو للنشر على Google Play)."
+            --notes "نسخة للتجربة من ${GITHUB_REF_NAME} (توقيع: $SIGNED_WITH)."
+      # النسخة الرسمية للمجتمع: مع كل دمج في main، باسم ملف ثابت.
+      # الرابط الثابت: https://github.com/${{ github.repository }}/releases/latest/download/ehsibha-sah.apk
+      - name: Publish community APK (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          TAG="v$VERSION-${{ github.run_number }}"
+          cp build/app/outputs/flutter-apk/app-release.apk ehsibha-sah.apk
+          gh release create "$TAG" ehsibha-sah.apk \
+            --target "$GITHUB_SHA" --latest \
+            --title "احسبها صح $VERSION (بناء ${{ github.run_number }})" \
+            --notes "آخر نسخة من احسبها صح. حمّل ehsibha-sah.apk وثبّته فوق النسخة القديمة، وتقدّمك يبقى محفوظ."
+
