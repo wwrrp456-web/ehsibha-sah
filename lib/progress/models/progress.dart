@@ -147,6 +147,8 @@ class Progress {
     this.exerciseCorrect = 0,
     this.dailyExercises = const {},
     this.reviews = const {},
+    this.tricksDone = const {},
+    this.trickChallengeBest,
   });
 
   /// رقم نسخة البنية: لو تغيّرت البنية لاحقاً نرفعه ونكتب ترقية في fromJson.
@@ -178,6 +180,12 @@ class Progress {
   /// الدروس المكتملة قبل هذي الميزة ما لها مدخل هنا وتُحسب تلقائياً.
   final Map<String, ReviewItem> reviews;
 
+  /// «صندوق الحيل»: الحيلة ← يوم إكمالها "yyyy-MM-dd".
+  final Map<String, String> tricksDone;
+
+  /// أحسن نتيجة في «التحدي السريع» (null لو ما لعبه).
+  final int? trickChallengeBest;
+
   /// دقّة التمارين 0..1، أو null لو ما حل شي بعد.
   double? get exerciseAccuracy {
     final wrong = exerciseMistakes.values.fold<int>(0, (a, b) => a + b);
@@ -197,6 +205,8 @@ class Progress {
     int? exerciseCorrect,
     Map<String, int>? dailyExercises,
     Map<String, ReviewItem>? reviews,
+    Map<String, String>? tricksDone,
+    int? trickChallengeBest,
   }) =>
       Progress(
         completedLessons: completedLessons ?? this.completedLessons,
@@ -207,6 +217,8 @@ class Progress {
         exerciseCorrect: exerciseCorrect ?? this.exerciseCorrect,
         dailyExercises: dailyExercises ?? this.dailyExercises,
         reviews: reviews ?? this.reviews,
+        tricksDone: tricksDone ?? this.tricksDone,
+        trickChallengeBest: trickChallengeBest ?? this.trickChallengeBest,
       );
 
   Map<String, dynamic> toJson() => {
@@ -219,6 +231,8 @@ class Progress {
         'exercise_correct': exerciseCorrect,
         'daily_exercises': dailyExercises,
         'reviews': {for (final e in reviews.entries) e.key: e.value.toJson()},
+        'tricks_done': tricksDone,
+        'trick_challenge_best': trickChallengeBest,
       };
 
   /// يرمي FormatException لو البيانات تالفة أو من نسخة أحدث ما نعرفها.
@@ -247,6 +261,9 @@ class Progress {
                 for (final e in (j['reviews'] as Map<String, dynamic>).entries)
                   e.key: ReviewItem.fromJson(e.value as Map<String, dynamic>),
               },
+        // اختياريان (أُضيفا مع «صندوق الحيل»): النسخ القديمة بدونهما تنفتح عادي.
+        tricksDone: j['tricks_done'] == null ? const {} : Map<String, String>.from(j['tricks_done'] as Map),
+        trickChallengeBest: j['trick_challenge_best'] as int?,
       );
     } on TypeError catch (e) {
       throw FormatException('بيانات تقدّم تالفة: $e');

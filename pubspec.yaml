@@ -51,6 +51,7 @@ flutter:
     - assets/clarifications/clarifications.json
     # «من حياتك» و«خريطة الدرس» وأسئلة المراجعة المتباعدة (إضافة منفصلة، 2026-12-07).
     - assets/life/
+    - assets/tricks/
     - assets/brand/icon-512.png
     # من design/ المعتمد (المرحلة 0): أيقونات الهوية، الشخصيتان، والأنماط.
     - assets/icons/
