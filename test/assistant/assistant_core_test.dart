@@ -139,7 +139,8 @@ void main() {
       );
       expect(seen.url.toString(), isNot(contains(fakeKey)));
       expect(seen.headers['x-goog-api-key'], fakeKey);
-      expect(seen.url.path, endsWith('/models/gemini-3.8-flash:generateContent'));
+      expect(seen.url.path, endsWith('/models/gemini-3.8-flash:streamGenerateContent'));
+      expect(seen.url.queryParameters['alt'], 'sse');
       final body = jsonDecode(seen.body) as Map<String, dynamic>;
       expect((body['systemInstruction'] as Map)['parts'], isNotEmpty);
     });
@@ -198,6 +199,7 @@ void main() {
         clockProvider.overrideWithValue(() => now),
         apiKeyStoreProvider.overrideWithValue(InMemoryApiKeyStore(key)),
         modelRouterStoreProvider.overrideWithValue(routes),
+        retryDelaysProvider.overrideWithValue(const [Duration.zero, Duration.zero]),
         httpClientProvider.overrideWithValue(MockClient((r) {
           models.add(r.url.pathSegments.last.split(':').first);
           return handler(r);

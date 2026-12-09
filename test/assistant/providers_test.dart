@@ -142,6 +142,7 @@ void main() {
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 12, 7, 18)),
         apiKeyStoreProvider.overrideWithValue(InMemoryApiKeyStore(null, keys)),
         modelRouterStoreProvider.overrideWithValue(InMemoryModelRouterStore()),
+        retryDelaysProvider.overrideWithValue(const [Duration.zero, Duration.zero]),
         httpClientProvider.overrideWithValue(MockClient((r) {
           hosts.add(r.url.host);
           return handler(r);

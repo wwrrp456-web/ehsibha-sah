@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 
 import '../progress/progress_controller.dart';
 import 'ai_provider.dart';
@@ -24,7 +27,11 @@ final modelRouterStoreProvider = Provider<ModelRouterStore>(
 );
 
 final httpClientProvider = Provider<http.Client>((ref) {
-  final c = http.Client();
+  // مهلة الاتصال لحالها (مو الرد كله): لو الجوال ما قدر يوصل للسيرفر خلال 20 ثانية
+  // نعتبرها محاولة فاشلة ونعيد، بدل ما نعلق.
+  final c = IOClient(HttpClient()
+    ..connectionTimeout = const Duration(seconds: 20)
+    ..idleTimeout = const Duration(seconds: 30));
   ref.onDispose(c.close);
   return c;
 });
@@ -37,6 +44,10 @@ final openAiClientProvider = Provider<OpenAiClient>((ref) => OpenAiClient(ref.wa
 
 PaidChatClient _paidClient(Ref ref, AiProvider p) =>
     p == AiProvider.claude ? ref.read(claudeClientProvider) : ref.read(openAiClientProvider);
+
+/// كم نستنى قبل كل إعادة محاولة تلقائية (عدد العناصر = عدد الإعادات).
+/// المحاولة الأولى + إعادتين = 3 محاولات قبل ما نطلع رسالة الخطأ.
+final retryDelaysProvider = Provider<List<Duration>>((ref) => const [Duration(seconds: 2), Duration(seconds: 5)]);
 
 final systemPromptProvider = FutureProvider<SystemPrompt>((ref) => SystemPrompt.load(rootBundle));
 
@@ -132,7 +143,7 @@ class ChatMessage {
 }
 
 /// مشكلة تمنع الرد، وكل وحدة لها بطاقة في الشاشة.
-enum AssistantIssue { offline, limit, minute, invalidKey, region, noCredit, server, empty }
+enum AssistantIssue { offline, weak, limit, minute, invalidKey, region, noCredit, server, empty }
 
 @immutable
 class AssistantState {
@@ -143,6 +154,8 @@ class AssistantState {
     this.issue,
     this.tier = ModelTier.flash,
     this.provider = AiProvider.gemini,
+    this.partial = '',
+    this.attempt = 1,
   });
 
   final AssistantContext context;
@@ -156,6 +169,12 @@ class AssistantState {
   /// آخر جهة ردّت (للعنوان: Gemini أو Claude أو ChatGPT).
   final AiProvider provider;
 
+  /// الرد وهو يوصل (البث). فاضي = لسا ما وصل شي.
+  final String partial;
+
+  /// رقم المحاولة الحالية (أكثر من 1 = النت ضعيف ونعيد تلقائياً).
+  final int attempt;
+
   AssistantState copyWith({
     AssistantContext? context,
     List<ChatMessage>? messages,
@@ -164,6 +183,8 @@ class AssistantState {
     bool clearIssue = false,
     ModelTier? tier,
     AiProvider? provider,
+    String? partial,
+    int? attempt,
   }) =>
       AssistantState(
         context: context ?? this.context,
@@ -172,6 +193,8 @@ class AssistantState {
         issue: clearIssue ? null : (issue ?? this.issue),
         tier: tier ?? this.tier,
         provider: provider ?? this.provider,
+        partial: partial ?? this.partial,
+        attempt: attempt ?? this.attempt,
       );
 }
 
@@ -185,7 +208,14 @@ abstract final class AssistantPrompts {
 
 class AssistantController extends Notifier<AssistantState> {
   /// كم رسالة نرسل من المحادثة (توفير للحصة المجانية).
-  static const historyLimit = 12;
+  static const historyLimit = 10;
+
+  /// ردود معيار القديمة نقصّها لهالطول في الطلب (الأخير يروح كامل): طلب أصغر
+  /// = يوصل أسرع على النت الضعيف، والنموذج يكفيه أول الكلام عشان يفهم السياق.
+  static const oldReplyLimit = 600;
+
+  /// عدد المحاولات الكلي = 1 + عدد فترات الانتظار.
+  int get maxAttempts => ref.read(retryDelaysProvider).length + 1;
 
   @override
   AssistantState build() => AssistantState(messages: [ChatMessage(ChatRole.meyar, _greeting(AssistantContext.none))]);
@@ -236,7 +266,7 @@ class AssistantController extends Notifier<AssistantState> {
       state = state.copyWith(issue: AssistantIssue.invalidKey);
       return;
     }
-    state = state.copyWith(thinking: true, clearIssue: true);
+    state = state.copyWith(thinking: true, clearIssue: true, partial: '', attempt: 1);
     final ctx = state.context;
     try {
       final content = await ref.read(contentProvider.future);
@@ -246,10 +276,33 @@ class AssistantController extends Notifier<AssistantState> {
           ? lesson.exercises[ctx.exerciseIndex!]
           : null;
       final system = prompt.fill(lesson: lesson, exercise: exercise, userAnswer: ctx.userAnswer);
-      final r = await _generateAcrossProviders(keys, system, _history());
+      final history = _history();
+      final delays = ref.read(retryDelaysProvider);
+      void onPartial(String t) {
+        if (state.context == ctx && state.thinking) state = state.copyWith(partial: cleanReply(t));
+      }
+
+      // النت الضعيف: نعيد تلقائياً مع انتظار متزايد قبل ما نطلع رسالة الخطأ.
+      // السؤال نفسه محفوظ في المحادثة، فما يضيع شي لو فشلت كل المحاولات.
+      ({String reply, AiProvider provider, ModelTier tier, List<String> notes}) r;
+      for (var attempt = 1;; attempt++) {
+        try {
+          r = await _generateAcrossProviders(keys, system, history, onPartial);
+          break;
+        } on GeminiFailure catch (f) {
+          if (state.context != ctx) return;
+          if (attempt > delays.length || !_transient(f)) rethrow;
+          debugPrint('معيار: محاولة $attempt فشلت ($f)، نعيد بعد ${delays[attempt - 1].inSeconds} ث');
+          state = state.copyWith(attempt: attempt + 1, partial: '');
+          await Future<void>.delayed(delays[attempt - 1]);
+          if (state.context != ctx) return;
+        }
+      }
       if (state.context != ctx) return; // تغيّر السياق وهو يفكّر
       state = state.copyWith(
         thinking: false,
+        partial: '',
+        attempt: 1,
         tier: r.tier,
         provider: r.provider,
         messages: [
@@ -260,12 +313,16 @@ class AssistantController extends Notifier<AssistantState> {
       );
     } on GeminiFailure catch (f) {
       if (state.context != ctx) return;
-      state = state.copyWith(thinking: false, issue: _issueOf(f));
+      state = state.copyWith(thinking: false, partial: '', attempt: 1, issue: _issueOf(f));
     } catch (e) {
       debugPrint('معيار: خطأ غير متوقع $e');
-      state = state.copyWith(thinking: false, issue: AssistantIssue.server);
+      state = state.copyWith(thinking: false, partial: '', attempt: 1, issue: AssistantIssue.server);
     }
   }
+
+  /// مشاكل مؤقتة تستاهل إعادة تلقائية: النت (مقطوع أو ضعيف) أو خلل مؤقت في السيرفر.
+  static bool _transient(GeminiFailure f) =>
+      f is OfflineFailure || (f is ServerFailure && (f.status == 0 || f.status >= 500 || f.status == 408));
 
   /// المحادثة بصيغة Gemini: آخر [historyLimit] رسالة، وتبدأ برسالة من المتعلّم.
   List<GeminiMessage> _history() {
@@ -277,13 +334,22 @@ class AssistantController extends Notifier<AssistantState> {
     while (start < msgs.length && !msgs[start].fromUser) {
       start++;
     }
-    return msgs.sublist(start);
+    final out = msgs.sublist(start);
+    final lastModel = out.lastIndexWhere((m) => !m.fromUser);
+    return [
+      for (var i = 0; i < out.length; i++)
+        if (!out[i].fromUser && i != lastModel && out[i].text.length > oldReplyLimit)
+          GeminiMessage(fromUser: false, text: '${out[i].text.substring(0, oldReplyLimit)}…')
+        else
+          out[i],
+    ];
   }
 
   /// Gemini أول (المجاني)، ولو خلصت حصته اليوم أو المفتاح ما اشتغل ننتقل لمفاتيح
   /// المتعلّم الثانية بالترتيب (Claude ثم ChatGPT). نفس السياق ونفس التعليمات.
   Future<({String reply, AiProvider provider, ModelTier tier, List<String> notes})> _generateAcrossProviders(
-      Map<AiProvider, String> keys, String system, List<GeminiMessage> history) async {
+      Map<AiProvider, String> keys, String system, List<GeminiMessage> history,
+      [void Function(String)? onPartial]) async {
     final order = [for (final p in AiProvider.values) if (keys.containsKey(p)) p];
     final notes = <String>[];
     GeminiFailure? last;
@@ -292,7 +358,7 @@ class AssistantController extends Notifier<AssistantState> {
       final hasNext = i < order.length - 1;
       try {
         if (p == AiProvider.gemini) {
-          final (reply, tier, switched) = await _generateWithFallback(keys[p]!, system, history);
+          final (reply, tier, switched) = await _generateWithFallback(keys[p]!, system, history, onPartial);
           if (switched) notes.add('خلص حد Gemini Flash اليوم، فانتقلنا لـ Flash-Lite.');
           return (reply: reply, provider: p, tier: tier, notes: notes);
         }
@@ -331,7 +397,7 @@ class AssistantController extends Notifier<AssistantState> {
   /// Flash أول، ولو خلصت حصته اليومية (429) نعلّمه ونعيد نفس الطلب على Flash-Lite.
   /// يوم جديد بتوقيت حصة Google ← Flash يرجع تلقائياً.
   Future<(String, ModelTier, bool)> _generateWithFallback(
-      String key, String system, List<GeminiMessage> history) async {
+      String key, String system, List<GeminiMessage> history, [void Function(String)? onPartial]) async {
     final store = ref.read(modelRouterStoreProvider);
     final client = ref.read(geminiClientProvider);
     final today = ModelRouterState.quotaDay(ref.read(clockProvider)());
@@ -350,6 +416,7 @@ class AssistantController extends Notifier<AssistantState> {
           model: routes.modelOf(tier),
           systemInstruction: system,
           messages: history,
+          onPartial: onPartial,
         );
         return (reply, tier, switched);
       } on DailyQuotaFailure catch (f) {
@@ -380,6 +447,7 @@ class AssistantController extends Notifier<AssistantState> {
   }
 
   static AssistantIssue _issueOf(GeminiFailure f) => switch (f) {
+        WeakNetworkFailure() => AssistantIssue.weak,
         OfflineFailure() => AssistantIssue.offline,
         DailyQuotaFailure() => AssistantIssue.limit,
         MinuteQuotaFailure() => AssistantIssue.minute,
