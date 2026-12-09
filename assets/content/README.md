@@ -23,7 +23,7 @@
 ```
 unit_id, title_ar, title_en, description
 lessons[]:
-  id              مثل "u3l5" (وحدة 3، درس 5) — مفتاح حفظ التقدّم
+  id              مثل "u3l5" (وحدة 3، درس 5) — مفتاح حفظ التقدّم. ترتيب العرض = ترتيب الدروس في الملف (الوحدة 1: u1l5 وu1l6 قبل u1l4)
   title_ar, title_en
   real_life       مثال من الحياة يُعرض أول الدرس
   explanation     الشرح المبسّط

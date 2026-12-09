@@ -41,6 +41,25 @@ void main() {
     });
   });
 
+  group('ترتيب الوحدة 1 (القوى والجذور قبل ترتيب العمليات)', () {
+    test('بعد u1l3 يجي درس القوى u1l5', () {
+      final r = rules(withLessons(['u1l1', 'u1l2', 'u1l3']));
+      expect((r.nextStep() as LessonStep).lesson.id, 'u1l5');
+      expect(r.lessonStatus('u1l4'), LessonStatus.locked);
+    });
+
+    test('تقدّم محفوظ بالترتيب القديم (خلّص 1-4) ما يضيع وما يفتح درس متقدّم', () {
+      final r = rules(withLessons(['u1l1', 'u1l2', 'u1l3', 'u1l4']));
+      expect(r.lessonStatus('u1l4'), LessonStatus.completed);
+      expect(r.lessonStatus('u1l5'), LessonStatus.current);
+      expect(r.lessonStatus('u1l6'), LessonStatus.locked);
+      expect(r.lessonStatus('u1l7'), LessonStatus.locked);
+      expect(r.completedCountIn(lib.unit(1)!), 4);
+      final r2 = rules(withLessons(['u1l1', 'u1l2', 'u1l3', 'u1l4', 'u1l5', 'u1l6']));
+      expect((r2.nextStep() as LessonStep).lesson.id, 'u1l7');
+    });
+  });
+
   test('بعد إكمال u1l1: مكتمل، وu1l2 حالي', () {
     final r = rules(withLessons(['u1l1']));
     expect(r.lessonStatus('u1l1'), LessonStatus.completed);

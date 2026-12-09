@@ -80,8 +80,14 @@ void main() {
     expect(() => Unit.fromJson(unitJson(testLessonId: 'u9l9'), 't'), throwsFormatException);
   });
 
-  test('الدروس لازم تكون بالترتيب وبدون تكرار', () {
+  test('الدروس بدون تكرار ومن نفس الوحدة', () {
     expect(() => Unit.fromJson(unitJson(lessons: [lessonJson(), lessonJson()]), 't'), throwsFormatException);
-    expect(() => Unit.fromJson(unitJson(lessons: [lessonJson(id: 'u1l2')]), 't'), throwsFormatException);
+    expect(() => Unit.fromJson(unitJson(lessons: [lessonJson(), lessonJson(id: 'u2l2')]), 't'), throwsFormatException);
+  });
+
+  test('ترتيب العرض من مكان الدرس في الملف، والـ id يبقى ثابت', () {
+    final u = Unit.fromJson(unitJson(lessons: [lessonJson(), lessonJson(id: 'u1l3'), lessonJson(id: 'u1l2')]), 't');
+    expect(u.lessons.map((l) => l.id), ['u1l1', 'u1l3', 'u1l2']);
+    expect(u.lessons.map((l) => l.number), [1, 2, 3]);
   });
 }
