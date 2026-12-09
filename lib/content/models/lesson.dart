@@ -80,8 +80,12 @@ class Lesson {
 
   final String id;
 
-  /// رقم الوحدة ورقم الدرس داخلها، مستخرجين من `id` (u3l5 ← 3 و 5).
+  /// رقم الوحدة (من `id`: u3l5 ← 3).
   final int unitId;
+
+  /// رقم الدرس في ترتيب العرض داخل الوحدة (1، 2، ...)، حسب مكانه في ملف الوحدة.
+  /// مو بالضرورة نفس الرقم اللي في `id`: لو انتقل درس لمكان أوضح للمتعلّم،
+  /// يبقى `id` ثابت عشان التقدّم المحفوظ ما يضيع، ويتغيّر رقم العرض بس.
   final int number;
 
   final String titleAr;
@@ -126,4 +130,23 @@ class Lesson {
       exercises: reqObjectList(json, 'exercises', p, Exercise.fromJson),
     );
   }
+
+  /// نفس الدرس برقم عرض ثاني (تستخدمه الوحدة بعد ما تقرأ الدروس بالترتيب).
+  Lesson withNumber(int n) => n == number
+      ? this
+      : Lesson(
+          id: id,
+          unitId: unitId,
+          number: n,
+          titleAr: titleAr,
+          titleEn: titleEn,
+          realLife: realLife,
+          explanation: explanation,
+          terms: terms,
+          steps: steps,
+          workedExample: workedExample,
+          whereUsed: whereUsed,
+          interactive: interactive,
+          exercises: exercises,
+        );
 }

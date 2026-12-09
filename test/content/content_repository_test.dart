@@ -111,8 +111,20 @@ void main() {
   });
 
   group('سلامة المحتوى', () {
-    test('id الدرس يطابق الوحدة والترتيب', () {
+    test('id الدرس يطابق الوحدة، ورقم العرض حسب الترتيب', () {
       for (final u in lib.units) {
+        for (var i = 0; i < u.lessons.length; i++) {
+          expect(u.lessons[i].id, startsWith('u${u.unitId}l'));
+          expect(u.lessons[i].number, i + 1);
+        }
+      }
+    });
+
+    test('الوحدة 1: القوى والجذور قبل ترتيب العمليات، والباقي بترتيب الـ id', () {
+      expect(lib.unit(1)!.lessons.map((l) => l.id), ['u1l1', 'u1l2', 'u1l3', 'u1l5', 'u1l6', 'u1l4', 'u1l7', 'u1l8']);
+      expect(lib.lesson('u1l5')!.number, 4);
+      expect(lib.lesson('u1l4')!.number, 6);
+      for (final u in lib.units.skip(1)) {
         for (var i = 0; i < u.lessons.length; i++) {
           expect(u.lessons[i].id, 'u${u.unitId}l${i + 1}');
         }

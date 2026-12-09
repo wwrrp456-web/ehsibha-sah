@@ -91,7 +91,9 @@ class ProgressionRules {
 
   // ---------- الدروس ----------
 
-  /// داخل الوحدة الدروس بالترتيب: الدرس مفتوح إذا اللي قبله مكتمل.
+  /// داخل الوحدة الدروس بالترتيب: الدرس مفتوح إذا كل اللي قبله مكتمل.
+  /// (كل اللي قبله، مو بس الدرس السابق: لو تغيّر ترتيب الدروس بعد ما خلّص
+  /// المتعلّم بعضها، ما ينفتح له درس متقدّم وفيه درس قبله ما خلّصه.)
   /// في الوحدة المتجاوزة أو المجتازة كل الدروس مفتوحة.
   LessonStatus lessonStatus(String lessonId) {
     final lesson = content.lesson(lessonId);
@@ -103,7 +105,7 @@ class ProgressionRules {
     if (currentLessonIn(unit)?.id == lessonId) return LessonStatus.current;
     if (status == UnitStatus.skipped || status == UnitStatus.passed) return LessonStatus.unlocked;
     final i = unit.lessons.indexOf(lesson);
-    final prevDone = i == 0 || progress.isLessonCompleted(unit.lessons[i - 1].id);
+    final prevDone = unit.lessons.take(i).every((l) => progress.isLessonCompleted(l.id));
     return prevDone ? LessonStatus.unlocked : LessonStatus.locked;
   }
 

@@ -79,7 +79,7 @@ Future<void> _app(WidgetTester t, InMemoryProgressStore store) async {
 InMemoryProgressStore _mid({AppThemeMode mode = AppThemeMode.light}) => InMemoryProgressStore(
       settings: AppSettings(themeMode: mode),
       progress: const Progress(
-        completedLessons: {'u1l1': '2026-12-02', 'u1l2': '2026-12-03', 'u1l3': '2026-12-04', 'u1l4': '2026-12-05'},
+        completedLessons: {'u1l1': '2026-12-02', 'u1l2': '2026-12-03', 'u1l3': '2026-12-04', 'u1l5': '2026-12-05'},
         placement: PlacementResult(startUnit: 1, takenOn: '2026-12-02'),
         streak: StreakState(current: 4, best: 4, lastActiveDay: '2026-12-05', activeDays: ['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']),
       ),
