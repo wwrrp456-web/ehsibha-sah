@@ -32,6 +32,7 @@ Future<void> pumpApp(
       apiKeyStoreProvider.overrideWithValue(keys ?? InMemoryApiKeyStore()),
       modelRouterStoreProvider.overrideWithValue(models ?? InMemoryModelRouterStore()),
       if (httpClient != null) httpClientProvider.overrideWithValue(httpClient),
+      retryDelaysProvider.overrideWithValue(const [Duration.zero, Duration.zero]),
       ...overrides,
     ],
     child: EhsibhaApp(home: home),

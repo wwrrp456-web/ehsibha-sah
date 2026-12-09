@@ -37,7 +37,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   }
 
   void _send(String text) {
-    if (text.trim().isEmpty) return;
+    // وهو يفكّر ما نمسح المكتوب، عشان السؤال الجديد ما يضيع.
+    if (text.trim().isEmpty || ref.read(assistantProvider).thinking) return;
     _input.clear();
     ref.read(assistantProvider.notifier).send(text);
   }
@@ -56,7 +57,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     final key = ref.watch(apiKeysProvider);
     // نحمّل تعليمات النظام من أول ما تنفتح الشاشة، عشان أول سؤال ما يتأخر.
     ref.watch(systemPromptProvider);
-    ref.listen(assistantProvider.select((s) => (s.messages.length, s.thinking, s.issue)), (_, _) => _scrollToEnd());
+    ref.listen(assistantProvider.select((s) => (s.messages.length, s.thinking, s.issue, s.partial.length ~/ 80)),
+        (_, _) => _scrollToEnd());
 
     final Widget body = key.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -93,6 +95,7 @@ class _Header extends ConsumerWidget {
     final colors = context.colors;
     final (status, live) = switch (s.issue) {
       AssistantIssue.offline => ('غير متصل', false),
+      AssistantIssue.weak => ('النت ضعيف', false),
       AssistantIssue.limit => ('متوقف لين بكرة', false),
       _ => (
           switch (s.provider) {
@@ -213,7 +216,8 @@ class _Chat extends ConsumerWidget {
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
             for (final m in s.messages) _Bubble(message: m),
-            if (s.thinking) const _Thinking(),
+            if (s.thinking && s.partial.isNotEmpty) _Bubble(message: ChatMessage(ChatRole.meyar, s.partial)),
+            if (s.thinking) _Thinking(attempt: s.attempt, writing: s.partial.isNotEmpty),
             if (s.issue != null) _IssueCard(issue: s.issue!, standalone: standalone),
           ],
         ),
@@ -332,20 +336,31 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-class _Thinking extends StatelessWidget {
-  const _Thinking();
+class _Thinking extends ConsumerWidget {
+  const _Thinking({required this.attempt, required this.writing});
+
+  final int attempt;
+  final bool writing;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final max = ref.read(assistantProvider.notifier).maxAttempts;
+    final label = attempt > 1
+        ? 'النت ضعيف، أحاول مرة ثانية ($attempt من $max)...'
+        : writing
+            ? 'معيار يكتب...'
+            : 'معيار يفكّر...';
+    return Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
         child: Row(children: [
           const Character(CharacterKind.meyar, CharacterMood.thinking, size: 44),
           const SizedBox(width: AppSpacing.xs),
-          Text('معيار يفكّر...', style: context.type.body.copyWith(color: context.colors.textSecondary)),
+          Flexible(child: Text(label, style: context.type.body.copyWith(color: context.colors.textSecondary))),
           const SizedBox(width: AppSpacing.xs),
           const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
         ]),
       );
+  }
 }
 
 class _IssueCard extends ConsumerWidget {
@@ -363,7 +378,14 @@ class _IssueCard extends ConsumerWidget {
       AssistantIssue.offline => (
           Icons.wifi_off,
           'ما فيه إنترنت',
-          'معيار يحتاج اتصال عشان يرد. الدروس والتمارين شغالة عادي.',
+          'معيار يحتاج اتصال عشان يرد. سؤالك محفوظ، اضغط «جرّب مرة ثانية» لما يرجع النت. الدروس والتمارين شغالة عادي.',
+          'جرّب مرة ثانية',
+          ctrl.retry,
+        ),
+      AssistantIssue.weak => (
+          Icons.signal_wifi_bad,
+          'النت ضعيف',
+          'حاولت ${ctrl.maxAttempts} مرات والرد ما وصل كامل. سؤالك محفوظ، جرّب مرة ثانية أو قرّب من الواي فاي. الدروس والتمارين شغالة عادي.',
           'جرّب مرة ثانية',
           ctrl.retry,
         ),
